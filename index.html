@@ -100,7 +100,7 @@ input::-webkit-date-and-time-value{text-align:center}
 .fld select{-webkit-appearance:none;appearance:none;text-align-last:center;background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%237f0f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/14px 14px;padding:0 30px 0 30px;cursor:pointer}
 .fld input,.fld select{-webkit-text-fill-color:var(--maroon)}
 .fld input::placeholder{-webkit-text-fill-color:var(--maroon2)}
-#date::-webkit-datetime-edit,#time::-webkit-datetime-edit,#date::-webkit-datetime-edit-fields-wrapper,#time::-webkit-datetime-edit-fields-wrapper,#date::-webkit-datetime-edit-year-field,#date::-webkit-datetime-edit-month-field,#date::-webkit-datetime-edit-day-field,#time::-webkit-datetime-edit-hour-field,#time::-webkit-datetime-edit-minute-field,#time::-webkit-datetime-edit-ampm-field,#date::-webkit-datetime-edit-text,#time::-webkit-datetime-edit-text{color:var(--maroon);-webkit-text-fill-color:var(--maroon)}
+#date::-webkit-datetime-edit,#time::-webkit-datetime-edit,#date::-webkit-datetime-edit-fields-wrapper,#time::-webkit-datetime-edit-fields-wrapper,#date::-webkit-datetime-edit-year-field,#date::-webkit-datetime-edit-month-field,#date::-webkit-datetime-edit-day-field,#time::-webkit-datetime-edit-hour-field,#time::-webkit-datetime-edit-minute-field,#time::-webkit-datetime-edit-ampm-field,#date::-webkit-datetime-edit-text,#time::-webkit-datetime-edit-text{color:var(--maroon);-webkit-text-fill-color:var(--maroon);font-weight:700;opacity:1}
 @supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){#date::-webkit-datetime-edit,#time::-webkit-datetime-edit{display:flex;justify-content:center;width:100%}}
 .fld-place input{width:204px;padding:0 32px 0 18px}
 .pin{position:relative;display:block}
@@ -326,7 +326,7 @@ body[data-par=n] #tabN,body[data-par=c] #tabC{background:var(--brown);color:#fff
 .board-foot{display:flex;justify-content:center;margin-top:36px}
 
 /* ===== 預約占星（沿用內容，套新配色） ===== */
-#vBook{max-width:880px;margin-inline:auto;padding:36px 24px 56px}
+#vBook{width:100%;max-width:740px;margin-inline:auto;padding:36px 24px 56px;box-sizing:border-box}
 /* ===== 翠誌（文章，2026-11-04 版面依設計稿座標） ===== */
 #vBlog .blg-arc{display:none}
 .blg-arcimg{position:absolute;z-index:0;left:50%;transform:translateX(-50%);width:100vw;height:auto;pointer-events:none;max-width:none}
@@ -1720,7 +1720,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-add:hover{background:var(--brown);color:#fff}
 .tx-add.done{background:#4eabb5;border-color:#4eabb5;color:#fff}
 .xs{font-family:var(--sym);color:var(--pink);font-weight:400;margin-right:4px}
-.tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:14px 0 4px;overflow-wrap:anywhere}
+.tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:12px 0 4px;overflow-wrap:anywhere}
 .tx-hint b,.tx-ex b{color:var(--maroon);font-weight:700}
 .tx-hint small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
 .tx-hint .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
@@ -1939,8 +1939,8 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
     <section class="pane pane-r" aria-label="星盤解讀">
       <div class="tx" id="txC">
       <div class="tx-top"><h2 class="ttl tx-ttl" id="sum"></h2></div>
-      <div class="tx-hint" id="txHint"></div>
       <div id="cards"></div>
+      <div class="tx-hint" id="txHint"></div>
       <div id="asp"></div>
       </div>
     </section>
@@ -2514,7 +2514,7 @@ const AEX=[
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
 /* 行星＋星座＋宮位的造句範例（翠翠的例句，所有行星都顯示同一句） */
-const MEX='<small>範例：太陽雙子 1 宮</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從下面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
+const MEX='<small>範例：太陽雙子 1 宮</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從上面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
 const XS=t=>`<span class="xs">${t}︎</span>`;
 const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
