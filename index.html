@@ -1014,6 +1014,9 @@ body.intro-on{overflow:hidden}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   .brow{gap:24px 12px;justify-content:safe center}
   .bcard{width:calc((50vw - 30px) * var(--bz,1))}
+  #vCards .bcard{width:calc(min(40vw,236px) * var(--bz,1))}
+  #vCards .desk-in{padding-left:16px;padding-right:16px}
+  #vCards .brow{justify-content:flex-start}
   .desk-in .cadd{width:20px;height:20px;right:-7px;top:-7px;border-width:1.2px}
   .desk-in .cadd svg{width:10px;height:10px}
   .desk>.dreset{left:10px;bottom:10px;width:32px;height:32px}
@@ -1699,6 +1702,42 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .cmt-msg{font-size:13px;color:#776f5e}
 .cmt-login{font-size:14px;color:#776f5e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
+
+/* ===== 手機：星盤頁底部抽屜 ===== */
+.sheet{display:none}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  body.sh-on #vChart .pane-r{display:none!important}
+  body.sh-on.mbar-on{padding-bottom:calc(62px + var(--peek,96px) + 16px + env(safe-area-inset-bottom))}
+  body.sh-open{overflow:hidden}
+  body.sh-on .sheet{display:flex}
+  .sheet{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:55;flex-direction:column;height:calc(100dvh - 62px - 66px - env(safe-area-inset-bottom));max-height:900px;background:var(--cream);border-radius:22px 22px 0 0;border-top:1.5px solid var(--pink2);--sw:min(36vw,190px);box-shadow:0 -8px 24px rgba(60,55,45,.14);transform:translateY(calc(100% - var(--peek,96px)));transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  body.sh-open .sheet{transform:none}
+  .sh-head{flex:none;padding:8px 16px 12px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+  .sh-grip{display:block;width:44px;height:5px;border-radius:3px;background:#d9cfc0;margin:0 auto 10px}
+  .sh-t{font-weight:900;font-size:17px;letter-spacing:.06em;color:var(--maroon);text-align:center}
+  .sh-hint{font-size:12px;color:#766f5e;text-align:center;margin-top:6px;letter-spacing:.06em}
+  body.sh-open .sh-hint{display:none}
+  body.sh-open .sh-head{padding-bottom:4px}
+  body:not(.sh-open) .sh-body{visibility:hidden}
+  .sh-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 26px}
+  .sh-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 16px 4px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sh-row::-webkit-scrollbar{display:none}
+  .sh-row>.cbox{flex:none;width:var(--sw);scroll-snap-align:start}
+  .sh-row .cw{width:100%}
+  .sh-mid{display:flex;justify-content:center;padding:8px 16px 0}
+  .sh-mid>.cbox{width:calc(var(--sw) * .62)}
+  .sh-as{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;justify-content:safe center;align-items:center}
+  .sh-as::-webkit-scrollbar{display:none}
+  .sh-as>span{flex:none;font-size:12px;font-weight:700;color:#766f5e;letter-spacing:.1em;margin-right:2px}
+  .sh-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 9px;border-radius:99px;border:1.5px solid var(--c);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .sh-chip .ai{width:16px;height:16px}
+  .sh-chip.on{background:var(--c);color:#fff}
+  .sh-chip.on::after{content:"✕";font-size:11px;margin-left:4px}
+  .sh-none{font-size:13px;color:#766f5e}
+  .sh-all{display:block;margin:16px auto 0;height:38px;padding:0 18px;border-radius:99px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .sh-all.done{background:var(--maroon);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -1832,7 +1871,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <div class="desk" id="deskB"><div class="desk-in">
       <div id="board"></div>
       <div class="board-foot"><button type="button" class="pill" id="clearB">清空排列區</button></div>
-      </div><button type="button" class="dreset" data-tip="恢復原本大小與位置" aria-label="恢復原本大小與位置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gest" aria-hidden="true"><div class="g-pc"><span class="g-mouse"><i></i></span><b>滾輪縮放・按住左鍵拖曳</b></div><div class="g-mb"><span class="g-f g1"></span><span class="g-f g2"></span><b>兩指縮放・拖曳移動</b></div></div></div>
+      </div><button type="button" class="dreset" data-tip="恢復原本大小與位置" aria-label="恢復原本大小與位置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gest" aria-hidden="true"><div class="g-pc"><span class="g-mouse"><i></i></span><b>滾輪縮放・按住左鍵拖曳</b></div><div class="g-mb"><span class="g-f g1"></span><span class="g-f g2"></span><b>左右滑動・兩指縮放</b></div></div></div>
     </section>
   </div>
 </section>
@@ -2092,6 +2131,10 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 
 <div class="npanel" id="npanel" hidden role="dialog" aria-label="占星筆記"><div class="np-head"><button type="button" class="np-grab" id="npGrab" aria-label="收起筆記"><i></i></button><b>占星筆記</b><button type="button" class="np-x" id="npX" aria-label="收起筆記">✕</button></div><div class="np-body" id="npBody"></div></div>
+<div class="sheet" id="sheet" role="region" aria-label="卡牌">
+  <div class="sh-head" id="shHead"><span class="sh-grip" aria-hidden="true"></span><div class="sh-t" id="shT"></div><div class="sh-hint" id="shHint">︿ 往上拉看卡牌</div></div>
+  <div class="sh-body" id="shBody"></div>
+</div>
 <div class="mbar" id="mbar" hidden></div>
 <div class="msheet" id="msheet" hidden><div class="ms-bg" data-msclose></div><div class="ms-panel" role="dialog" aria-modal="true" aria-label="查詢與卡牌清單"><button type="button" class="ms-grab" data-msclose aria-label="收起"><i></i></button><div class="ms-body"><div id="msF"></div><div id="msL"></div></div></div></div>
 <div class="coach" id="coach" hidden aria-live="polite">
@@ -2202,7 +2245,7 @@ function compute(){
     msg(ST.info,1);render();
   }catch(e){msg(typeof e=="string"?e:"計算失敗："+(e.message||e))}
 }
-function render(){draw();table();grid();classical();cards();aspects();sizeMV();if(typeof DC!=="undefined"&&DC)DC.top();if(typeof mbarR=="function")mbarR()}
+function render(){draw();table();grid();classical();cards();aspects();sizeMV();if(typeof shR=="function")shR();if(typeof DC!=="undefined"&&DC)DC.top();if(typeof mbarR=="function")mbarR()}
 /* 直式畫面：切換區高度＝星盤與先天尊貴表較高者 */
 const VMQ=matchMedia("(max-width:1023px)");
 function sizeMV(){const mv=$("mview");if(!mv||!mv.offsetParent||!mv.clientWidth)return;if(!VMQ.matches){mv.style.height="";return}
@@ -2496,9 +2539,9 @@ const CHART_T={name:"網站導覽",off:1,total:9,steps:[
  {t:()=>MSQ.matches?$("mbNow"):$("now"),h:"現在天象",x:()=>"看此刻天空的星盤。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>"點星盤上的行星，就會出現它的卡牌。"},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。"},
- {t:()=>$("cards"),h:"三張卡牌",x:()=>"行星＋星座＋宮位，串成一句話。試著照關鍵字造句，或按右上「＋」，把卡牌帶到占星卡牌頁練習。"},
- {t:()=>$("abar"),h:"相位",x:()=>"點相位符號，看這顆行星和另一顆行星的互動。",skip:()=>!$("abar").children.length},
- {t:()=>$("deskC"),h:"放大縮小・移動",x:GSTXT,g:true,last:"開始查詢星盤"}],
+ {t:()=>MSQ.matches?$("sheet"):$("cards"),on:()=>{if(MSQ.matches)shOpen(true)},wait:1,h:"三張卡牌",x:()=>MSQ.matches?"行星＋星座＋宮位，串成一句話。卡牌區可以往上拉開、往下收合，左右滑動看三張卡牌，按卡牌右上「＋」帶到占星卡牌頁練習。":"行星＋星座＋宮位，串成一句話。試著照關鍵字造句，或按右上「＋」，把卡牌帶到占星卡牌頁練習。"},
+ {t:()=>MSQ.matches?$("shAs"):$("abar"),on:()=>{if(MSQ.matches)shOpen(true)},wait:1,h:"相位",x:()=>MSQ.matches?"點相位，另一顆行星的卡牌會接在相位卡下面，兩顆行星可以一起比對；再點一次就收起來。":"點相位符號，看這顆行星和另一顆行星的互動。",skip:()=>MSQ.matches?!(ST&&aspL().length):!$("abar").children.length},
+ {t:()=>$("deskC"),h:"放大縮小・移動",x:GSTXT,g:true,last:"開始查詢星盤",skip:()=>MSQ.matches}],
  back:()=>introOpen(),pre:()=>{if(document.body.dataset.view!="chart")view("chart");if(document.body.classList.contains("mv-fold"))$("mvFold").click()}};
 function coStart(T){if(!T)T=CARDS_T;COS=T;if(T===CARDS_T&&typeof ltSet=="function"){ltSet("lib");npClose()}if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
   document.body.classList.add("co-on");document.querySelectorAll(".desk .gest.on").forEach(g=>g.classList.remove("on"));$("coach").hidden=false;const g=document.querySelector(".gest");$("coG").innerHTML=g?g.innerHTML:"";coGo(0,1)}
@@ -2612,14 +2655,15 @@ function zoomArea(areas,key,target,prop){let z=1;try{z=+localStorage.getItem(key
     el.addEventListener("gesturechange",e=>{e.preventDefault();if(!TOUCH)set(g0*e.scale)});})}
 /* ---------- 桌面式卡牌區：整區一起放大縮小、拖曳移動 ---------- */
 var MQM=matchMedia("(max-width:760px), (orientation:portrait) and (max-width:1100px)");
-function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelector(".desk-in");let z=1,x=0,y=0,st=0,userZ=false;try{if(!MQM.matches){z=+localStorage.getItem(key)||1;userZ=!!localStorage.getItem(key)}}catch(e){}
+function desk(id,key,skip,keep){const D=$(id);if(!D)return null;const I=D.querySelector(".desk-in");let z=1,x=0,y=0,st=0,userZ=false;try{if(!MQM.matches){z=+localStorage.getItem(key)||1;userZ=!!localStorage.getItem(key)}}catch(e){}
   const W=()=>D.clientWidth,H=()=>D.clientHeight,ap=()=>{I.style.transform=`translate(${x}px,${y}px) scale(${z})`;I.style.setProperty("--dz",z)};
   const fit=()=>{if(!MQM.matches){D.style.height="";return}D.style.height=Math.round(Math.max(240,I.offsetHeight*z+16))+"px"};
   const clamp=()=>{const cw=CW()*z,ch=I.offsetHeight*z,w=W(),h=H();x=Math.min(Math.max(x,Math.min(0,w-cw)-w*.4),Math.max(0,w-cw)+w*.4);if(MQM.matches){y=0;return}y=Math.min(Math.max(y,Math.min(0,h-ch)-h*.3),h*.4)};
   const save=()=>{userZ=true;fit();clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(key,z.toFixed(2))}catch(e){}},300)};
   const zoomAt=(nz,cx,cy)=>{nz=Math.min(2.4,Math.max(.4,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;clamp();ap();save()};
   const CW=()=>Math.max(I.offsetWidth,I.scrollWidth);
-  const home=(auto)=>{if(!W())return;if(auto!==false&&MQM.matches&&!userZ){const f=Math.min(1,(W()-28)/CW());if(f<1)z=f}fit();x=(W()-CW()*z)/2;y=0;clamp();ap()};
+  const hx=()=>keep&&MQM.matches&&CW()*z>W()?0:(W()-CW()*z)/2;
+  const home=(auto)=>{if(!W())return;if(auto!==false&&MQM.matches&&!userZ){const f=Math.min(1,(W()-28)/CW());if(f<1)z=keep?1:f}fit();x=hx();y=0;clamp();ap()};
   const anim=f=>{I.classList.add("anim");f();setTimeout(()=>I.classList.remove("anim"),380)};
   D.addEventListener("wheel",e=>{if(e.target.closest(".abar,.dreset"))return;e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*(e.ctrlKey?.012:.0018)),W()/2,H()/2)},{passive:false});
   let drag=null;
@@ -2628,7 +2672,8 @@ function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelect
   const up=e=>{if(!drag)return;if(drag.mv){D.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true});setTimeout(()=>D.classList.remove("dragging"),0)}drag=null};
   D.addEventListener("pointerup",up);D.addEventListener("pointercancel",up);
   let s1=null;
-  D.addEventListener("touchstart",e=>{if(e.touches.length==1&&!e.target.closest(skip)){const t=e.touches[0];s1={sx:t.clientX,sy:t.clientY,x0:x,y0:y,mode:0}}else s1=null},{passive:true});
+  const tskip=keep?"button,.dreset":skip;
+  D.addEventListener("touchstart",e=>{if(e.touches.length==1&&!e.target.closest(tskip)){const t=e.touches[0];s1={sx:t.clientX,sy:t.clientY,x0:x,y0:y,mode:0}}else s1=null},{passive:true});
   D.addEventListener("touchmove",e=>{if(!s1||e.touches.length!=1)return;const t=e.touches[0],dx=t.clientX-s1.sx,dy=t.clientY-s1.sy;
     if(!s1.mode){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2)s1.mode=1;else if(Math.abs(dy)>8)s1.mode=2}
     if(s1.mode==1){e.preventDefault();x=s1.x0+dx;clamp();ap()}},{passive:false});
@@ -2642,18 +2687,18 @@ function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelect
   D.querySelector(".dreset").addEventListener("click",e=>{e.stopPropagation();userZ=false;try{localStorage.removeItem(key)}catch(_){}anim(()=>{z=1;home()})});
   let lw=0;const ro=new ResizeObserver(()=>{const w=W();if(w&&w!==lw){lw=w;home()}});ro.observe(D);
   ap();requestAnimationFrame(home);
-  return {top(){fit();anim(()=>{x=(W()-CW()*z)/2;y=0;clamp();ap()})},home,fit,reveal(el){if(!el)return;const t=el.offsetTop*z+y;if(t>H()*.55||t<0)anim(()=>{y=-el.offsetTop*z+H()*.12;clamp();ap()})}};
+  return {top(){fit();anim(()=>{x=hx();y=0;clamp();ap()})},home,fit,reveal(el){if(!el)return;const t=el.offsetTop*z+y;if(t>H()*.55||t<0)anim(()=>{y=-el.offsetTop*z+H()*.12;clamp();ap()})}};
 }
 var DC=desk("deskC","cuicui-desk-chart","button,.abar,.dreset");
 (()=>{if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("inview",e.isIntersecting&&e.intersectionRatio>.15)),{threshold:[0,.15,.3]});["deskC","deskB"].forEach(id=>$(id)&&io.observe($(id)))})();
-const GSEEN={};
+const GKEY="cuicui-gest-v1";let GSEEN={};try{GSEEN=JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){}
 function gestShow(id){if(GSEEN[id])return;const bc=document.body.classList;if(bc.contains("mem-on")||bc.contains("co-on")||bc.contains("how-on")||bc.contains("intro-on")||$("boot")){if(bc.contains("co-on"))GSEEN[id]=1;return}const D=$(id);if(!D||!D.offsetParent)return;const r=D.getBoundingClientRect(),vb=innerHeight-(MQM.matches?70:0),cy=(Math.max(r.top,60)+Math.min(r.bottom,vb))/2;if(Math.min(r.bottom,vb)-Math.max(r.top,60)<Math.min(150,r.height*.5))return;const g0=D.querySelector(".gest");g0.style.top=(cy-r.top-r.height/2)+"px";
-  GSEEN[id]=1;const g=D.querySelector(".gest");g.classList.remove("on");void g.offsetWidth;g.classList.add("on");setTimeout(()=>g.classList.remove("on"),3200)}
+  GSEEN[id]=1;try{localStorage.setItem(GKEY,JSON.stringify(GSEEN))}catch(e){}const g=D.querySelector(".gest");g.classList.remove("on");void g.offsetWidth;g.classList.add("on");setTimeout(()=>g.classList.remove("on"),3200)}
 function gestChk(){if(ST)gestShow("deskC");if(document.body.dataset.view=="cards")gestShow("deskB")}
 addEventListener("scroll",gestChk,{passive:true});setInterval(gestChk,700);
 function deskFix(){if(!MQM.matches)return;["deskC","deskB"].forEach(id=>{const D=$(id);if(!D||!D.offsetParent)return;const r=D.getBoundingClientRect(),mb=$("mbar"),mh=mb&&!mb.hidden?mb.offsetHeight:62,gap=Math.max(mh+14,innerHeight-r.bottom+10);D.style.setProperty("--fb",gap+"px")})}
 addEventListener("scroll",deskFix,{passive:true});addEventListener("resize",deskFix);setInterval(deskFix,500);
-var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset");
+var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset",1);
 /* ---------- 等待頁＋網站導覽 ---------- */
 const T0=Date.now(),INTROK="cuicui-intro-v1";let BOOTED=false;
 function bootDone(){if(BOOTED)return;BOOTED=true;const w=Math.max(0,1600-(Date.now()-T0));setTimeout(()=>{const b=$("boot");b.classList.add("out");setTimeout(()=>b.remove(),500);
@@ -2681,6 +2726,42 @@ var NOTESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3
 /* ---------- 手機：下方工作列＋從下方拉出的面板（星盤頁＝輸入星盤資料、卡牌頁＝卡牌清單） ---------- */
 var MSQ=matchMedia("(max-width:760px), (orientation:portrait) and (max-width:1100px)");
 var HOMEF={p:$("f").parentNode,n:$("f").nextSibling},HOMEL={p:$("lib").parentNode,n:$("lib").nextSibling};
+
+/* ---------- 手機：星盤頁底部抽屜（行星 A 三張 → 相位卡 → 行星 B 三張，和電腦版同樣的順序） ---------- */
+var SH={};
+function shActive(){return typeof MSQ!="undefined"&&MSQ&&MSQ.matches&&document.body.dataset.view=="chart"&&!!ST}
+function shOpen(o){document.body.classList.toggle("sh-open",!!o&&shActive());$("shHint").textContent=o?"﹀ 往下收合":"︿ 往上拉看卡牌"}
+function shSync(){const on=shActive();document.body.classList.toggle("sh-on",on);if(!on)document.body.classList.remove("sh-open")}
+function shPeek(){const h=$("shHead");if(h&&h.offsetHeight)document.documentElement.style.setProperty("--peek",h.offsetHeight+"px")}
+const shC=id=>`<div class="cbox">${cardHTML(id)}<button type="button" class="cadd" data-add="${id}" data-tip="加入卡牌頁" aria-label="加入卡牌頁">${ADDSVG}</button></div>`;
+function shR(){if(!SH||!$("sheet"))return;shSync();if(!ST)return;const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),L=aspL();
+  if(ST.aq!=null&&!L[ST.aq])ST.aq=null;
+  $("shT").textContent=`${P[sel][0]}・${S[f.s][0]}・第${p.h}宮`;
+  const A3=["P"+sel,"S"+f.s,"H"+(p.h-1)];
+  let h=`<div class="sh-row">${A3.map(shC).join("")}</div>`;
+  h+=`<div class="sh-as" id="shAs"><span>相位</span>`+(L.length?L.map((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k],on=ST.aq===j;return `<button type="button" class="sh-chip${on?" on":""}" data-j="${j}" style="--c:${A[3]}" aria-pressed="${on}" aria-label="${A[0]} ${P[o][0]}">${on?AI(q.k,"#fff"):AI(q.k)}${P[o][0]}</button>`}).join(""):`<span class="sh-none">這顆行星目前沒有主要相位</span>`)+`</div>`;
+  let add=()=>{R.push(A3);saveR()},lab="把這三張加入卡牌頁";
+  if(ST.aq!=null){const q=L[ST.aq],o=q.a==sel?q.b:q.a,g=fmt(pl[o].lon),B3=["P"+o,"S"+g.s,"H"+(pl[o].h-1)];
+    h+=`<div class="sh-mid" id="shMid">${shC("A"+q.k)}</div><div class="sh-row">${B3.map(shC).join("")}</div>`;
+    add=()=>{R.push(A3,["A"+q.k],B3);saveR()};lab="整組加入卡牌頁"}
+  h+=`<button type="button" class="sh-all" id="shAll">${lab}</button>`;
+  $("shBody").innerHTML=h;
+  $("shAll").onclick=()=>{add();const b=$("shAll");b.classList.add("done");b.textContent="已加入卡牌頁 ✓";setTimeout(()=>{b.classList.remove("done");b.textContent=lab},1600)};
+  requestAnimationFrame(shPeek)}
+(()=>{const sh=$("sheet"),hd=$("shHead");
+  sh.addEventListener("click",e=>{const c=e.target.closest(".sh-chip");if(c){const j=+c.dataset.j;ST.aq=ST.aq===j?null:j;shR();return}
+    if(e.target.closest("#shHead"))shOpen(!document.body.classList.contains("sh-open"))});
+  let y0=null,mv=false;
+  hd.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;mv=false},{passive:true});
+  hd.addEventListener("touchmove",e=>{if(y0==null)return;if(Math.abs(e.touches[0].clientY-y0)>8)mv=true;e.preventDefault()},{passive:false});
+  hd.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(!mv)return;if(dy<-30)shOpen(true);else if(dy>30)shOpen(false);hd.addEventListener("click",ev=>{ev.stopPropagation()},{capture:true,once:true})},{passive:true});
+  const B=$("shBody");let b0=null;
+  B.addEventListener("touchstart",e=>{b0=B.scrollTop<=0?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  B.addEventListener("touchend",e=>{if(!b0)return;const t=e.changedTouches[0],dx=t.clientX-b0.x,dy=t.clientY-b0.y;b0=null;if(dy>70&&Math.abs(dy)>Math.abs(dx)*1.5)shOpen(false)},{passive:true});
+  new MutationObserver(shSync).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+  MSQ.addEventListener&&MSQ.addEventListener("change",shR);
+  addEventListener("resize",shPeek);
+  if(ST)shR()})();
 function msOpen(){const v=document.body.dataset.view;if(v!="chart"&&v!="cards")return;if(typeof npClose=="function")npClose();const s=$("msheet");$("msF").hidden=v!="chart";$("msL").hidden=v!="cards";s.hidden=false;document.body.classList.add("ms-on");requestAnimationFrame(()=>s.classList.add("on"))}
 function msClose(){const s=$("msheet");if(!s)return;if(s.hidden)return;s.classList.remove("on");document.body.classList.remove("ms-on");setTimeout(()=>{if(!s.classList.contains("on"))s.hidden=true},280)}
 function mbarR(){if(!MSQ||!HOMEF)return;const b=$("mbar"),v=document.body.dataset.view,on=MSQ.matches&&(v=="chart"||v=="cards");b.hidden=!on;document.body.classList.toggle("mbar-on",on);if(!on)return;
