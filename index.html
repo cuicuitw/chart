@@ -417,6 +417,8 @@ body[data-view=blog] .top,body[data-view=post] .top{background:#a59c88}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .plan{position:relative;background:#fff;border:1.5px solid var(--maroon);border-radius:22px;padding:24px 24px 22px;display:grid;gap:10px;align-content:start}
 .plan.main{background:#fff}
+.plans.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto}
+.plan .plan-x{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.8}
 .plan .badge{position:absolute;top:-13px;left:22px;background:var(--yellow);border:1.5px solid var(--maroon);color:var(--maroon);border-radius:99px;padding:1px 14px;font-size:13px;font-weight:900;letter-spacing:.1em}
 .price{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
 .price b{font-family:var(--en);font-weight:800;font-size:34px;line-height:1;color:var(--maroon)}
@@ -1788,22 +1790,33 @@ body.cards-wip #vCards>.wip{display:block}
 body.cards-wip #vCards>.wip~*{display:none!important}
 body.cards-wip[data-view=cards] #mbar{display:none!important}
 .wip{max-width:560px;margin:0 auto;padding:56px 24px 72px;text-align:left}
-.wip h2{margin:0 0 6px;color:var(--pink);font-size:24px;font-weight:900;letter-spacing:.12em}
+.wip h2{display:flex;align-items:flex-end;gap:10px;margin:0 0 6px;color:var(--pink);font-size:24px;font-weight:900;letter-spacing:.12em}
+.wip .wip-pen{position:relative;width:54px;height:30px;flex:none}
+.wip .wip-pen svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wip .wip-pen .ln{fill:none;stroke:var(--maroon2);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:wipLine 2.4s ease-in-out infinite}
+.wip .wip-pen .pc{animation:wipPen 2.4s ease-in-out infinite}
+@keyframes wipLine{0%{stroke-dashoffset:60}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+@keyframes wipPen{0%{transform:translate(0,0) rotate(0)}12%{transform:translate(8px,-3px) rotate(-6deg)}25%{transform:translate(16px,1px) rotate(4deg)}38%{transform:translate(24px,-3px) rotate(-6deg)}55%{transform:translate(32px,0) rotate(0)}80%{transform:translate(32px,0) rotate(0)}100%{transform:translate(0,0) rotate(0)}}
 .wip .wip-sub{margin:0 0 28px;color:var(--mute);font-size:15px;line-height:1.9}
-.wip .wip-num{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;color:var(--maroon);font-weight:900}
-.wip .wip-num b{font-size:40px;line-height:1}
+.wip .wip-tot{background:#fff;border:1.5px solid var(--maroon);border-radius:18px;padding:18px 20px 20px;margin:0 0 14px}
+.wip .wip-num{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;color:var(--maroon);font-weight:900}
+.wip .wip-num b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
 .wip .wip-num span{font-size:16px;color:var(--brown)}
-.wip .wip-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 28px}
-.wip .wip-bar i{display:block;height:100%;background:var(--pink);border-radius:99px}
-.wip ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.wip li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
-.wip li .wn{flex:none;width:4.5em;font-weight:900;letter-spacing:.1em}
-.wip li .wb{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.wip li .wb i{display:block;height:100%;background:var(--pink2)}
-.wip li .wc{flex:none;width:4.5em;text-align:right;color:var(--brown);font-variant-numeric:tabular-nums}
-.wip li.done .wb i{background:var(--pink)}
+.wip .wip-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.wip i.fill{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
+.wip .wip-bar i.fill{background:var(--pink)}
+.wip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wip li{background:#fff;border:1.5px solid var(--khaki);border-radius:16px;padding:14px 16px 16px;display:grid;gap:10px}
+.wip li .wt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wip li .wn{font-weight:900;letter-spacing:.1em;font-size:16px;color:var(--ink)}
+.wip li .wc{color:var(--brown);font-variant-numeric:tabular-nums;font-size:15px}
+.wip li .wb{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.wip li .wb i.fill{background:var(--pink2)}
+.wip li.done{border-color:var(--pink)}
+.wip li.done .wb i.fill{background:var(--pink)}
 .wip li.done .wc{color:var(--maroon);font-weight:900}
 .wip .wip-go{margin-top:32px;border:0;background:#a59c88;color:#fff;border-radius:99px;padding:12px 32px;font:inherit;font-weight:900;font-size:16px;letter-spacing:.12em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.wip .wip-pen .ln,.wip .wip-pen .pc{animation:none}.wip .wip-pen .ln{stroke-dashoffset:0}.wip i.fill{transition:none}}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -1992,16 +2005,12 @@ body.cards-wip[data-view=cards] #mbar{display:none!important}
 <div class="bk-top"><p class="bk-eye"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>占星服務說明<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></p><h2 id="bkT">預約占星</h2></div>
 
 <h3>諮詢內容</h3>
-<div class="plans">
+<div class="plans one">
 <article class="plan main"><span class="badge">60 分鐘諮詢</span>
 <div class="price"><b>$2,500</b><span>／60 分鐘</span></div>
-<p class="tag">諮詢以時間為單位，在時數內不限本命或流年。</p>
-<p>事業、人際、家庭、內在狀態……等議題皆可自由提問。</p>
-</article>
-<article class="plan"><span class="badge">30 分鐘諮詢</span>
-<div class="price"><b>$1,500</b><span>／30 分鐘</span></div>
-<p class="tag">本服務專為已預約過的朋友提供</p>
-<p>主要針對單一事件或事件的後續延伸問題進行解答。</p>
+<p class="tag">諮詢以時間為單位，在時數內不限問題。</p>
+<p>本服務為解讀個人本命盤，人生之中的重要事項與自我認識，主要是認自己與世界互動的底層邏輯，事業、人際、家庭、內在狀態、人生方向……等議題皆可自由提問。</p>
+<p class="plan-x">＊不包含卜卦服務<br>＊不接受看第三者星盤</p>
 </article>
 </div>
 
@@ -2014,7 +2023,7 @@ body.cards-wip[data-view=cards] #mbar{display:none!important}
 <p class="note">※ 占星提供理解脈絡與選擇指引，非通靈，也無法代您做決定。</p></div></details>
 <details><summary><span class="q">Q2</span>諮詢是用什麼形式進行？</summary><div class="a">
 <p>全程採 LINE 官方帳號語音通話，見面諮詢僅開放苗栗竹南區域。</p>
-<ul><li>諮詢時間：依方案為 60 分鐘或 30 分鐘。</li><li>預約時間到時，我會在官方 LINE 主動發送通話邀請。</li><li>過程中歡迎自行錄音，以便日後反覆聆聽。</li></ul></div></details>
+<ul><li>諮詢時間：每次 60 分鐘。</li><li>預約時間到時，我會在官方 LINE 主動發送通話邀請。</li><li>過程中歡迎自行錄音，以便日後反覆聆聽。</li></ul></div></details>
 <details><summary><span class="q">Q3</span>我該如何完成預約？</summary><div class="a">
 <p>在官方 LINE 圖文選單「占星服務說明」了解方案，並依循以下步驟：</p>
 <ol><li>輸入「預約」，系統將自動發送表單。</li><li>填寫表單並回傳。</li><li>待我與您確認時間後，3 天內完成匯款並提供截圖或帳號後五碼，即完成預約。</li></ol></div></details>
@@ -2702,7 +2711,7 @@ function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
   document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v==v;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
-  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
+  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="cards"&&typeof wipAnim=="function")wipAnim();if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
   requestAnimationFrame(()=>{if(v=="chart"&&ST)sizeMV();if(v=="chart"&&DC)DC.home();if(v=="cards"&&DB)DB.home()});
   if(v!="post"){resetMeta();const base=/^\/blog\//.test(location.pathname)?"/":location.pathname;try{history.replaceState(null,"",HASH[v]?base+HASH[v]:base+location.search)}catch(e){}}
   window.scrollTo(0,0);
@@ -2948,17 +2957,30 @@ async function admMembersOpen(){
 /* ---------- 占星卡牌創作中：畫好幾張就改這裡的數字 ---------- */
 const WIP_ON=true;
 const WIP=[["行星",7,10],["星座",12,12],["宮位",3,12],["相位",0,5]];
+const PEN='<svg viewBox="0 0 54 30" aria-hidden="true"><path class="ln" d="M4 26 Q12 22 18 26 T32 26 T46 25"/><g class="pc"><g transform="translate(4 -2) rotate(35 6 26)"><rect x="3" y="4" width="6" height="18" rx="1.5" fill="#fff79a" stroke="#2b2b2b" stroke-width="1.4"/><path d="M3 22 L6 28 L9 22 Z" fill="#fefbf4" stroke="#2b2b2b" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.2 26.4 L6 28 L6.8 26.4 Z" fill="#2b2b2b"/><rect x="3" y="1" width="6" height="4" rx="1.5" fill="#dd76a5" stroke="#2b2b2b" stroke-width="1.4"/></g></g></svg>';
 function wipR(){
   let adm=false;try{adm=localStorage.getItem("cuicui-admin")=="1"}catch(e){}
   const on=WIP_ON&&!adm;document.body.classList.toggle("cards-wip",on);
   const ab=document.querySelector(".ab-go");if(ab){ab.dataset.go=on?"chart":"cards";ab.textContent=on?"開始查詢星盤":"開始玩占星卡牌"}
   if(!on)return;
   const d=WIP.reduce((a,r)=>a+r[1],0),t=WIP.reduce((a,r)=>a+r[2],0);
-  $("wip").innerHTML=`<h2>占星卡牌創作中</h2><p class="wip-sub">每一張卡牌都是我一筆一筆畫出來。全部完成之後，會在這裡跟大家見面。</p>`+
-    `<p class="wip-num"><b>${d}</b><span>／ ${t} 張完成</span></p><div class="wip-bar"><i style="width:${d/t*100}%"></i></div>`+
-    `<ul>${WIP.map(([n,a,b])=>`<li class="${a==b?"done":""}"><span class="wn">${n}</span><span class="wb"><i style="width:${a/b*100}%"></i></span><span class="wc">${a} / ${b}</span></li>`).join("")}</ul>`+
+  $("wip").innerHTML=`<h2>占星卡牌創作中<span class="wip-pen">${PEN}</span></h2><p class="wip-sub">每一張卡牌都是我一筆一筆畫出來。全部完成之後，會在這裡跟大家見面。</p>`+
+    `<div class="wip-tot"><p class="wip-num"><b data-n="${d}">0</b><span>／ ${t} 張完成</span></p><div class="wip-bar"><i class="fill" data-w="${d/t*100}"></i></div></div>`+
+    `<ul>${WIP.map(([n,a,b])=>`<li class="${a==b?"done":""}"><span class="wt"><span class="wn">${n}</span><span class="wc"><span data-n="${a}">0</span> / ${b}</span></span><span class="wb"><i class="fill" data-w="${a/b*100}"></i></span></li>`).join("")}</ul>`+
     `<button type="button" class="wip-go" data-go="chart">先去查詢星盤</button>`;
   $("wip").querySelector(".wip-go").onclick=()=>view("chart");
+  if(document.body.dataset.view=="cards")wipAnim();
+}
+/* 進度條從 0 長出來、數字從 0 數上去（每次進到這頁都重播） */
+function wipAnim(){const w=$("wip");if(!w||!document.body.classList.contains("cards-wip"))return;
+  const fills=w.querySelectorAll("i.fill"),nums=w.querySelectorAll("[data-n]");
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  fills.forEach(f=>{f.style.transition="none";f.style.width="0"});void w.offsetHeight;
+  nums.forEach(n=>n.textContent=rm?n.dataset.n:"0");
+  if(rm){fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});return}
+  setTimeout(()=>{fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});
+    const t0=performance.now(),D=1200;(function tick(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+      nums.forEach(n=>n.textContent=Math.round(+n.dataset.n*e));if(k<1)requestAnimationFrame(tick)})(t0)},250);
 }
 wipR();
 /* 後台按鈕：只有站長帳號登入時才顯示（非站長看不到） */
