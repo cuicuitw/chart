@@ -2961,7 +2961,7 @@ const PEN='<svg viewBox="0 0 54 30" aria-hidden="true"><path class="ln" d="M4 26
 function wipR(){
   let adm=false;try{adm=localStorage.getItem("cuicui-admin")=="1"}catch(e){}
   const on=WIP_ON&&!adm;document.body.classList.toggle("cards-wip",on);
-  const ab=document.querySelector(".ab-go");if(ab){ab.dataset.go=on?"chart":"cards";ab.textContent=on?"開始查詢星盤":"開始玩占星卡牌"}
+  const ab=document.querySelector(".ab-go");if(ab){ab.dataset.go="cards";ab.textContent=on?"看卡牌創作進度":"開始玩占星卡牌"}
   if(!on)return;
   const d=WIP.reduce((a,r)=>a+r[1],0),t=WIP.reduce((a,r)=>a+r[2],0);
   $("wip").innerHTML=`<h2>占星卡牌創作中<span class="wip-pen">${PEN}</span></h2><p class="wip-sub">每一張卡牌都是我一筆一筆畫出來。全部完成之後，會在這裡跟大家見面。</p>`+
