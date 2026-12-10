@@ -1781,6 +1781,29 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-ex .ask::before{content:"✦ ";color:var(--maroon)}
 .tx-ao .tx-set{margin-top:10px}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){.tx-pair{grid-template-columns:minmax(0,1fr);gap:6px}.tx-link{height:22px}}
+
+/* ===== 占星卡牌創作中（站長登入才看得到卡牌） ===== */
+.wip{display:none}
+body.cards-wip #vCards>.wip{display:block}
+body.cards-wip #vCards>.wip~*{display:none!important}
+body.cards-wip[data-view=cards] #mbar{display:none!important}
+.wip{max-width:560px;margin:0 auto;padding:56px 24px 72px;text-align:left}
+.wip h2{margin:0 0 6px;color:var(--pink);font-size:24px;font-weight:900;letter-spacing:.12em}
+.wip .wip-sub{margin:0 0 28px;color:var(--mute);font-size:15px;line-height:1.9}
+.wip .wip-num{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;color:var(--maroon);font-weight:900}
+.wip .wip-num b{font-size:40px;line-height:1}
+.wip .wip-num span{font-size:16px;color:var(--brown)}
+.wip .wip-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 28px}
+.wip .wip-bar i{display:block;height:100%;background:var(--pink);border-radius:99px}
+.wip ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wip li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.wip li .wn{flex:none;width:4.5em;font-weight:900;letter-spacing:.1em}
+.wip li .wb{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.wip li .wb i{display:block;height:100%;background:var(--pink2)}
+.wip li .wc{flex:none;width:4.5em;text-align:right;color:var(--brown);font-variant-numeric:tabular-nums}
+.wip li.done .wb i{background:var(--pink)}
+.wip li.done .wc{color:var(--maroon);font-weight:900}
+.wip .wip-go{margin-top:32px;border:0;background:#a59c88;color:#fff;border-radius:99px;padding:12px 32px;font:inherit;font-weight:900;font-size:16px;letter-spacing:.12em;cursor:pointer}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -1903,6 +1926,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 
 <!-- ===== 占星卡牌 ===== -->
 <section id="vCards" class="view">
+  <div class="wip paper" id="wip"></div>
   <div class="split split-c">
     <aside class="pane pane-lib paper" aria-label="卡牌符號">
       <div class="lbars"><button type="button" class="libbar" id="libBtn" aria-expanded="false" aria-controls="lib">占星卡牌<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="libbar notebar" id="noteBtn" aria-expanded="false" aria-controls="notes">占星筆記<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -2301,7 +2325,7 @@ function hintSVG(x,y){const dx=300-x,dy=300-y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=
   hx=x+ux*15,hy=y+uy*15,dd=62+Math.abs(ux)*78+Math.abs(uy)*20,bx=x+ux*dd,by=y+uy*dd;
   return `<g class="hint2" aria-hidden="true"><circle class="rip" cx="${x}" cy="${y}" r="21"/><circle class="rip r2" cx="${x}" cy="${y}" r="21"/>`+
   `<g transform="translate(${hx} ${hy}) rotate(${rot})"><g class="hd"><path d="${HANDP}" transform="scale(1.9) translate(-11.5 -3)" fill="#fff" stroke="#2b2b2b" stroke-width=".9" stroke-linejoin="round"/></g></g>`+
-  `<g class="bub" transform="translate(${bx} ${by})"><rect x="-76" y="-18" width="152" height="36" rx="18"/><text y="1" text-anchor="middle" dominant-baseline="central">點行星，看卡牌</text></g></g>`}
+  `<g class="bub" transform="translate(${bx} ${by})"><rect x="-76" y="-18" width="152" height="36" rx="18"/><text y="1" text-anchor="middle" dominant-baseline="central">點行星，看關鍵字</text></g></g>`}
 const HINTI=1;let HINT=true;
 let PICKED=0;function pick(i){ST.sel=i;ST.aq=null;HINT=false;render();if(!PICKED++&&typeof GSEEN!="undefined"){delete GSEEN.deskC;setTimeout(gestChk,400)}}
 
@@ -2673,12 +2697,12 @@ $("coNext").onclick=()=>{if(COS.steps[COI].last)coEnd();else coGo(COI+1,1)};
 $("coPrev").onclick=()=>coGo(COI-1,-1);
 $("coSkip").onclick=()=>coEnd();
 addEventListener("resize",()=>{if(COI>=0)coPos()});addEventListener("scroll",()=>{if(COI>=0)coPos()},{passive:true});
-function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards")howOpen(true)},450)}
+function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip"))howOpen(true)},450)}
 function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
   document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v==v;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
-  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"){preloadCards();renderB();howFirst()}if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
+  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
   requestAnimationFrame(()=>{if(v=="chart"&&ST)sizeMV();if(v=="chart"&&DC)DC.home();if(v=="cards"&&DB)DB.home()});
   if(v!="post"){resetMeta();const base=/^\/blog\//.test(location.pathname)?"/":location.pathname;try{history.replaceState(null,"",HASH[v]?base+HASH[v]:base+location.search)}catch(e){}}
   window.scrollTo(0,0);
@@ -2920,9 +2944,26 @@ async function admMembersOpen(){
   ["fGen","fPlace","fAgeMin","fAgeMax","fQ"].forEach(i=>$(i).addEventListener("input",draw));
   draw();
 }
+
+/* ---------- 占星卡牌創作中：畫好幾張就改這裡的數字 ---------- */
+const WIP_ON=true;
+const WIP=[["行星",7,10],["星座",12,12],["宮位",3,12],["相位",0,5]];
+function wipR(){
+  let adm=false;try{adm=localStorage.getItem("cuicui-admin")=="1"}catch(e){}
+  const on=WIP_ON&&!adm;document.body.classList.toggle("cards-wip",on);
+  const ab=document.querySelector(".ab-go");if(ab){ab.dataset.go=on?"chart":"cards";ab.textContent=on?"開始查詢星盤":"開始玩占星卡牌"}
+  if(!on)return;
+  const d=WIP.reduce((a,r)=>a+r[1],0),t=WIP.reduce((a,r)=>a+r[2],0);
+  $("wip").innerHTML=`<h2>占星卡牌創作中</h2><p class="wip-sub">每一張卡牌都是我一筆一筆畫出來。全部完成之後，會在這裡跟大家見面。</p>`+
+    `<p class="wip-num"><b>${d}</b><span>／ ${t} 張完成</span></p><div class="wip-bar"><i style="width:${d/t*100}%"></i></div>`+
+    `<ul>${WIP.map(([n,a,b])=>`<li class="${a==b?"done":""}"><span class="wn">${n}</span><span class="wb"><i style="width:${a/b*100}%"></i></span><span class="wc">${a} / ${b}</span></li>`).join("")}</ul>`+
+    `<button type="button" class="wip-go" data-go="chart">先去查詢星盤</button>`;
+  $("wip").querySelector(".wip-go").onclick=()=>view("chart");
+}
+wipR();
 /* 後台按鈕：只有站長帳號登入時才顯示（非站長看不到） */
 function admBtnR(u){const ok=!!(u&&u.email===ADM_EMAIL&&u.emailVerified);const b=$("admBtn");if(b)b.hidden=!ok;const ma=$("memAdm");if(ma)ma.hidden=!ok;
-  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin")}catch(e){}
+  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin")}catch(e){}if(typeof wipR=="function")wipR();
 }
 
 /* 翠誌文章：列表、分類管理、編輯器 */
