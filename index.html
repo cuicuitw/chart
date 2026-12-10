@@ -1702,6 +1702,51 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .cmt-msg{font-size:13px;color:#776f5e}
 .cmt-login{font-size:14px;color:#776f5e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
+
+/* ===== 手機：星盤頁底部抽屜 ===== */
+.sheet{display:none}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  body.sh-on #vChart .pane-r{display:none!important}
+  body.sh-on.mbar-on{padding-bottom:calc(62px + var(--peek,140px) + 16px + env(safe-area-inset-bottom))}
+  body.sh-open{overflow:hidden}
+  body.sh-on .sheet{display:flex}
+  .sheet{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:55;flex-direction:column;height:calc(100dvh - 62px - 92px - env(safe-area-inset-bottom));max-height:820px;background:var(--cream);border-radius:22px 22px 0 0;border-top:1.5px solid var(--pink2);--sw:min(66vw,340px,calc((100dvh - 400px) / 1.5));box-shadow:0 -8px 24px rgba(60,55,45,.14);transform:translateY(calc(100% - var(--peek,140px)));transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  body.sh-open .sheet{transform:none}
+  .sh-head{flex:none;padding:8px 16px 12px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+  .sh-grip{display:block;width:44px;height:5px;border-radius:3px;background:#d9cfc0;margin:0 auto 10px}
+  .sh-t{font-weight:900;font-size:17px;letter-spacing:.06em;color:var(--maroon);text-align:center}
+  .sh-a{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;margin-top:10px;padding:2px 0;scrollbar-width:none;touch-action:pan-x}
+  .sh-a::-webkit-scrollbar{display:none}
+  .sh-chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 9px;border-radius:99px;border:1.5px solid var(--c);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .sh-chip .ai{width:16px;height:16px}
+  .sh-chip.on{background:var(--c);color:#fff}
+  .sh-none{font-size:13px;color:#766f5e;padding:7px 0}
+  .sh-hint{font-size:12px;color:#766f5e;text-align:center;margin-top:8px;letter-spacing:.06em}
+  body.sh-open .sh-hint{visibility:hidden}
+  body:not(.sh-open) .sh-tabs,body:not(.sh-open) .sh-body{visibility:hidden}
+  .sh-tabs{flex:none;display:flex;gap:6px;padding:0 14px 12px;justify-content:center}
+  .sh-tabs button{flex:1;max-width:100px;height:34px;border-radius:99px;border:1.5px solid #d9cfc0;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#766f5e;cursor:pointer}
+  .sh-tabs button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+  .sh-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 22px}
+  .sh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px calc((100vw - var(--sw)) / 2) 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sh-track::-webkit-scrollbar{display:none}
+  .sh-sl{flex:none;width:var(--sw);scroll-snap-align:center;display:grid;justify-items:center;gap:10px}
+  .sh-cap{font-size:13px;font-weight:700;color:#766f5e;letter-spacing:.1em}
+  .sh-sl .cw{width:100%}
+  .sh-add,.sh-all{height:38px;padding:0 18px;border-radius:99px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .sh-add.done,.sh-all.done{background:var(--maroon);color:#fff}
+  .sh-add.done::after{content:" ✓"}
+  .sh-all{display:block;margin:14px auto 0}
+  .sh-dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
+  .sh-dots i{width:7px;height:7px;border-radius:50%;background:#d9cfc0}
+  .sh-dots i.on{background:var(--maroon)}
+  .sh-ah{text-align:center;margin:12px 16px 12px}
+  .sh-ah b{font-size:16px;color:var(--ink);letter-spacing:.06em}
+  .sh-ah span{display:block;font-size:13px;color:#766f5e;margin-top:4px}
+  .sh-a2{margin:0 0 2px;padding:0 14px}
+  .sh-empty{text-align:center;font-size:14px;line-height:1.8;color:#766f5e;margin:30px 20px}
+}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -2095,6 +2140,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 </div>
 
 <div class="npanel" id="npanel" hidden role="dialog" aria-label="占星筆記"><div class="np-head"><button type="button" class="np-grab" id="npGrab" aria-label="收起筆記"><i></i></button><b>占星筆記</b><button type="button" class="np-x" id="npX" aria-label="收起筆記">✕</button></div><div class="np-body" id="npBody"></div></div>
+<div class="sheet" id="sheet" role="region" aria-label="卡牌">
+  <div class="sh-head" id="shHead"><span class="sh-grip" aria-hidden="true"></span><div class="sh-t" id="shT"></div><div class="sh-a" id="shA"></div><div class="sh-hint" id="shHint">︿ 往上拉看卡牌</div></div>
+  <div class="sh-tabs" id="shTabs" role="tablist"></div>
+  <div class="sh-body" id="shBody"></div>
+</div>
 <div class="mbar" id="mbar" hidden></div>
 <div class="msheet" id="msheet" hidden><div class="ms-bg" data-msclose></div><div class="ms-panel" role="dialog" aria-modal="true" aria-label="查詢與卡牌清單"><button type="button" class="ms-grab" data-msclose aria-label="收起"><i></i></button><div class="ms-body"><div id="msF"></div><div id="msL"></div></div></div></div>
 <div class="coach" id="coach" hidden aria-live="polite">
@@ -2205,7 +2255,7 @@ function compute(){
     msg(ST.info,1);render();
   }catch(e){msg(typeof e=="string"?e:"計算失敗："+(e.message||e))}
 }
-function render(){draw();table();grid();classical();cards();aspects();sizeMV();if(typeof DC!=="undefined"&&DC)DC.top();if(typeof mbarR=="function")mbarR()}
+function render(){draw();table();grid();classical();cards();aspects();sizeMV();if(typeof shR=="function")shR();if(typeof DC!=="undefined"&&DC)DC.top();if(typeof mbarR=="function")mbarR()}
 /* 直式畫面：切換區高度＝星盤與先天尊貴表較高者 */
 const VMQ=matchMedia("(max-width:1023px)");
 function sizeMV(){const mv=$("mview");if(!mv||!mv.offsetParent||!mv.clientWidth)return;if(!VMQ.matches){mv.style.height="";return}
@@ -2499,9 +2549,9 @@ const CHART_T={name:"網站導覽",off:1,total:9,steps:[
  {t:()=>MSQ.matches?$("mbNow"):$("now"),h:"現在天象",x:()=>"看此刻天空的星盤。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>"點星盤上的行星，就會出現它的卡牌。"},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。"},
- {t:()=>$("cards"),h:"三張卡牌",x:()=>"行星＋星座＋宮位，串成一句話。試著照關鍵字造句，或按右上「＋」，把卡牌帶到占星卡牌頁練習。"},
- {t:()=>$("abar"),h:"相位",x:()=>"點相位符號，看這顆行星和另一顆行星的互動。",skip:()=>!$("abar").children.length},
- {t:()=>$("deskC"),h:"放大縮小・移動",x:GSTXT,g:true,last:"開始查詢星盤"}],
+ {t:()=>MSQ.matches?$("sheet"):$("cards"),h:"三張卡牌",x:()=>MSQ.matches?"行星＋星座＋宮位，串成一句話。把下方卡牌區往上拉，左右滑動看三張卡牌，按「＋ 加入卡牌頁」帶到占星卡牌頁練習。":"行星＋星座＋宮位，串成一句話。試著照關鍵字造句，或按右上「＋」，把卡牌帶到占星卡牌頁練習。"},
+ {t:()=>MSQ.matches?$("shA"):$("abar"),h:"相位",x:()=>"點相位符號，看這顆行星和另一顆行星的互動。",skip:()=>MSQ.matches?!(ST&&aspL().length):!$("abar").children.length},
+ {t:()=>$("deskC"),h:"放大縮小・移動",x:GSTXT,g:true,last:"開始查詢星盤",skip:()=>MSQ.matches}],
  back:()=>introOpen(),pre:()=>{if(document.body.dataset.view!="chart")view("chart");if(document.body.classList.contains("mv-fold"))$("mvFold").click()}};
 function coStart(T){if(!T)T=CARDS_T;COS=T;if(T===CARDS_T&&typeof ltSet=="function"){ltSet("lib");npClose()}if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
   document.body.classList.add("co-on");document.querySelectorAll(".desk .gest.on").forEach(g=>g.classList.remove("on"));$("coach").hidden=false;const g=document.querySelector(".gest");$("coG").innerHTML=g?g.innerHTML:"";coGo(0,1)}
@@ -2686,6 +2736,48 @@ var NOTESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3
 /* ---------- 手機：下方工作列＋從下方拉出的面板（星盤頁＝輸入星盤資料、卡牌頁＝卡牌清單） ---------- */
 var MSQ=matchMedia("(max-width:760px), (orientation:portrait) and (max-width:1100px)");
 var HOMEF={p:$("f").parentNode,n:$("f").nextSibling},HOMEL={p:$("lib").parentNode,n:$("lib").nextSibling};
+
+/* ---------- 手機：星盤頁底部抽屜（點行星→摘要，往上拉→大卡牌，點相位→兩顆行星的故事） ---------- */
+var SH={tab:0};
+function shActive(){return typeof MSQ!="undefined"&&MSQ&&MSQ.matches&&document.body.dataset.view=="chart"&&!!ST}
+function shOpen(o){document.body.classList.toggle("sh-open",!!o&&shActive());$("shHint").textContent=o?"":"︿ 往上拉看卡牌"}
+function shSync(){const on=shActive();document.body.classList.toggle("sh-on",on);if(!on)document.body.classList.remove("sh-open")}
+function shPeek(){const h=$("shHead");if(h&&h.offsetHeight)document.documentElement.style.setProperty("--peek",h.offsetHeight+"px")}
+function shSlide(ids,caps){return `<div class="sh-track" id="shTrack">${ids.map((id,i)=>`<div class="sh-sl"><div class="sh-cap">${caps[i]}</div>${cardHTML(id)}<button type="button" class="sh-add" data-add="${id}">＋ 加入卡牌頁</button></div>`).join("")}</div><div class="sh-dots" id="shDots">${ids.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div>`}
+function shDone(b,t0,t1){b.classList.add("done");b.textContent=t1;setTimeout(()=>{b.classList.remove("done");b.textContent=t0},1600)}
+function shR(){if(!SH||!$("sheet"))return;shSync();if(!ST)return;const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),L=aspL();
+  if(SH.tab==3&&L.length&&(ST.aq==null||!L[ST.aq]))ST.aq=0;
+  $("shT").textContent=`${P[sel][0]}・${S[f.s][0]}・第${p.h}宮`;
+  const chips=L.map((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k];return `<button type="button" class="sh-chip${SH.tab==3&&ST.aq===j?" on":""}" data-j="${j}" style="--c:${A[3]}" aria-label="${A[0]} ${P[o][0]}">${SH.tab==3&&ST.aq===j?AI(q.k,"#fff"):AI(q.k)}${P[o][0]}</button>`}).join("");
+  $("shA").innerHTML=L.length?chips:`<span class="sh-none">這顆行星目前沒有主要相位</span>`;
+  $("shTabs").innerHTML=["行星","星座","宮位",`相位 ${L.length}`].map((t,i)=>`<button type="button" role="tab" data-t="${i}" aria-selected="${SH.tab==i}" class="${SH.tab==i?"on":""}">${t}</button>`).join("");
+  const B=$("shBody");
+  if(SH.tab<3){const ids=["P"+sel,"S"+f.s,"H"+(p.h-1)];
+    B.innerHTML=shSlide(ids,["行星・"+P[sel][0],"星座・"+S[f.s][0],"宮位・第"+p.h+"宮"])+`<button type="button" class="sh-all" id="shAll">把這三張加入卡牌頁</button>`;
+    $("shAll").onclick=()=>{R.push(ids);saveR();shDone($("shAll"),"把這三張加入卡牌頁","已加入卡牌頁 ✓")};
+    const tr=$("shTrack");tr.scrollLeft=SH.tab*tr.firstElementChild.offsetWidth+SH.tab*14;shDot(SH.tab)}
+  else if(!L.length){B.innerHTML=`<p class="sh-empty">${P[sel][0]}目前沒有和其他行星形成主要相位。<br>點星盤上其他行星看看吧。</p>`}
+  else{const q=L[ST.aq],o=q.a==sel?q.b:q.a,A=ASP[q.k],g=fmt(pl[o].lon);
+    B.innerHTML=`<div class="sh-ah"><b>${P[sel][0]} ${A[0]} ${P[o][0]}</b><span>${A[5]}</span></div>`+shSlide(["A"+q.k,"P"+o,"S"+g.s,"H"+(pl[o].h-1)],["相位・"+A[0],"行星・"+P[o][0],"星座・"+S[g.s][0],"宮位・第"+pl[o].h+"宮"])+`<button type="button" class="sh-all" id="shAll">整組加入卡牌頁</button>`;
+    $("shAll").onclick=()=>{R.push(["P"+sel,"S"+f.s,"H"+(p.h-1)],["A"+q.k],["P"+o,"S"+g.s,"H"+(pl[o].h-1)]);saveR();shDone($("shAll"),"整組加入卡牌頁","已加入卡牌頁 ✓")}}
+  const tr=$("shTrack");if(tr){let t=0;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const w=tr.firstElementChild.offsetWidth+14,i=Math.round(tr.scrollLeft/w);shDot(i);if(SH.tab<3&&i!==SH.tab){SH.tab=i;$("shTabs").querySelectorAll("button").forEach(b=>{const on=+b.dataset.t===i;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}},80)},{passive:true})}
+  requestAnimationFrame(shPeek)}
+function shDot(i){const d=$("shDots");if(d)[...d.children].forEach((e,j)=>e.classList.toggle("on",j===i))}
+(()=>{const sh=$("sheet"),hd=$("shHead");
+  sh.addEventListener("click",e=>{const c=e.target.closest(".sh-chip");if(c){e.stopPropagation();ST.aq=+c.dataset.j;SH.tab=3;shR();shOpen(true);return}
+    const t=e.target.closest(".sh-tabs button");if(t){const i=+t.dataset.t;if(i<3&&SH.tab<3){SH.tab=i;const tr=$("shTrack");tr.scrollTo({left:i*(tr.firstElementChild.offsetWidth+14),behavior:"smooth"});$("shTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.t===i))}else{SH.tab=i;shR()}return}
+    if(e.target.closest("#shHead"))shOpen(!document.body.classList.contains("sh-open"))});
+  let y0=null,mv=false;
+  hd.addEventListener("touchstart",e=>{if(e.target.closest(".sh-a"))return;y0=e.touches[0].clientY;mv=false},{passive:true});
+  hd.addEventListener("touchmove",e=>{if(y0==null)return;if(Math.abs(e.touches[0].clientY-y0)>8)mv=true;e.preventDefault()},{passive:false});
+  hd.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(!mv)return;if(dy<-30)shOpen(true);else if(dy>30)shOpen(false);hd.addEventListener("click",ev=>{ev.stopPropagation()},{capture:true,once:true})},{passive:true});
+  const B=$("shBody");let b0=null;
+  B.addEventListener("touchstart",e=>{b0=B.scrollTop<=0?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  B.addEventListener("touchend",e=>{if(!b0)return;const t=e.changedTouches[0],dx=t.clientX-b0.x,dy=t.clientY-b0.y;b0=null;if(dy>70&&Math.abs(dy)>Math.abs(dx)*1.5)shOpen(false)},{passive:true});
+  new MutationObserver(shSync).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+  MSQ.addEventListener&&MSQ.addEventListener("change",shR);
+  addEventListener("resize",shPeek);
+  if(ST)shR()})();
 function msOpen(){const v=document.body.dataset.view;if(v!="chart"&&v!="cards")return;if(typeof npClose=="function")npClose();const s=$("msheet");$("msF").hidden=v!="chart";$("msL").hidden=v!="cards";s.hidden=false;document.body.classList.add("ms-on");requestAnimationFrame(()=>s.classList.add("on"))}
 function msClose(){const s=$("msheet");if(!s)return;if(s.hidden)return;s.classList.remove("on");document.body.classList.remove("ms-on");setTimeout(()=>{if(!s.classList.contains("on"))s.hidden=true},280)}
 function mbarR(){if(!MSQ||!HOMEF)return;const b=$("mbar"),v=document.body.dataset.view,on=MSQ.matches&&(v=="chart"||v=="cards");b.hidden=!on;document.body.classList.toggle("mbar-on",on);if(!on)return;
