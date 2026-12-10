@@ -417,6 +417,8 @@ body[data-view=blog] .top,body[data-view=post] .top{background:#a59c88}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .plan{position:relative;background:#fff;border:1.5px solid var(--maroon);border-radius:22px;padding:24px 24px 22px;display:grid;gap:10px;align-content:start}
 .plan.main{background:#fff}
+.plans.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto}
+.plan .plan-x{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.8}
 .plan .badge{position:absolute;top:-13px;left:22px;background:var(--yellow);border:1.5px solid var(--maroon);color:var(--maroon);border-radius:99px;padding:1px 14px;font-size:13px;font-weight:900;letter-spacing:.1em}
 .price{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
 .price b{font-family:var(--en);font-weight:800;font-size:34px;line-height:1;color:var(--maroon)}
@@ -1699,6 +1701,125 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .cmt-msg{font-size:13px;color:#776f5e}
 .cmt-login{font-size:14px;color:#776f5e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
+
+/* ===== 星盤頁文字版（2026-12 取代插畫卡） ===== */
+#vChart .pane-r{display:block;overflow-y:auto;padding:30px max(40px,calc((100vw - 1440px)/2 + 40px)) 48px 40px}
+.tx{max-width:980px}
+.tx-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tx-ttl{margin:0;font-size:22px;color:var(--maroon);display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
+.tx-ttl .dot{color:var(--pink2);margin:0 8px}
+.tx-add{margin-left:auto;position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brown);background:#fff;color:var(--brown);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s,color .2s}
+.tx-add svg{width:16px;height:16px}
+.tx-add:hover{background:var(--brown);color:#fff}
+.tx-add.done{background:#4eabb5;border-color:#4eabb5;color:#fff}
+.xs{font-family:var(--sym);color:var(--pink);font-weight:400;margin-right:4px}
+.tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:14px 0 4px;overflow-wrap:anywhere}
+.tx-hint b,.tx-ex b{color:var(--maroon);font-weight:700}
+.tx-hint small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
+.tx-hint .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
+.tx-hint .ask::before{content:"✦ ";color:var(--maroon)}
+.tx-blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px 13px}
+.tx-kind{font-size:11.5px;color:var(--mute);letter-spacing:.15em}
+.tx-name{font-size:18px;font-weight:900;color:var(--maroon);margin:2px 0 3px}
+.tx-theme{font-size:13.5px;font-weight:700;color:var(--pink);margin-bottom:6px;overflow-wrap:anywhere}
+.tx-kw{font-size:14px;line-height:1.9;margin:0;text-align:justify;text-align-last:left;word-spacing:.55em}
+.tx-kw span{display:inline-block;white-space:nowrap;word-spacing:0}
+.tx-sh{margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.7;word-break:keep-all}
+.tx-sh b{font-weight:700;margin-right:6px}
+.tx-sm{margin-top:4px;font-size:12px;color:var(--mute)}
+.tx-art{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--blue);text-decoration:none;border-bottom:1px dashed var(--blue)}
+.tx-art.off{color:#b5ad9c;border-color:#d8cfbd}
+/* 可左右滑的框（手機主區、相位兩組） */
+.sw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sw-tabs{display:flex;border-bottom:1px solid var(--line)}
+.sw-tabs button{flex:1;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);padding:9px 0 8px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.sw-tabs button.on{color:var(--maroon);font-weight:700;border-bottom-color:var(--pink)}
+.sw-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.sw-tr::-webkit-scrollbar{display:none}
+.sw-tr>.tx-blk{flex:0 0 100%;scroll-snap-align:start;border:0;border-radius:0;padding-top:10px}
+.sw-tr>.tx-blk .tx-kind,.sw-tr>.tx-blk .tx-name{display:none}
+.sw-tabs .xs{margin-right:3px}
+.sw-dots{display:flex;justify-content:center;gap:5px;padding:0 0 10px}
+.sw-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s}
+.sw-dots i.on{background:var(--pink);width:16px;border-radius:3px}
+/* 主區：電腦三欄並排，手機變成可滑的框 */
+#cards{margin-top:12px}
+#cards .sw{background:none;border:0;border-radius:0;overflow:visible}
+#cards .sw-tabs,#cards .sw-dots{display:none}
+#cards .sw-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
+#cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px}
+#cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:block}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  #vChart .pane-r{padding:20px 16px 32px}
+  .tx-ttl{font-size:19px}
+  #cards .sw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  #cards .sw-tabs{display:flex}#cards .sw-dots{display:flex}
+  #cards .sw-tr{display:flex;overflow-x:auto;gap:0}
+  #cards .sw-tr>.tx-blk{border:0;border-radius:0;padding-top:10px}
+  #cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:none}
+}
+/* 相位 */
+.tx-ah{display:flex;align-items:center;gap:6px;margin:22px 0 6px;font-size:15px;color:var(--brown)}
+.tx-ah svg{width:17px;height:17px;color:var(--pink)}
+.tx-none{font-size:13.5px;color:var(--mute);margin:4px 0}
+.tx-ar{display:flex;align-items:center;gap:10px;width:100%;padding:10px 6px;font:inherit;font-size:14.5px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;color:inherit}
+.tx-ar .a{font-weight:900;color:var(--maroon);display:flex;align-items:center;flex-wrap:wrap}
+.tx-ar .ai{width:16px;height:16px;margin:0 4px 0 12px}
+.tx-ar .k{color:var(--mute);font-size:13px}
+.tx-ar .chev{margin-left:auto;width:16px;height:16px;color:var(--pink);flex:none;transition:transform .2s}
+.tx-ar[aria-expanded=true]{border-bottom-color:transparent}
+.tx-ar[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tx-ao{position:relative;background:#fff8fb;border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 14px 14px;margin:0 0 8px}
+.tx-aadd{position:absolute;right:-6px;top:-14px;width:28px;height:28px;z-index:2}
+.tx-aadd svg{width:13px;height:13px}
+.tx-link{display:grid;place-items:center}
+.tx-link .ai{width:22px;height:22px}
+.tx-ao[hidden]{display:none}
+.tx-pair{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;align-items:center}
+.tx-pair>.sw{min-width:0;align-self:stretch}
+.tx-ex{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.8;margin:12px 0 0;overflow-wrap:anywhere}
+.tx-ex small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
+.tx-ex .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
+.tx-ex .ask::before{content:"✦ ";color:var(--maroon)}
+.tx-ao .tx-set{margin-top:10px}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){.tx-pair{grid-template-columns:minmax(0,1fr);gap:6px}.tx-link{height:22px}}
+
+/* ===== 占星卡牌創作中（站長登入才看得到卡牌） ===== */
+.wip{display:none}
+body.cards-wip #vCards>.wip{display:block}
+body.cards-wip #vCards>.wip~*{display:none!important}
+body.cards-wip[data-view=cards] #mbar{display:none!important}
+body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 .4H28M.4 0V28' stroke='%23ffbddb' stroke-width='.8' stroke-dasharray='1.6 3.067'/%3E%3C/svg%3E") 0 0/28px 28px;padding:34px 24px 54px;min-height:calc(100dvh - var(--topH,70px) - 30px);box-sizing:border-box}
+.wip{max-width:640px;margin:0 auto;text-align:left;background:#fefbf4;border:1px solid #a59c88;border-radius:52px;padding:48px 24px 44px}
+@media (max-width:760px){body.cards-wip #vCards{min-height:calc(100dvh - var(--topH,64px))}}
+@media (min-width:761px){body.cards-wip #vCards{padding:40px 24px 60px}.wip{max-width:720px;border-radius:64px;padding:60px 56px 56px}}
+.wip h2{display:flex;align-items:flex-end;gap:10px;margin:0 0 6px;color:var(--pink);font-size:24px;font-weight:900;letter-spacing:.12em}
+.wip .wip-pen{position:relative;width:54px;height:30px;flex:none}
+.wip .wip-pen svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wip .wip-pen .ln{fill:none;stroke:var(--maroon2);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:wipLine 2.4s ease-in-out infinite}
+.wip .wip-pen .pc{animation:wipPen 2.4s ease-in-out infinite}
+@keyframes wipLine{0%{stroke-dashoffset:60}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+@keyframes wipPen{0%{transform:translate(0,0) rotate(0)}12%{transform:translate(8px,-3px) rotate(-6deg)}25%{transform:translate(16px,1px) rotate(4deg)}38%{transform:translate(24px,-3px) rotate(-6deg)}55%{transform:translate(32px,0) rotate(0)}80%{transform:translate(32px,0) rotate(0)}100%{transform:translate(0,0) rotate(0)}}
+.wip .wip-sub{margin:0 0 28px;color:var(--mute);font-size:15px;line-height:1.9}
+.wip .wip-tot{background:#fff;border:1.5px solid var(--maroon);border-radius:18px;padding:18px 20px 20px;margin:0 0 14px}
+.wip .wip-num{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;color:var(--maroon);font-weight:900}
+.wip .wip-num b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.wip .wip-num span{font-size:16px;color:var(--brown)}
+.wip .wip-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.wip i.fill{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
+.wip .wip-bar i.fill{background:var(--pink)}
+.wip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wip li{background:#fff;border:1.5px solid var(--khaki);border-radius:16px;padding:14px 16px 16px;display:grid;gap:10px}
+.wip li .wt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wip li .wn{font-weight:900;letter-spacing:.1em;font-size:16px;color:var(--ink)}
+.wip li .wc{color:var(--brown);font-variant-numeric:tabular-nums;font-size:15px}
+.wip li .wb{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.wip li .wb i.fill{background:var(--pink2)}
+.wip li.done{border-color:var(--pink)}
+.wip li.done .wb i.fill{background:var(--pink)}
+.wip li.done .wc{color:var(--maroon);font-weight:900}
+.wip .wip-go{margin-top:32px;border:0;background:#a59c88;color:#fff;border-radius:99px;padding:12px 32px;font:inherit;font-weight:900;font-size:16px;letter-spacing:.12em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.wip .wip-pen .ln,.wip .wip-pen .pc{animation:none}.wip .wip-pen .ln{stroke-dashoffset:0}.wip i.fill{transition:none}}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -1808,18 +1929,20 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
         <button type="button" role="tab" id="tabC" aria-selected="false" data-p="c">古典參數</button>
       </div>
     </section>
-    <section class="pane pane-r" aria-label="卡牌與相位">
-      <div class="desk" id="deskC"><div class="desk-in">
-      <div class="sumrow"><h2 class="ttl" id="sum"></h2><button type="button" class="pill" id="send" hidden>把這三張加入卡牌頁</button></div>
-      <div class="trio" id="cards"></div>
+    <section class="pane pane-r" aria-label="星盤解讀">
+      <div class="tx" id="txC">
+      <div class="tx-top"><h2 class="ttl tx-ttl" id="sum"></h2></div>
+      <div class="tx-hint" id="txHint"></div>
+      <div id="cards"></div>
       <div id="asp"></div>
-      </div><div class="abar" id="abar"></div><button type="button" class="dreset" data-tip="恢復原本大小與位置" aria-label="恢復原本大小與位置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gest" aria-hidden="true"><div class="g-pc"><span class="g-mouse"><i></i></span><b>滾輪縮放・按住左鍵拖曳</b></div><div class="g-mb"><span class="g-f g1"></span><span class="g-f g2"></span><b>兩指縮放・拖曳移動</b></div></div></div>
+      </div>
     </section>
   </div>
 </section>
 
 <!-- ===== 占星卡牌 ===== -->
 <section id="vCards" class="view">
+  <div class="wip" id="wip"></div>
   <div class="split split-c">
     <aside class="pane pane-lib paper" aria-label="卡牌符號">
       <div class="lbars"><button type="button" class="libbar" id="libBtn" aria-expanded="false" aria-controls="lib">占星卡牌<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="libbar notebar" id="noteBtn" aria-expanded="false" aria-controls="notes">占星筆記<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -1885,16 +2008,12 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 <div class="bk-top"><p class="bk-eye"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>占星服務說明<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></p><h2 id="bkT">預約占星</h2></div>
 
 <h3>諮詢內容</h3>
-<div class="plans">
+<div class="plans one">
 <article class="plan main"><span class="badge">60 分鐘諮詢</span>
 <div class="price"><b>$2,500</b><span>／60 分鐘</span></div>
-<p class="tag">諮詢以時間為單位，在時數內不限本命或流年。</p>
-<p>事業、人際、家庭、內在狀態……等議題皆可自由提問。</p>
-</article>
-<article class="plan"><span class="badge">30 分鐘諮詢</span>
-<div class="price"><b>$1,500</b><span>／30 分鐘</span></div>
-<p class="tag">本服務專為已預約過的朋友提供</p>
-<p>主要針對單一事件或事件的後續延伸問題進行解答。</p>
+<p class="tag">諮詢以時間為單位，在時數內不限問題。</p>
+<p>本服務為解讀個人本命盤，人生之中的重要事項與自我認識，主要是認自己與世界互動的底層邏輯，事業、人際、家庭、內在狀態、人生方向……等議題皆可自由提問。</p>
+<p class="plan-x">＊不包含卜卦服務<br>＊不接受看第三者星盤</p>
 </article>
 </div>
 
@@ -1903,16 +2022,25 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 <h3>常見問題</h3>
 <div class="faq">
 <details open><summary><span class="q">Q1</span>占星可以解決什麼問題？</summary><div class="a">
-<ul><li>認識天賦資源、環境狀況與事情發展的邏輯脈絡。</li><li>釐清事業、感情、財運的優劣勢與此生目標。</li><li>提前預知流年起伏，做好心態建立與未來規劃。</li></ul>
+<ul><li>認識自己的天賦、個性與內心真正的需要。</li><li>看懂自己與世界互動的底層邏輯：為什麼有些事情一再發生、為什麼總在同一個地方卡關。</li><li>釐清事業、感情、人際、家庭各方面的優勢與課題，找到適合自己的方向。</li></ul>
 <p class="note">※ 占星提供理解脈絡與選擇指引，非通靈，也無法代您做決定。</p></div></details>
-<details><summary><span class="q">Q2</span>諮詢是用什麼形式進行？</summary><div class="a">
+<details><summary><span class="q">Q2</span>不懂占星也可以預約嗎？</summary><div class="a">
+<p>可以。諮詢時我會用生活中的例子解釋星盤，不需要先懂任何占星知識。<br>想先熟悉一下，也可以到本站「星盤查詢」看看自己的星盤。</p></div></details>
+<details><summary><span class="q">Q3</span>預約前要準備什麼？</summary><div class="a">
+<ul><li>出生年月日、出生時間（精確到幾點幾分）、出生地點。</li><li>想問的問題，建議事先寫下來，諮詢時比較不會漏掉。</li><li>安靜、不吵雜的通話環境。</li></ul>
+<p>不確定準確的出生時間，本人可攜帶身分證與印章，到任一戶政事務所申請「出生證明」，一天內就能辦好。</p></div></details>
+<details><summary><span class="q">Q4</span>可以幫我看另一半或家人的星盤嗎？</summary><div class="a">
+<p>不行，諮詢只解讀本人的星盤。</p>
+<p>這是占星師的職業道德。星盤裡有一個人的個性、弱點和最在意的事，為了預防他人的隱私被窺探，或星盤被當成攻擊他人的工具，所以只解讀本人的星盤。我做占星的宗旨，是幫助每個人更了解自己，往更好的方向發展。</p>
+<p>想了解和某個人的相處，可以從您自己的星盤來看：您在關係裡的需求、習慣，以及容易卡住的地方。</p></div></details>
+<details><summary><span class="q">Q5</span>諮詢是用什麼形式進行？</summary><div class="a">
 <p>全程採 LINE 官方帳號語音通話，見面諮詢僅開放苗栗竹南區域。</p>
-<ul><li>諮詢時間：依方案為 60 分鐘或 30 分鐘。</li><li>預約時間到時，我會在官方 LINE 主動發送通話邀請。</li><li>過程中歡迎自行錄音，以便日後反覆聆聽。</li></ul></div></details>
-<details><summary><span class="q">Q3</span>我該如何完成預約？</summary><div class="a">
+<ul><li>諮詢時間：每次 60 分鐘。</li><li>預約時間到時，我會在官方 LINE 主動發送通話邀請。</li><li>過程中歡迎自行錄音，以便日後反覆聆聽。</li></ul></div></details>
+<details><summary><span class="q">Q6</span>我該如何完成預約？</summary><div class="a">
 <p>在官方 LINE 圖文選單「占星服務說明」了解方案，並依循以下步驟：</p>
 <ol><li>輸入「預約」，系統將自動發送表單。</li><li>填寫表單並回傳。</li><li>待我與您確認時間後，3 天內完成匯款並提供截圖或帳號後五碼，即完成預約。</li></ol></div></details>
-<details><summary><span class="q">Q4</span>不知道準確出生時間怎麼辦？</summary><div class="a">
-<p>精確到「幾點幾分」對排星盤非常重要。若不確定，本人可攜帶身分證與印章，親自到任一戶政事務所申請「出生證明」，一天內可辦理完成。</p></div></details>
+<details><summary><span class="q">Q7</span>需要改期或取消怎麼辦？</summary><div class="a">
+<ul><li>請在諮詢日的三天前，透過官方 LINE 告知，可以改期或取消。</li><li>取消可以退費，費用會匯回您的帳戶，需扣除匯款手續費。</li><li>諮詢日前三天內才取消，一樣會退費（扣除匯款手續費），但之後將無法再接受您的預約。</li></ul></div></details>
 </div>
 
 
@@ -2115,11 +2243,11 @@ const P=[["太陽","☉","sun"],["月亮","☽","moon"],["水星","☿","mercury
 const S=[["牡羊座","♈","aries"],["金牛座","♉","taurus"],["雙子座","♊","gemini"],["巨蟹座","♋","cancer"],["獅子座","♌","leo"],["處女座","♍","virgo"],["天秤座","♎","libra"],["天蠍座","♏","scorpio"],["射手座","♐","sagittarius"],["摩羯座","♑","capricorn"],["水瓶座","♒","aquarius"],["雙魚座","♓","pisces"]];
 // 相位：[名稱, 角度, 容許度, 線條顏色, 虛線, 性質關鍵字, 卡片底色]（相位卡圖檔還沒做，先用程式畫）
 const ASP=[
- ["合相",0,8,"#b8892b","","融合・強化","#ead9a8"],
- ["六分相",60,4,"#3f7fb4","5 4","機會・合作","#bcd5ea"],
- ["三分相",120,7,"#3f7fb4","","順暢・天賦","#a9cbe4"],
- ["對分相",180,8,"#d2553f","","拉扯・對立・衝突","#e5a796"],
- ["四分相",90,7,"#d2553f","","衝突・行動壓力","#f0beb2"]];
+ ["合相",0,8,"#b8892b","","合一・聚集","#ead9a8"],
+ ["六分相",60,4,"#3f7fb4","5 4","機會・和諧","#bcd5ea"],
+ ["三分相",120,7,"#3f7fb4","","順利・流暢","#a9cbe4"],
+ ["對分相",180,8,"#d2553f","","對立・衝突","#e5a796"],
+ ["四分相",90,7,"#d2553f","","困難・內耗","#f0beb2"]];
 const TW="Asia/Taipei";
 const C = {台北:[25.04,121.56],新北:[25.01,121.47],基隆:[25.13,121.74],桃園:[24.99,121.30],新竹:[24.81,120.97],苗栗:[24.56,120.82],台中:[24.15,120.67],彰化:[24.08,120.54],南投:[23.91,120.69],雲林:[23.71,120.54],嘉義:[23.48,120.45],台南:[22.99,120.21],高雄:[22.63,120.30],屏東:[22.67,120.49],宜蘭:[24.75,121.75],花蓮:[23.99,121.60],台東:[22.76,121.14],澎湖:[23.57,119.58],金門:[24.43,118.32],
 // 世界主要城市（不需要網路）。清單以外的地名會自動上網查詢。
@@ -2218,7 +2346,7 @@ function hintSVG(x,y){const dx=300-x,dy=300-y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=
   hx=x+ux*15,hy=y+uy*15,dd=62+Math.abs(ux)*78+Math.abs(uy)*20,bx=x+ux*dd,by=y+uy*dd;
   return `<g class="hint2" aria-hidden="true"><circle class="rip" cx="${x}" cy="${y}" r="21"/><circle class="rip r2" cx="${x}" cy="${y}" r="21"/>`+
   `<g transform="translate(${hx} ${hy}) rotate(${rot})"><g class="hd"><path d="${HANDP}" transform="scale(1.9) translate(-11.5 -3)" fill="#fff" stroke="#2b2b2b" stroke-width=".9" stroke-linejoin="round"/></g></g>`+
-  `<g class="bub" transform="translate(${bx} ${by})"><rect x="-76" y="-18" width="152" height="36" rx="18"/><text y="1" text-anchor="middle" dominant-baseline="central">點行星，看卡牌</text></g></g>`}
+  `<g class="bub" transform="translate(${bx} ${by})"><rect x="-76" y="-18" width="152" height="36" rx="18"/><text y="1" text-anchor="middle" dominant-baseline="central">點行星，看關鍵字</text></g></g>`}
 const HINTI=1;let HINT=true;
 let PICKED=0;function pick(i){ST.sel=i;ST.aq=null;HINT=false;render();if(!PICKED++&&typeof GSEEN!="undefined"){delete GSEEN.deskC;setTimeout(gestChk,400)}}
 
@@ -2368,30 +2496,76 @@ const ADDSVG='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10
 const colC=(h,id)=>`<div><h3>${h}</h3><div class="cbox">${cardHTML(id)}<button type="button" class="cadd" data-add="${id}" data-tip="加入卡牌頁" aria-label="加入卡牌頁">${ADDSVG}</button></div></div>`;
 function addOne(id,btn){if(!R.length||R[R.length-1].length>=5)R.push([]);R[R.length-1].push(id);saveR();if(btn){btn.classList.add("done");btn.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{btn.classList.remove("done");btn.setAttribute("data-tip","加入卡牌頁")},1600)}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){e.stopPropagation();addOne(b.dataset.add,b)}},true);
+const KW={"P":[{"k":["自我認同　光芒　創造力","生命力　尊嚴　自信　自我實現","榮耀　領導力　父親　權威人物　男性長輩"],"t":"陽性權威・精神領袖・國王","s":"日間盤主導權威","sh":"傲慢　怨天尤人　輕視他人　自我中心"},{"k":["波動性　記憶　關愛　依附　情緒","歸屬感　關懷　包容　照顧　情緒滋養","日常習慣　母親　女性長輩"],"t":"陰性權威・安全庇護・皇后","s":"夜間盤主導權威","sh":"脆弱　防衛　膽小　敏感　怕羞　不堅定"},{"k":["邏輯　語言　理解　思考　機智","訊息　交流　學習　信件　文件","口才　書寫　演講　媒體","交易買賣　傳遞意志"],"t":"中性橋樑・意識傳遞・信使","sh":"謊言　謀略　好辯　狡詐　吹牛　裝懂"},{"k":["戀愛　感情　社交　流行　喜好　欣賞","美感　品味　氣質　時尚　調解","享受　派對　藝術精品","金錢　價值觀　和諧"],"t":"陰性魅力・美與交際・貴族","sh":"貪圖享樂　懶散　虛榮　膚淺　嫉妒　三心二意"},{"k":["行動力　衝勁　勇氣　慾望　野心","性慾　運動　速度　體能　決斷　對抗","競爭　意外　界線　手術　傷害危險"],"t":"陽性魅力・征服勝利・戰士","sh":"衝動　暴躁　好鬥　粗暴　挑釁　莽撞　攻擊"},{"k":["寬大氣度　樂觀慷慨　充滿希望　幸運　富足","理想　願景　意識形態　智慧　道德　成長","精神滋養　法律　海外　指導"],"t":"社會擴張・信仰導師・智者","sh":"盲目樂觀　揮霍　好高騖遠　放縱　偽善　自以為是"},{"k":["限制　規範　秩序　結構　責任　紀律","耐性　經驗　傳統　專業　務實","嚴格　窄而深　堅持　阻礙　老人","恐懼　延遲　壓力"],"t":"社會限制・時間秩序・嚴師","sh":"悲觀　冷漠　猜疑　吝嗇　僵化　批評"},{"k":["意料之外　不可預測　劇烈轉變　顛覆","叛逆　自由　排除舊體制　解放侷限","科技進步　發明　非主流　社會運動"],"t":"世代突破・自由覺醒・革命者"},{"k":["理想　靈性　直覺　幻象　虛擬","不切實際　迷失　模糊　泡沫化","自我催眠　藝術　精神解脫　救贖　消融","犧牲奉獻　成癮"],"t":"世代夢想・集體靈性・受害者"},{"k":["掌控　貪婪　威脅　權力腐敗　揭露","檯面下曝光　禁忌議題　邪惡　極端","危機　劇烈毀滅　再生　蛻變　轉化","深層心理　死亡"],"t":"世代權力・黑幕揭露・掠奪者"}],"S":[{"k":["獨立　一己之力　勇敢　競爭","年輕人　果斷　直球對決　真實　開創"],"t":"自我・行動・效率・第一","sh":"魯莽　不耐煩　好戰　幼稚　虎頭蛇尾"},{"k":["感官敏銳　緩慢　不變的","品味鑑賞　物質安全　舒適圈　享受","耐心　踏實　忠誠　理財"],"t":"擁有・穩定・舒適・安全","sh":"抗拒改變　固執　鑽牛角尖　計較　懶惰　佔有慾"},{"k":["靈活變通　搜集與傳播資訊　好奇心","不設限　多樣性　化繁為簡　新鮮感","溝通　口才　多才多藝"],"t":"資訊・多元・敏捷・廣泛","sh":"八卦　分神　愛湊熱鬧　雜而不精　前後不一"},{"k":["家人　自己人　敏感　照顧　念舊保守","安全感　氛圍記憶　顧家"],"t":"情緒・愛・歸屬・保護","sh":"為守護而攻擊　情緒化　玻璃心　退縮　依賴"},{"k":["戲劇性　個人風格　渴望認同　赤子之心","熱情　霸氣　慷慨　創作","大眾導向　領導式照顧"],"t":"自信・創意・尊嚴・王者","sh":"霸道　傲慢　愛慕虛榮　自我中心　顧面子"},{"k":["邏輯分析　修正調整　優化　功能性","服務精神　生活分類　精準細膩　忠誠","整潔　謙遜"],"t":"分析・細節・勤勉・完美","sh":"吹毛求疵　忽略大局　過度注重流程"},{"k":["建立關係　美感品味　保持形象　優雅","外交手腕　法律　禮儀　協調　權衡","公平　正義"],"t":"和諧・關係・平衡・友善","sh":"優柔寡斷　立場搖擺　逃避衝突　濫好人"},{"k":["絕對性　洞察力　重隱私　追求真相","偵探本能　注重深度　毫無保留付出","執著　情感強烈　意志堅定　重生"],"t":"深度・隱藏・慾望・信任","sh":"陰謀論　過於極端　疑心猜忌　控制狂　報復心"},{"k":["上帝視角　跨越框架　大而化之","挑戰未知　豁達　誠實坦率","旅行　學習哲理　戶外"],"t":"自由・樂觀・探險・理想","sh":"沒耐心於細節　粗心　逃避承諾　說教　故作瀟灑"},{"k":["建制結構　穩固　負責任　自律　堅毅","刻苦　保守　傳統歷史　善管理　界線","上進　企圖心"],"t":"責任・管理・成就・組織","sh":"不解風情　缺乏彈性　過於功利　悲觀　工作狂"},{"k":["特立獨行　前衛　特色　自主　邏輯跳躍","冷靜抽離　小眾導向　博愛　人道主義","群體　友誼　創新　正義感"],"t":"顛覆・自由・獨立・革新","sh":"標新立異　孤僻　叛逆　冷漠疏離"},{"k":["共情力　浪漫　藝術天賦　療癒　善良","直覺敏銳　慈善　無私　想像力"],"t":"想像・靈性・奉獻・消融","sh":"逃避現實　迷茫　盲目　沉溺　缺乏邊界　意志薄弱"}],"H":[{"k":["自我認同　外貌長相　體型　氣質","性格　行為模式　生命活力　體質","面對世界的動機與啟動模式"],"t":"生命開端・我是誰・個人風格"},{"k":["個人財產　變現能力　消費模式","生活品質　動產　實體資產　私人物品","財務管理　產能　產出　個人商品"],"t":"個人支出・收入・物質資源"},{"k":["手足　同儕關係　鄰居　閨蜜　死黨　學習","入門課程　校園　新聞　媒體　交通","通路　短程移動　溝通　寫作　流行話題","謠言　文件契約"],"t":"生活圈連結・基礎教育・流通媒體"},{"k":["父母　祖先　家族根源　傳統　隱私","內在歸屬　私人空間　住家","不動產　居家相關事物　晚年生活"],"t":"原生家庭・內心之家・安全根基"},{"k":["桃花　興趣　玩樂　個人舞台　創作　才華","遊戲　約會　歡愉的性　休閒活動","樂透　派對　娛樂產業　投機性投資"],"t":"子女・快樂・戀愛・投機"},{"k":["工作　工作環境　同事　下屬　僱傭關係","例行公事　作息　生活儀式　家事　做事方式","勞務　貢獻　家畜　疾病　養生　運動"],"t":"基層勞工・健康・生活常規"},{"k":["婚姻　長期伴侶　合作夥伴　他人","契約關係　法律訴訟　競爭關係","商量對象　公開敵人　諮詢對象"],"t":"平等一對一關係・公開敵人・委託"},{"k":["意外之財　配偶的財　遺產繼承","債務　借款　金融保險　稅務　高風險投資","權力糾紛　資源整合　商業投資　他人產品","深層心理"],"t":"他人資源・債務・危機・死亡"},{"k":["專業知識　研究所　學者　專家　老師","出版　國外文化　法律　道德　信念","哲學　派系　宗教　精神追求　世界觀"],"t":"高等教育・長途旅行・意識形態"},{"k":["事業頭銜　公眾形象　事業品牌","老闆　主管　政府單位　高層單位","轉職　升官　得獎　醜聞　社會角色"],"t":"社會形象・事業・名譽・上位者"},{"k":["朋友　社交圈　社群　社團　團體","粉絲觀眾　人脈資源　非營利組織","大眾支持　共同理念的團體　公益"],"t":"社會人脈・大眾群體・理想願望"},{"k":["檯面下　秘密　獨處　恐懼　小人　神鬼","神秘領域　通靈　夢境　閉關　慈善　幕後工作","修行　隔離空間　創作空間　醫院　監獄"],"t":"隱藏的人事物・精神世界・隔離"}]};
+/* 相位造句範例（翠翠寫／確認，2026-12-10）。順序同 ASP：合、六分、三分、對分、四分 */
+const AEX=[
+ {c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>去<b>書寫</b>、去<b>說話</b>，<b>自信</b>和<b>熱情</b>會<b>聚集</b>在一起，讓我在<b>創作</b>的<b>舞台</b>上最自在。"},
+ {c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>時用來<b>療癒</b>自己的小習慣，只要願意把握<b>機會</b>，也能慢慢變成有<b>美感</b>、讓人感到<b>舒適</b>的<b>個人商品</b>。"},
+ {c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>的<b>溝通技巧</b>，<b>順暢</b>完成需要<b>洞察</b>的<b>工作</b>，也常常<b>幸運</b>遇到願意<b>指導</b>我的人，讓我的<b>收入</b>跟著變多。"},
+ {c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我時常<b>獨立</b><b>做自己</b>、<b>想做什麼就做什麼</b>，但<b>伴侶</b>卻習慣<b>保持形象</b>、在意<b>他人</b>的眼光，所以在伴侶關係中容易有<b>衝突</b>發生。"},
+ {c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
+/* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
+const ART={};
+/* 行星＋星座＋宮位的造句範例（翠翠的例句，所有行星都顯示同一句） */
+const MEX='<small>範例：太陽雙子 1 宮</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從下面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
+const XS=t=>`<span class="xs">${t}︎</span>`;
+const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const KIND={P:"行星",S:"星座",H:"宮位"};
+/* 一塊文字：行星／星座／宮位 */
+function txBlk(id){const t=id[0],n=+id.slice(1),d=KW[t][n];
+  const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
+  const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
+  return `<div class="tx-blk"><div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div><div class="tx-theme">${d.t}</div>`+
+    `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(w=>`<span>${w}</span>`).join(" ")}</p>`+
+    (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
+    (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
+/* 可左右滑的一組（行星→星座→宮位） */
+const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
+function txDone(b,tip){b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip",tip)},1600)}
+function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">${ids.map((id,i)=>`<button type="button" role="tab" class="${i?"":"on"}" aria-selected="${!i}">${txNm(id)}</button>`).join("")}</div><div class="sw-tr">${ids.map(txBlk).join("")}</div><div class="sw-dots" aria-hidden="true">${ids.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`}
+let SWDRAG=null;
+addEventListener("mousemove",e=>{if(SWDRAG)SWDRAG.tr.scrollLeft=SWDRAG.s0-(e.clientX-SWDRAG.x0)});
+addEventListener("mouseup",()=>{if(!SWDRAG)return;const tr=SWDRAG.tr;SWDRAG=null;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.style.scrollSnapType="";tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
+/* 關鍵字最後一行只剩一個詞時，把那個詞往前挪，讓最後一行至少兩個詞 */
+function txLast(p){const c=[...p.children];if(c.length<3)return 0;const t=c[c.length-1].offsetTop;return c.filter(x=>x.offsetTop===t).length}
+function txOrph(r){(r||document).querySelectorAll(".tx-kw").forEach(p=>{
+  if(!p.offsetHeight)return;
+  if(!p.dataset.o)p.dataset.o=p.innerHTML;else p.innerHTML=p.dataset.o;
+  if(txLast(p)!==1)return;
+  const sp=()=>[...p.children].map(x=>x.outerHTML),o=sp(),set=a=>{p.innerHTML=a.join(" ")};
+  /* 先試：把任一個詞換到最後面；再試：任兩個詞交換位置 */
+  for(let j=o.length-2;j>=0;j--){const a=o.slice();a.push(a.splice(j,1)[0]);set(a);if(txLast(p)>1)return}
+  for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){const a=o.slice();[a[i],a[j]]=[a[j],a[i]];set(a);if(txLast(p)>1)return}
+  p.innerHTML=p.dataset.o})}
+addEventListener("resize",()=>{clearTimeout(txOrph.t);txOrph.t=setTimeout(()=>txOrph(),150)});
+if(document.fonts){document.fonts.ready.then(()=>txOrph());document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>txOrph())}
+function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
+  const set=i=>{bs.forEach((b,j)=>{b.classList.toggle("on",i==j);b.setAttribute("aria-selected",i==j)});ds.forEach((d,j)=>d.classList.toggle("on",i==j))};
+  tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
+  bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
+  tr.addEventListener("mousedown",e=>{if(getComputedStyle(tr).display!="flex"||e.button)return;SWDRAG={tr,x0:e.clientX,s0:tr.scrollLeft};tr.style.scrollSnapType="none";e.preventDefault()})})}
 function cards(){
-  const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon);
-  $("sum").innerHTML=`${SPK("#2b2b2b")}${P[sel][0]}・${S[f.s][0]}・第${p.h}宮`;
-  $("cards").innerHTML=colC("行星","P"+sel)+colC("星座","S"+f.s)+colC("宮位","H"+(p.h-1));
-  $("send").hidden=false;$("send").textContent="把這三張加入卡牌頁";
+  const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
+  $("sum").innerHTML=`${XS(P[sel][1])}${P[sel][0]}<span class="dot">・</span>${XS(S[f.s][1])}${S[f.s][0]}<span class="dot">・</span>第 ${p.h} 宮`;
+  $("txHint").innerHTML=MEX;
+  $("cards").innerHTML=txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)]);swInit($("cards"));
+  
 }
 function aspL(){const {as,sel}=ST;return as.filter(q=>q.a==sel||q.b==sel).sort((x,y)=>x.o-y.o)}
 function aspects(){
-  const {pl,sel}=ST,L=aspL();
-  $("abar").innerHTML=L.map((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k];
-    return `<button type="button" class="abtn" data-j="${j}" style="--c:${A[3]}" aria-expanded="false" aria-label="${A[0]} ${P[o][0]}" data-tip="${A[0]}・${P[o][0]}｜點選觀察${P[sel][0]}與另一顆行星的故事">${AI(q.k)}<img src="chip-${P[o][2]}.webp" alt="" draggable="false"></button>`}).join("");
-  $("asp").innerHTML=L.length?`<div class="apanel" id="apanel"></div>`:"";
-  $("abar").querySelectorAll(".abtn").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;ST.aq=ST.aq===j?null:j;openA(true)});
-  openA(false);
-}
-function openA(anim){const box=$("apanel");if(!box)return;const {pl,sel}=ST,L=aspL();
-  $("abar").querySelectorAll(".abtn").forEach(b=>{const on=+b.dataset.j===ST.aq;b.classList.toggle("on",on);b.setAttribute("aria-expanded",on)});
-  if(ST.aq==null||!L[ST.aq]){box.innerHTML="";box.classList.remove("open");return}
-  const q=L[ST.aq],o=q.a==sel?q.b:q.a,A=ASP[q.k],f=fmt(pl[o].lon),col=(h,id)=>`<div><h3>${h}</h3>${cardHTML(id)}</div>`;
-  box.innerHTML=`<div class="apin${anim?" pop":""}"><button type="button" class="aset" id="sendA" data-tip="將這組相位加入卡牌頁面" aria-label="將這組相位加入卡牌頁面"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="7" height="8" rx="1.4"/><rect x="13.5" y="3" width="7" height="8" rx="1.4"/><rect x="8.5" y="13" width="7" height="8" rx="1.4"/></svg><span class="aset-p">${ADDSVG}</span><span class="aset-t">整組加入卡牌頁</span></button>
-    <div class="arow">${colC("相位","A"+q.k)}</div>
-    <div class="trio trio2">${colC("行星","P"+o)}${colC("星座","S"+f.s)}${colC("宮位","H"+(pl[o].h-1))}</div></div>`;
-  box.classList.add("open");if(typeof DC!=="undefined"&&DC){DC.fit();if(anim)setTimeout(()=>DC.reveal(box),40)}
-  $("sendA").onclick=()=>{const p=pl[sel],m=fmt(p.lon),b=$("sendA");R.push(["P"+sel,"S"+m.s,"H"+(p.h-1)],["A"+q.k],["P"+o,"S"+f.s,"H"+(pl[o].h-1)]);saveR();const bt=b.querySelector(".aset-t");b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");if(bt)bt.textContent="已加入卡牌頁 ✓";setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip","將這組相位加入卡牌頁面");if(bt)bt.textContent="整組加入卡牌頁"},1600)};
+  const {pl,sel}=ST,L=aspL(),p=pl[sel],f=fmt(p.lon);
+  let h=`<h3 class="tx-ah">${P[sel][0]}的相位 ${L.length?TAP:""}</h3>`;
+  if(!L.length)h+=`<p class="tx-none">${P[sel][0]}在這張星盤裡沒有主要相位。</p>`;
+  L.forEach((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k],g=fmt(pl[o].lon),on=ST.aq===j,E=AEX[q.k];
+    h+=`<button type="button" class="tx-ar" data-j="${j}" aria-expanded="${on}"><span class="a">${XS(P[sel][1])}${P[sel][0]}${AI(q.k)}${A[0]}　${XS(P[o][1])}${P[o][0]}</span><span class="k">${A[5]}</span>${CHEV}</button>`+
+      `<div class="tx-ao"${on?"":" hidden"}>`+
+      `<div class="tx-pair">${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}<div class="tx-link" aria-hidden="true">${AI(q.k)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div>`+
+      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div></div>`});
+  $("asp").innerHTML=h;swInit($("asp"));
+  $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
+    $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txOrph(b.nextElementSibling);
+    if(op){const box=b.nextElementSibling;box.querySelectorAll(".sw-tr").forEach(t=>t.scrollLeft=0);if(box.scrollIntoView)setTimeout(()=>box.scrollIntoView({block:"nearest",behavior:"smooth"}),30)}draw()});
 }
 
 /* ---------- 卡牌頁：一排一排自由排列 ---------- */
@@ -2434,7 +2608,7 @@ let DR=null;
     const id=R[DR.r].splice(DR.i,1)[0];let to=c?+c.dataset.i:R[ri].length;R[ri].splice(Math.min(to,R[ri].length),0,id);DR=null;saveR();renderB()});
 })();
 $("clearB").onclick=()=>{R=[];saveR();renderB()};
-$("send").onclick=()=>{if(!ST)return;const p=ST.pl[ST.sel],f=fmt(p.lon);R.push(["P"+ST.sel,"S"+f.s,"H"+(p.h-1)]);saveR();$("send").textContent="已加入卡牌頁 ✓"};
+
 
 (()=>{const g=$("guide"),d=$("gdots");if(!g||!d)return;g.addEventListener("scroll",()=>{const ps=g.querySelectorAll(".gpage");let k=0,b=1e9;ps.forEach((p,i)=>{const x=Math.abs(p.getBoundingClientRect().left+p.offsetWidth/2-innerWidth/2);if(x<b){b=x;k=i}});d.querySelectorAll("i").forEach((e,i)=>e.classList.toggle("on",i==k))},{passive:true})})();
 /* ---------- 導覽 ---------- */
@@ -2455,7 +2629,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".top"))menu(false)})
 /* ---------- 動態：進場由下往上淡入 ---------- */
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TQ=matchMedia("(pointer:coarse) and (min-width:761px)");
-const RVSEL='.brand,#nav,.ig,#f .fld,#f .adv,#f .frow2>*,.wheel-wrap,.tog,.par>*,.note,.sumrow,.trio>div,#asp>*,#asp li,.infobar,.lcol,.guide,.gdots,.board-foot,.bk-top,.bk h3,.plan,.cta,.faq details,.ab .tog,.abp>*';
+const RVSEL='.brand,#nav,.ig,#f .fld,#f .adv,#f .frow2>*,.wheel-wrap,.tog,.par>*,.note,.sumrow,.trio>div,#asp>*,#asp li,.infobar,.lcol,.guide,.gdots,.board-foot,.bk-top,.bk h3,.plan,.cta,.faq details,.ab .tog,.abp>*,.wip h2,.wip-sub,.wip-tot,.wip li,.wip-go,.tx-top,.tx-hint,#cards .sw';
 const IO=("IntersectionObserver" in window&&!RM)?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.style.setProperty("--d",Math.min(k++,6)*60+"ms");el.classList.add("in");IO.unobserve(el)}})},{rootMargin:"0px 0px -5% 0px"}):null;
 function arm(root,extra,mark){if(!IO)return;root.querySelectorAll(RVSEL+(extra?","+extra:"")).forEach(el=>{if(el.closest(".rv:not(.in)")&&el.closest(".rv")!==el)return;el.classList.add("rv");if(mark)return;if(!el.classList.contains("in")||extra)IO.observe(el)})}
 function replay(root){if(!IO)return;arm(root,".brow .bcard",true);const els=[...root.querySelectorAll(".rv")];els.forEach(el=>{IO.unobserve(el);el.classList.add("rv0");el.classList.remove("in")});void root.offsetHeight;requestAnimationFrame(()=>{els.forEach(el=>el.classList.remove("rv0"));requestAnimationFrame(()=>{els.forEach(el=>IO.observe(el));arm(root,".brow .bcard")})})}
@@ -2490,15 +2664,14 @@ const CARDS_T={name:"使用方式",off:1,total:7,demo:true,steps:[
  {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話，寫進筆記裡：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
  {t:()=>$("deskB"),h:"自我覺察",x:()=>"問問自己：這句話曾在我的生活中哪裡出現過？",last:"開始排卡牌"}],
  back:()=>howOpen(true),fin:()=>{try{sessionStorage.setItem(HOWK,"1")}catch(e){}}};
-const CHART_T={name:"網站導覽",off:1,total:9,steps:[
+const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-open"):document.querySelector("#f .frow"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。":"輸入出生日期、時間、地點，星盤會自動更新。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
  {t:()=>MSQ.matches?$("mbNow"):$("now"),h:"現在天象",x:()=>"看此刻天空的星盤。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>"點星盤上的行星，就會出現它的卡牌。"},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。"},
- {t:()=>$("cards"),h:"三張卡牌",x:()=>"行星＋星座＋宮位，串成一句話。試著照關鍵字造句，或按右上「＋」，把卡牌帶到占星卡牌頁練習。"},
- {t:()=>$("abar"),h:"相位",x:()=>"點相位符號，看這顆行星和另一顆行星的互動。",skip:()=>!$("abar").children.length},
- {t:()=>$("deskC"),h:"放大縮小・移動",x:GSTXT,g:true,last:"開始查詢星盤"}],
+ {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看行星、星座、宮位的關鍵字，試著照關鍵字串成一句話。":"行星、星座、宮位的關鍵字，試著串成一句話。"},
+ {t:()=>$("asp"),h:"相位",x:()=>"點一個相位展開，比對兩顆行星，再看造句範例。",last:"開始查詢星盤"}],
  back:()=>introOpen(),pre:()=>{if(document.body.dataset.view!="chart")view("chart");if(document.body.classList.contains("mv-fold"))$("mvFold").click()}};
 function coStart(T){if(!T)T=CARDS_T;COS=T;if(T===CARDS_T&&typeof ltSet=="function"){ltSet("lib");npClose()}if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
   document.body.classList.add("co-on");document.querySelectorAll(".desk .gest.on").forEach(g=>g.classList.remove("on"));$("coach").hidden=false;const g=document.querySelector(".gest");$("coG").innerHTML=g?g.innerHTML:"";coGo(0,1)}
@@ -2545,12 +2718,12 @@ $("coNext").onclick=()=>{if(COS.steps[COI].last)coEnd();else coGo(COI+1,1)};
 $("coPrev").onclick=()=>coGo(COI-1,-1);
 $("coSkip").onclick=()=>coEnd();
 addEventListener("resize",()=>{if(COI>=0)coPos()});addEventListener("scroll",()=>{if(COI>=0)coPos()},{passive:true});
-function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards")howOpen(true)},450)}
+function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip"))howOpen(true)},450)}
 function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
   document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v==v;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
-  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"){preloadCards();renderB();howFirst()}if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
+  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="cards"&&typeof wipAnim=="function")wipAnim();if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
   requestAnimationFrame(()=>{if(v=="chart"&&ST)sizeMV();if(v=="chart"&&DC)DC.home();if(v=="cards"&&DB)DB.home()});
   if(v!="post"){resetMeta();const base=/^\/blog\//.test(location.pathname)?"/":location.pathname;try{history.replaceState(null,"",HASH[v]?base+HASH[v]:base+location.search)}catch(e){}}
   window.scrollTo(0,0);
@@ -2792,9 +2965,39 @@ async function admMembersOpen(){
   ["fGen","fPlace","fAgeMin","fAgeMax","fQ"].forEach(i=>$(i).addEventListener("input",draw));
   draw();
 }
+
+/* ---------- 占星卡牌創作中：畫好幾張就改這裡的數字 ---------- */
+const WIP_ON=true;
+const WIP=[["行星",7,10],["星座",12,12],["宮位",3,12],["相位",0,5]];
+const PEN='<svg viewBox="0 0 54 30" aria-hidden="true"><path class="ln" d="M4 26 Q12 22 18 26 T32 26 T46 25"/><g class="pc"><g transform="translate(4 -2) rotate(35 6 26)"><rect x="3" y="4" width="6" height="18" rx="1.5" fill="#fff79a" stroke="#2b2b2b" stroke-width="1.4"/><path d="M3 22 L6 28 L9 22 Z" fill="#fefbf4" stroke="#2b2b2b" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.2 26.4 L6 28 L6.8 26.4 Z" fill="#2b2b2b"/><rect x="3" y="1" width="6" height="4" rx="1.5" fill="#dd76a5" stroke="#2b2b2b" stroke-width="1.4"/></g></g></svg>';
+function wipR(){
+  let adm=false;try{adm=localStorage.getItem("cuicui-admin")=="1"}catch(e){}
+  const on=WIP_ON&&!adm;document.body.classList.toggle("cards-wip",on);
+  const ab=document.querySelector(".ab-go");if(ab){ab.dataset.go="cards";ab.textContent=on?"看卡牌創作進度":"開始玩占星卡牌"}
+  if(!on)return;
+  const d=WIP.reduce((a,r)=>a+r[1],0),t=WIP.reduce((a,r)=>a+r[2],0);
+  $("wip").innerHTML=`<h2>占星卡牌創作中<span class="wip-pen">${PEN}</span></h2><p class="wip-sub">每一張卡牌都是我一筆一筆畫出來。全部完成之後，會在這裡跟大家見面。</p>`+
+    `<div class="wip-tot"><p class="wip-num"><b data-n="${d}">0</b><span>／ ${t} 張完成</span></p><div class="wip-bar"><i class="fill" data-w="${d/t*100}"></i></div></div>`+
+    `<ul>${WIP.map(([n,a,b])=>`<li class="${a==b?"done":""}"><span class="wt"><span class="wn">${n}</span><span class="wc"><span data-n="${a}">0</span> / ${b}</span></span><span class="wb"><i class="fill" data-w="${a/b*100}"></i></span></li>`).join("")}</ul>`+
+    `<button type="button" class="wip-go" data-go="chart">先去查詢星盤</button>`;
+  $("wip").querySelector(".wip-go").onclick=()=>view("chart");
+  if(document.body.dataset.view=="cards")wipAnim();
+}
+/* 進度條從 0 長出來、數字從 0 數上去（每次進到這頁都重播） */
+function wipAnim(){const w=$("wip");if(!w||!document.body.classList.contains("cards-wip"))return;
+  const fills=w.querySelectorAll("i.fill"),nums=w.querySelectorAll("[data-n]");
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  fills.forEach(f=>{f.style.transition="none";f.style.width="0"});void w.offsetHeight;
+  nums.forEach(n=>n.textContent=rm?n.dataset.n:"0");
+  if(rm){fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});return}
+  setTimeout(()=>{fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});
+    const t0=performance.now(),D=1200;(function tick(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+      nums.forEach(n=>n.textContent=Math.round(+n.dataset.n*e));if(k<1)requestAnimationFrame(tick)})(t0)},450);
+}
+wipR();
 /* 後台按鈕：只有站長帳號登入時才顯示（非站長看不到） */
 function admBtnR(u){const ok=!!(u&&u.email===ADM_EMAIL&&u.emailVerified);const b=$("admBtn");if(b)b.hidden=!ok;const ma=$("memAdm");if(ma)ma.hidden=!ok;
-  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin")}catch(e){}
+  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin")}catch(e){}if(typeof wipR=="function")wipR();
 }
 
 /* 翠誌文章：列表、分類管理、編輯器 */
