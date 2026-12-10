@@ -96,6 +96,12 @@ input::-webkit-date-and-time-value{text-align:center}
 #place::-webkit-calendar-picker-indicator{display:none!important;opacity:0;width:0}
 #place::-webkit-list-button{display:none!important}
 .fld input::placeholder{color:var(--maroon2);font-weight:500}
+/* Safari：下拉選單、日期時間、文字顏色跟 Chrome 一致 */
+.fld select{-webkit-appearance:none;appearance:none;text-align-last:center;background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%237f0f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/14px 14px;padding:0 30px 0 30px;cursor:pointer}
+.fld input,.fld select{-webkit-text-fill-color:var(--maroon)}
+.fld input::placeholder{-webkit-text-fill-color:var(--maroon2)}
+#date::-webkit-datetime-edit,#time::-webkit-datetime-edit,#date::-webkit-datetime-edit-fields-wrapper,#time::-webkit-datetime-edit-fields-wrapper,#date::-webkit-datetime-edit-year-field,#date::-webkit-datetime-edit-month-field,#date::-webkit-datetime-edit-day-field,#time::-webkit-datetime-edit-hour-field,#time::-webkit-datetime-edit-minute-field,#time::-webkit-datetime-edit-ampm-field,#date::-webkit-datetime-edit-text,#time::-webkit-datetime-edit-text{color:var(--maroon);-webkit-text-fill-color:var(--maroon)}
+@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){#date::-webkit-datetime-edit,#time::-webkit-datetime-edit{display:flex;justify-content:center;width:100%}}
 .fld-place input{width:204px;padding:0 32px 0 18px}
 .pin{position:relative;display:block}
 #srch{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;background:none;color:var(--maroon);padding:0;display:grid;place-items:center}
