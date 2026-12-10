@@ -1709,8 +1709,10 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-top .pill{margin-left:auto}
 .xs{font-family:var(--sym);color:var(--pink);font-weight:400;margin-right:4px}
 .tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:14px 0 4px;word-break:keep-all}
-.tx-hint b{color:var(--ink);font-weight:700}
-.tx-ex b{color:var(--maroon);font-weight:700}
+.tx-hint b,.tx-ex b{color:var(--maroon);font-weight:700}
+.tx-hint small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
+.tx-hint .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
+.tx-hint .ask::before{content:"✦ ";color:var(--maroon)}
 .tx-blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px 13px}
 .tx-kind{font-size:11.5px;color:var(--mute);letter-spacing:.15em}
 .tx-name{font-size:18px;font-weight:900;color:var(--maroon);margin:2px 0 3px}
@@ -1888,7 +1890,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
     <section class="pane pane-r" aria-label="星盤解讀">
       <div class="tx" id="txC">
       <div class="tx-top"><h2 class="ttl tx-ttl" id="sum"></h2><button type="button" class="pill" id="send" hidden>把這三張加入卡牌頁</button></div>
-      <p class="tx-hint" id="txHint"></p>
+      <div class="tx-hint" id="txHint"></div>
       <div id="cards"></div>
       <div id="asp"></div>
       </div>
@@ -2456,9 +2458,8 @@ const AEX=[
  {c:"♂ 火星・♈︎ 牡羊座・10 宮 □ ♄ 土星・♋︎ 巨蟹座・1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
-/* 提示句用的「代表關鍵字」：沒指定就用關鍵字第一個詞。想換哪張卡的詞，在這裡加一行，例如 "P1":"情緒滋養" */
-const REPK={};
-const repK=id=>REPK[id]||KW[id[0]][+id.slice(1)].k[0].split("　")[0];
+/* 行星＋星座＋宮位的造句範例（翠翠的例句，所有行星都顯示同一句） */
+const MEX='<small>造句範例（☉ 太陽・♊︎ 雙子座・1 宮）</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從下面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
 const XS=t=>`<span class="xs">${t}︎</span>`;
 const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2485,7 +2486,7 @@ const ttlOf=(pi,si,h)=>`${XS(P[pi][1])}${P[pi][0]}・${XS(S[si][1])}${S[si][0]}�
 function cards(){
   const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
   $("sum").innerHTML=`${XS(P[sel][1])}${P[sel][0]}<span class="dot">・</span>${XS(S[f.s][1])}${S[f.s][0]}<span class="dot">・</span>第 ${p.h} 宮`;
-  $("txHint").innerHTML=`你的 <b>${repK("P"+sel)}</b>，用 <b>${repK("S"+f.s)}</b> 的方式，表現在 <b>${repK("H"+(p.h-1))}</b> 上。`;
+  $("txHint").innerHTML=MEX;
   $("cards").innerHTML=txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)]);swInit($("cards"));
   $("send").hidden=false;$("send").textContent="把這三張加入卡牌頁";
 }
