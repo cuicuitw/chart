@@ -1014,6 +1014,9 @@ body.intro-on{overflow:hidden}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   .brow{gap:24px 12px;justify-content:safe center}
   .bcard{width:calc((50vw - 30px) * var(--bz,1))}
+  #vCards .bcard{width:calc(min(40vw,236px) * var(--bz,1))}
+  #vCards .desk-in{padding-left:16px;padding-right:16px}
+  #vCards .brow{justify-content:flex-start}
   .desk-in .cadd{width:20px;height:20px;right:-7px;top:-7px;border-width:1.2px}
   .desk-in .cadd svg{width:10px;height:10px}
   .desk>.dreset{left:10px;bottom:10px;width:32px;height:32px}
@@ -1832,7 +1835,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <div class="desk" id="deskB"><div class="desk-in">
       <div id="board"></div>
       <div class="board-foot"><button type="button" class="pill" id="clearB">清空排列區</button></div>
-      </div><button type="button" class="dreset" data-tip="恢復原本大小與位置" aria-label="恢復原本大小與位置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gest" aria-hidden="true"><div class="g-pc"><span class="g-mouse"><i></i></span><b>滾輪縮放・按住左鍵拖曳</b></div><div class="g-mb"><span class="g-f g1"></span><span class="g-f g2"></span><b>兩指縮放・拖曳移動</b></div></div></div>
+      </div><button type="button" class="dreset" data-tip="恢復原本大小與位置" aria-label="恢復原本大小與位置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gest" aria-hidden="true"><div class="g-pc"><span class="g-mouse"><i></i></span><b>滾輪縮放・按住左鍵拖曳</b></div><div class="g-mb"><span class="g-f g1"></span><span class="g-f g2"></span><b>左右滑動・兩指縮放</b></div></div></div>
     </section>
   </div>
 </section>
@@ -2612,14 +2615,15 @@ function zoomArea(areas,key,target,prop){let z=1;try{z=+localStorage.getItem(key
     el.addEventListener("gesturechange",e=>{e.preventDefault();if(!TOUCH)set(g0*e.scale)});})}
 /* ---------- 桌面式卡牌區：整區一起放大縮小、拖曳移動 ---------- */
 var MQM=matchMedia("(max-width:760px), (orientation:portrait) and (max-width:1100px)");
-function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelector(".desk-in");let z=1,x=0,y=0,st=0,userZ=false;try{if(!MQM.matches){z=+localStorage.getItem(key)||1;userZ=!!localStorage.getItem(key)}}catch(e){}
+function desk(id,key,skip,keep){const D=$(id);if(!D)return null;const I=D.querySelector(".desk-in");let z=1,x=0,y=0,st=0,userZ=false;try{if(!MQM.matches){z=+localStorage.getItem(key)||1;userZ=!!localStorage.getItem(key)}}catch(e){}
   const W=()=>D.clientWidth,H=()=>D.clientHeight,ap=()=>{I.style.transform=`translate(${x}px,${y}px) scale(${z})`;I.style.setProperty("--dz",z)};
   const fit=()=>{if(!MQM.matches){D.style.height="";return}D.style.height=Math.round(Math.max(240,I.offsetHeight*z+16))+"px"};
   const clamp=()=>{const cw=CW()*z,ch=I.offsetHeight*z,w=W(),h=H();x=Math.min(Math.max(x,Math.min(0,w-cw)-w*.4),Math.max(0,w-cw)+w*.4);if(MQM.matches){y=0;return}y=Math.min(Math.max(y,Math.min(0,h-ch)-h*.3),h*.4)};
   const save=()=>{userZ=true;fit();clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(key,z.toFixed(2))}catch(e){}},300)};
   const zoomAt=(nz,cx,cy)=>{nz=Math.min(2.4,Math.max(.4,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;clamp();ap();save()};
   const CW=()=>Math.max(I.offsetWidth,I.scrollWidth);
-  const home=(auto)=>{if(!W())return;if(auto!==false&&MQM.matches&&!userZ){const f=Math.min(1,(W()-28)/CW());if(f<1)z=f}fit();x=(W()-CW()*z)/2;y=0;clamp();ap()};
+  const hx=()=>keep&&MQM.matches&&CW()*z>W()?0:(W()-CW()*z)/2;
+  const home=(auto)=>{if(!W())return;if(auto!==false&&MQM.matches&&!userZ){const f=Math.min(1,(W()-28)/CW());if(f<1)z=keep?1:f}fit();x=hx();y=0;clamp();ap()};
   const anim=f=>{I.classList.add("anim");f();setTimeout(()=>I.classList.remove("anim"),380)};
   D.addEventListener("wheel",e=>{if(e.target.closest(".abar,.dreset"))return;e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*(e.ctrlKey?.012:.0018)),W()/2,H()/2)},{passive:false});
   let drag=null;
@@ -2628,7 +2632,8 @@ function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelect
   const up=e=>{if(!drag)return;if(drag.mv){D.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true});setTimeout(()=>D.classList.remove("dragging"),0)}drag=null};
   D.addEventListener("pointerup",up);D.addEventListener("pointercancel",up);
   let s1=null;
-  D.addEventListener("touchstart",e=>{if(e.touches.length==1&&!e.target.closest(skip)){const t=e.touches[0];s1={sx:t.clientX,sy:t.clientY,x0:x,y0:y,mode:0}}else s1=null},{passive:true});
+  const tskip=keep?"button,.dreset":skip;
+  D.addEventListener("touchstart",e=>{if(e.touches.length==1&&!e.target.closest(tskip)){const t=e.touches[0];s1={sx:t.clientX,sy:t.clientY,x0:x,y0:y,mode:0}}else s1=null},{passive:true});
   D.addEventListener("touchmove",e=>{if(!s1||e.touches.length!=1)return;const t=e.touches[0],dx=t.clientX-s1.sx,dy=t.clientY-s1.sy;
     if(!s1.mode){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2)s1.mode=1;else if(Math.abs(dy)>8)s1.mode=2}
     if(s1.mode==1){e.preventDefault();x=s1.x0+dx;clamp();ap()}},{passive:false});
@@ -2642,18 +2647,18 @@ function desk(id,key,skip){const D=$(id);if(!D)return null;const I=D.querySelect
   D.querySelector(".dreset").addEventListener("click",e=>{e.stopPropagation();userZ=false;try{localStorage.removeItem(key)}catch(_){}anim(()=>{z=1;home()})});
   let lw=0;const ro=new ResizeObserver(()=>{const w=W();if(w&&w!==lw){lw=w;home()}});ro.observe(D);
   ap();requestAnimationFrame(home);
-  return {top(){fit();anim(()=>{x=(W()-CW()*z)/2;y=0;clamp();ap()})},home,fit,reveal(el){if(!el)return;const t=el.offsetTop*z+y;if(t>H()*.55||t<0)anim(()=>{y=-el.offsetTop*z+H()*.12;clamp();ap()})}};
+  return {top(){fit();anim(()=>{x=hx();y=0;clamp();ap()})},home,fit,reveal(el){if(!el)return;const t=el.offsetTop*z+y;if(t>H()*.55||t<0)anim(()=>{y=-el.offsetTop*z+H()*.12;clamp();ap()})}};
 }
 var DC=desk("deskC","cuicui-desk-chart","button,.abar,.dreset");
 (()=>{if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("inview",e.isIntersecting&&e.intersectionRatio>.15)),{threshold:[0,.15,.3]});["deskC","deskB"].forEach(id=>$(id)&&io.observe($(id)))})();
-const GSEEN={};
+const GKEY="cuicui-gest-v1";let GSEEN={};try{GSEEN=JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){}
 function gestShow(id){if(GSEEN[id])return;const bc=document.body.classList;if(bc.contains("mem-on")||bc.contains("co-on")||bc.contains("how-on")||bc.contains("intro-on")||$("boot")){if(bc.contains("co-on"))GSEEN[id]=1;return}const D=$(id);if(!D||!D.offsetParent)return;const r=D.getBoundingClientRect(),vb=innerHeight-(MQM.matches?70:0),cy=(Math.max(r.top,60)+Math.min(r.bottom,vb))/2;if(Math.min(r.bottom,vb)-Math.max(r.top,60)<Math.min(150,r.height*.5))return;const g0=D.querySelector(".gest");g0.style.top=(cy-r.top-r.height/2)+"px";
-  GSEEN[id]=1;const g=D.querySelector(".gest");g.classList.remove("on");void g.offsetWidth;g.classList.add("on");setTimeout(()=>g.classList.remove("on"),3200)}
+  GSEEN[id]=1;try{localStorage.setItem(GKEY,JSON.stringify(GSEEN))}catch(e){}const g=D.querySelector(".gest");g.classList.remove("on");void g.offsetWidth;g.classList.add("on");setTimeout(()=>g.classList.remove("on"),3200)}
 function gestChk(){if(ST)gestShow("deskC");if(document.body.dataset.view=="cards")gestShow("deskB")}
 addEventListener("scroll",gestChk,{passive:true});setInterval(gestChk,700);
 function deskFix(){if(!MQM.matches)return;["deskC","deskB"].forEach(id=>{const D=$(id);if(!D||!D.offsetParent)return;const r=D.getBoundingClientRect(),mb=$("mbar"),mh=mb&&!mb.hidden?mb.offsetHeight:62,gap=Math.max(mh+14,innerHeight-r.bottom+10);D.style.setProperty("--fb",gap+"px")})}
 addEventListener("scroll",deskFix,{passive:true});addEventListener("resize",deskFix);setInterval(deskFix,500);
-var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset");
+var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset",1);
 /* ---------- 等待頁＋網站導覽 ---------- */
 const T0=Date.now(),INTROK="cuicui-intro-v1";let BOOTED=false;
 function bootDone(){if(BOOTED)return;BOOTED=true;const w=Math.max(0,1600-(Date.now()-T0));setTimeout(()=>{const b=$("boot");b.classList.add("out");setTimeout(()=>b.remove(),500);
