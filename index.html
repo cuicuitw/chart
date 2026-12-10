@@ -2482,7 +2482,19 @@ function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">$
 let SWDRAG=null;
 addEventListener("mousemove",e=>{if(SWDRAG)SWDRAG.tr.scrollLeft=SWDRAG.s0-(e.clientX-SWDRAG.x0)});
 addEventListener("mouseup",()=>{if(!SWDRAG)return;const tr=SWDRAG.tr;SWDRAG=null;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.style.scrollSnapType="";tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
-function swInit(root){root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
+/* 關鍵字最後一行只剩一個詞時，把那個詞往前挪，讓最後一行至少兩個詞 */
+function txLast(p){const c=[...p.children];if(c.length<3)return 0;const t=c[c.length-1].offsetTop;return c.filter(x=>x.offsetTop===t).length}
+function txOrph(r){(r||document).querySelectorAll(".tx-kw").forEach(p=>{
+  if(!p.offsetHeight)return;
+  if(!p.dataset.o)p.dataset.o=p.innerHTML;else p.innerHTML=p.dataset.o;
+  if(txLast(p)!==1)return;
+  const sp=()=>[...p.children].map(x=>x.outerHTML),o=sp(),set=a=>{p.innerHTML=a.join(" ")};
+  /* 先試：把任一個詞換到最後面；再試：任兩個詞交換位置 */
+  for(let j=o.length-2;j>=0;j--){const a=o.slice();a.push(a.splice(j,1)[0]);set(a);if(txLast(p)>1)return}
+  for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){const a=o.slice();[a[i],a[j]]=[a[j],a[i]];set(a);if(txLast(p)>1)return}
+  p.innerHTML=p.dataset.o})}
+addEventListener("resize",()=>{clearTimeout(txOrph.t);txOrph.t=setTimeout(()=>txOrph(),150)});
+function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
   const set=i=>{bs.forEach((b,j)=>{b.classList.toggle("on",i==j);b.setAttribute("aria-selected",i==j)});ds.forEach((d,j)=>d.classList.toggle("on",i==j))};
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
@@ -2506,7 +2518,7 @@ function aspects(){
       `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div></div>`});
   $("asp").innerHTML=h;swInit($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
-    $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});
+    $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txOrph(b.nextElementSibling);
     if(op){const box=b.nextElementSibling;box.querySelectorAll(".sw-tr").forEach(t=>t.scrollLeft=0);if(box.scrollIntoView)setTimeout(()=>box.scrollIntoView({block:"nearest",behavior:"smooth"}),30)}draw()});
 }
 
