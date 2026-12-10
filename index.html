@@ -1046,6 +1046,7 @@ body.intro-on{overflow:hidden}
 .co-prev{border:1.5px solid #a59c88;background:#fff;color:#766f5e}
 .co-next{border:1.5px solid #a59c88;background:#a59c88;color:#fff}
 body.co-on{overflow:hidden}
+body.co-on .rv{opacity:1!important;transform:none!important;transition:none!important}
 /* ===== 手機：星盤頁、卡牌頁的頁尾移到選單裡 ===== */
 .nav-foot{display:none}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
@@ -2649,7 +2650,7 @@ if(IO){new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nod
 const HOWK="cuicui-howto-seen";
 function howOpen(o){const h=$("how");if(!h)return;h.hidden=!o;document.body.classList.toggle("how-on",o);
   if(o){h.querySelector(".how-box").scrollTop=0;h.querySelector(".how-x").focus({preventScroll:true})}
-  else{try{sessionStorage.setItem(HOWK,"1")}catch(e){}}}
+  else{try{localStorage.setItem(HOWK,"1")}catch(e){}}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-how]")){coEnd(true);howOpen(true)}else if(e.target.closest("[data-close]"))howOpen(false)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){if(!$("how").hidden)howOpen(false);else if(!$("coach").hidden)coEnd()}});
 $("howGo").onclick=()=>{howOpen(false);if(document.body.dataset.view!="cards")view("cards");setTimeout(()=>coStart(CARDS_T),250)};
@@ -2663,7 +2664,7 @@ const CARDS_T={name:"使用方式",off:1,total:7,demo:true,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-note"):document.querySelector(".ltog"),h:"占星筆記",anim:()=>{if(!MSQ.matches)coAnimLt()},x:()=>MSQ.matches?"按「筆記」打開占星筆記，可以一邊看卡牌、一邊寫下練習，依分類存好。":"切換到「占星筆記」，可以一邊看卡牌、一邊寫下練習，依分類存好。"},
  {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話，寫進筆記裡：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
  {t:()=>$("deskB"),h:"自我覺察",x:()=>"問問自己：這句話曾在我的生活中哪裡出現過？",last:"開始排卡牌"}],
- back:()=>howOpen(true),fin:()=>{try{sessionStorage.setItem(HOWK,"1")}catch(e){}}};
+ back:()=>howOpen(true),fin:()=>{try{localStorage.setItem(HOWK,"1")}catch(e){}}};
 const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-open"):document.querySelector("#f .frow"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。":"輸入出生日期、時間、地點，星盤會自動更新。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
@@ -2696,29 +2697,32 @@ function coRect(el){let L,T,Rr,B;const r0=el.getBoundingClientRect();[L,T,Rr,B]=
   if(el.classList.contains("brow")){const cs=el.querySelectorAll(".bcard");if(cs.length){L=T=1e9;Rr=B=-1e9;cs.forEach(c=>{const q=c.getBoundingClientRect();L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right+9);B=Math.max(B,q.bottom+9)})}}
   const dk=el.closest(".desk");if(dk&&dk!==el){const d=dk.getBoundingClientRect();L=Math.max(L,d.left+4);Rr=Math.min(Rr,d.right-4);T=Math.max(T,d.top+4);B=Math.min(B,d.bottom-4)}
   L=Math.max(L,12);Rr=Math.min(Rr,innerWidth-12);return {left:L,top:T,right:Rr,bottom:B,width:Math.max(0,Rr-L),height:Math.max(0,B-T)}}
-function coPos(){if(COI<0)return;if(COS.steps[COI].anim)COS.steps[COI].anim();const el=COS.steps[COI].t(),H=$("coHole"),T=$("coTip");if(!el){H.style.cssText="left:50%;top:50%;width:0;height:0";}else{
-  const r=coRect(el),p=8,hl=Math.max(4,r.left-p),ht=r.top-p,hr=Math.min(innerWidth-4,r.right+p);H.style.cssText=`left:${hl}px;top:${ht}px;width:${hr-hl}px;height:${r.height+p*2}px`;
+function coIn(T,q){if(q)return;T.classList.remove("in");void T.offsetWidth;T.classList.add("in")}
+function coPos(q){if(COI<0)return;if(COS.steps[COI].anim)COS.steps[COI].anim();const el=COS.steps[COI].t(),H=$("coHole"),T=$("coTip");if(!el){H.style.cssText="left:50%;top:50%;width:0;height:0";}else{
+  const r=coRect(el);H.dataset.k=coKey(r);const p=8,hl=Math.max(4,r.left-p),ht=r.top-p,hr=Math.min(innerWidth-4,r.right+p);H.style.cssText=`left:${hl}px;top:${ht}px;width:${hr-hl}px;height:${r.height+p*2}px`+(q?";transition:none":"");
   T.style.height="";T.style.bottom="auto";
-  if(COS.steps[COI].ex&&!MSQ.matches&&innerWidth-316>r.right+12){T.style.width="300px";T.style.left=(innerWidth-316)+"px";T.style.bottom="auto";T.style.top=Math.max(80,Math.min(r.top,innerHeight-T.offsetHeight-16))+"px";T.classList.remove("in");void T.offsetWidth;T.classList.add("in");return}
+  if(COS.steps[COI].ex&&!MSQ.matches&&innerWidth-316>r.right+12){T.style.width="300px";T.style.left=(innerWidth-316)+"px";T.style.bottom="auto";T.style.top=Math.max(80,Math.min(r.top,innerHeight-T.offsetHeight-16))+"px";coIn(T,q);return}
   if(COS.steps[COI].ex&&!MSQ.matches&&TQ.matches){const b=el.closest(".brow")||el;b.style.transform="";const kids=[...b.children];const L=b.getBoundingClientRect().left;
     const P=b.parentElement||b,pr=P.getBoundingClientRect();
     const first=kids.length?kids[0].getBoundingClientRect().left:L,last=kids.length?kids[kids.length-1].getBoundingClientRect().right:b.getBoundingClientRect().right;const cw=Math.max(1,last-first);
     const cap=(TQ.matches&&!MSQ.matches)?1:1.6;const z=Math.min(cap,(Math.min(innerWidth,pr.width)-16)/cw);const targetLeft=(pr.left+pr.width/2)-cw*z/2;const dx=targetLeft-L-z*(first-L);
     b.style.transformOrigin="0 0";b.style.transform=`translate(${dx}px,0) scale(${z})`;
     const dw=(TQ.matches&&!MSQ.matches)?Math.min(560,innerWidth-16):innerWidth-16;
-    T.style.width=dw+"px";T.style.left=((innerWidth-dw)/2)+"px";T.style.top="auto";T.style.bottom=((($("mbar")&&!$("mbar").hidden)?$("mbar").offsetHeight:0)+8)+"px";T.style.maxHeight="46vh";T.style.overflowY="auto";T.classList.add("dock");T.classList.remove("in");void T.offsetWidth;T.classList.add("in");return}
+    T.style.width=dw+"px";T.style.left=((innerWidth-dw)/2)+"px";T.style.top="auto";T.style.bottom=((($("mbar")&&!$("mbar").hidden)?$("mbar").offsetHeight:0)+8)+"px";T.style.maxHeight="46vh";T.style.overflowY="auto";T.classList.add("dock");coIn(T,q);return}
   T.classList.remove("dock");T.style.maxHeight="";T.style.overflowY="";
   const tw=Math.min(340,innerWidth-24);T.style.width=tw+"px";const th=T.offsetHeight;let left=Math.min(Math.max(12,r.left+r.width/2-tw/2),innerWidth-tw-12),top;
   if(r.right+tw+24<innerWidth&&!MSQ.matches){left=r.right+18;top=Math.min(Math.max(80,r.top),innerHeight-th-12)}
   else if(r.bottom+th+20<innerHeight)top=r.bottom+16;else if(r.top-th-20>60)top=r.top-th-16;else top=Math.max(70,innerHeight-th-90);
   if(TQ.matches&&MSQ.matches){const sh=$("msheet");if(sh&&!sh.hidden&&sh.offsetHeight){const st=sh.getBoundingClientRect().top;top=Math.max(12,st-th-14);left=Math.max(12,Math.min(left,innerWidth-tw-12))}}
   if(TQ.matches&&!MSQ.matches){T.style.bottom="auto";T.style.maxHeight=(innerHeight-24)+"px";T.style.overflowY="auto";const hh=Math.min(T.offsetHeight,innerHeight-24);top=Math.max(12,Math.min(top,innerHeight-hh-12))}else T.style.bottom="auto";
-  T.style.left=left+"px";T.style.top=top+"px";T.classList.remove("in");void T.offsetWidth;T.classList.add("in")}}
+  T.style.left=left+"px";T.style.top=top+"px";coIn(T,q)}}
 $("coNext").onclick=()=>{if(COS.steps[COI].last)coEnd();else coGo(COI+1,1)};
 $("coPrev").onclick=()=>coGo(COI-1,-1);
 $("coSkip").onclick=()=>coEnd();
-addEventListener("resize",()=>{if(COI>=0)coPos()});addEventListener("scroll",()=>{if(COI>=0)coPos()},{passive:true});
-function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip"))howOpen(true)},450)}
+addEventListener("resize",()=>{if(COI>=0)coPos(true)});addEventListener("scroll",()=>{if(COI>=0)coPos(true)},{passive:true,capture:true});
+function coKey(r){return [r.left,r.top,r.width,r.height].map(Math.round).join()}
+(function coSync(){requestAnimationFrame(coSync);if(COI<0||!COS||$("coach").hidden)return;const S=COS.steps[COI];if(!S||S.ex)return;const el=S.t();if(!el)return;if(coKey(coRect(el))!==$("coHole").dataset.k)coPos(true)})();
+function howFirst(){let s=null;try{s=localStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip")){howOpen(true);try{localStorage.setItem(HOWK,"1")}catch(e){}}},450)}
 function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
@@ -2830,8 +2834,8 @@ var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset");
 /* ---------- 等待頁＋網站導覽 ---------- */
 const T0=Date.now(),INTROK="cuicui-intro-v1";let BOOTED=false;
 function bootDone(){if(BOOTED)return;BOOTED=true;const w=Math.max(0,1600-(Date.now()-T0));setTimeout(()=>{const b=$("boot");b.classList.add("out");setTimeout(()=>b.remove(),500);
-  let seen=null;try{seen=sessionStorage.getItem(INTROK)}catch(e){seen="1"}
-  if(!seen&&document.body.dataset.view=="chart")introOpen();else if(IO)replay($(VIEW[document.body.dataset.view]))},w)}
+  let seen=null;try{seen=localStorage.getItem(INTROK)}catch(e){seen="1"}
+  if(!seen&&document.body.dataset.view=="chart"){introOpen();try{localStorage.setItem(INTROK,"1")}catch(e){}}else if(IO)replay($(VIEW[document.body.dataset.view]))},w)}
 setTimeout(bootDone,12000);
 let IS=0;const IST=[...document.querySelectorAll("#intro .ist")];
 $("idots").innerHTML=IST.map((_,i)=>`<i data-i="${i}"></i>`).join("");
@@ -2840,7 +2844,7 @@ function introGo(n,dir){IS=Math.max(0,Math.min(IST.length-1,n));IST.forEach((s,i
   $("idots").querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i==IS));
   $("iprev").style.visibility=IS?"visible":"hidden";$("inext").textContent=IS==IST.length-1?"下一步：實際操作看看 →":"下一步"}
 function introOpen(){const it=$("intro");it.hidden=false;document.body.classList.add("intro-on");introGo(0,1);requestAnimationFrame(()=>it.classList.add("on"))}
-function introClose(){const it=$("intro");it.classList.remove("on");document.body.classList.remove("intro-on");setTimeout(()=>{it.hidden=true},300);try{sessionStorage.setItem(INTROK,"1")}catch(e){}
+function introClose(){const it=$("intro");it.classList.remove("on");document.body.classList.remove("intro-on");setTimeout(()=>{it.hidden=true},300);try{localStorage.setItem(INTROK,"1")}catch(e){}
   if(document.body.dataset.view!="chart")view("chart");else if(IO)replay($("vChart"))}
 $("inext").onclick=()=>{if(IS==IST.length-1){introClose();setTimeout(()=>coStart(CHART_T),350)}else introGo(IS+1,1)};
 $("iprev").onclick=()=>introGo(IS-1,-1);
