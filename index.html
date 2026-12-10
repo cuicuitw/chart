@@ -2523,9 +2523,9 @@ const KIND={P:"行星",S:"星座",H:"宮位"};
 function txBlk(id){const t=id[0],n=+id.slice(1),d=KW[t][n];
   const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
   const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
-  return `<div class="tx-blk"><div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div><div class="tx-theme">${d.t}</div>`+
+  return `<div class="tx-blk"><div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div><div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
     `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(w=>`<span>${w}</span>`).join(" ")}</p>`+
-    (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
+    (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+
     (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
 /* 可左右滑的一組（行星→星座→宮位） */
 const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
