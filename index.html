@@ -1706,17 +1706,20 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tx-ttl{margin:0;font-size:22px;color:var(--maroon);display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
 .tx-ttl .dot{color:var(--pink2);margin:0 8px}
-.tx-top .pill{margin-left:auto}
+.tx-add{margin-left:auto;position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brown);background:#fff;color:var(--brown);display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s,color .2s}
+.tx-add svg{width:16px;height:16px}
+.tx-add:hover{background:var(--brown);color:#fff}
+.tx-add.done{background:#4eabb5;border-color:#4eabb5;color:#fff}
 .xs{font-family:var(--sym);color:var(--pink);font-weight:400;margin-right:4px}
-.tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:14px 0 4px;word-break:keep-all}
+.tx-hint{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.8;margin:14px 0 4px;overflow-wrap:anywhere}
 .tx-hint b,.tx-ex b{color:var(--maroon);font-weight:700}
 .tx-hint small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
 .tx-hint .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
 .tx-hint .ask::before{content:"✦ ";color:var(--maroon)}
-.tx-blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px 13px}
+.tx-blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px 13px;text-align:center}
 .tx-kind{font-size:11.5px;color:var(--mute);letter-spacing:.15em}
 .tx-name{font-size:18px;font-weight:900;color:var(--maroon);margin:2px 0 3px}
-.tx-theme{font-size:13.5px;font-weight:700;color:var(--pink);margin-bottom:6px;word-break:keep-all}
+.tx-theme{font-size:13.5px;font-weight:700;color:var(--pink);margin-bottom:6px;overflow-wrap:anywhere}
 .tx-kw{font-size:14px;line-height:1.9}
 .tx-kw p{margin:0;word-break:keep-all}
 .tx-sh{margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.7;word-break:keep-all}
@@ -1732,7 +1735,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .sw-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .sw-tr::-webkit-scrollbar{display:none}
 .sw-tr>.tx-blk{flex:0 0 100%;scroll-snap-align:start;border:0;border-radius:0;padding-top:10px}
-.sw-tr>.tx-blk .tx-kind{display:none}
+.sw-tr>.tx-blk .tx-kind,.sw-tr>.tx-blk .tx-name{display:none}
+.sw-tabs .xs{margin-right:3px}
 .sw-dots{display:flex;justify-content:center;gap:5px;padding:0 0 10px}
 .sw-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s}
 .sw-dots i.on{background:var(--pink);width:16px;border-radius:3px}
@@ -1742,7 +1746,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 #cards .sw-tabs,#cards .sw-dots{display:none}
 #cards .sw-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
 #cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px}
-#cards .sw-tr>.tx-blk .tx-kind{display:block}
+#cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:block}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   #vChart .pane-r{padding:20px 16px 32px}
   .tx-ttl{font-size:19px}
@@ -1750,7 +1754,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   #cards .sw-tabs{display:flex}#cards .sw-dots{display:flex}
   #cards .sw-tr{display:flex;overflow-x:auto;gap:0}
   #cards .sw-tr>.tx-blk{border:0;border-radius:0;padding-top:10px}
-  #cards .sw-tr>.tx-blk .tx-kind{display:none}
+  #cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:none}
 }
 /* 相位 */
 .tx-ah{display:flex;align-items:center;gap:6px;margin:22px 0 6px;font-size:15px;color:var(--brown)}
@@ -1763,21 +1767,20 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-ar .chev{margin-left:auto;width:16px;height:16px;color:var(--pink);flex:none;transition:transform .2s}
 .tx-ar[aria-expanded=true]{border-bottom-color:transparent}
 .tx-ar[aria-expanded=true] .chev{transform:rotate(180deg)}
-.tx-ao{background:#fff8fb;border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 14px 14px;margin:0 0 8px}
+.tx-ao{position:relative;background:#fff8fb;border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 14px 14px;margin:0 0 8px}
+.tx-aadd{position:absolute;right:-6px;top:-14px;width:28px;height:28px;z-index:2}
+.tx-aadd svg{width:13px;height:13px}
+.tx-link{display:grid;place-items:center}
+.tx-link .ai{width:22px;height:22px}
 .tx-ao[hidden]{display:none}
-.tx-aoh{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--maroon);margin:0 0 12px;flex-wrap:wrap}
-.tx-aoh .ai{width:24px;height:24px}
-.tx-aoh b{font-size:16px;font-weight:900}
-.tx-aoh span{font-size:13px;color:var(--brown)}
-.tx-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.tx-pair>div{min-width:0}
-.tx-who{font-size:13.5px;font-weight:900;color:var(--maroon);margin:0 0 5px 2px}
-.tx-ex{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.8;margin:12px 0 0;word-break:keep-all}
+.tx-pair{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;align-items:center}
+.tx-pair>.sw{min-width:0;align-self:stretch}
+.tx-ex{background:var(--hl);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.8;margin:12px 0 0;overflow-wrap:anywhere}
 .tx-ex small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
 .tx-ex .ask{display:block;margin-top:4px;color:var(--brown);font-size:13px}
 .tx-ex .ask::before{content:"✦ ";color:var(--maroon)}
 .tx-ao .tx-set{margin-top:10px}
-@media (max-width:760px), (orientation:portrait) and (max-width:1100px){.tx-pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){.tx-pair{grid-template-columns:minmax(0,1fr);gap:6px}.tx-link{height:22px}}
 </style></head><body data-view="chart">
 <div class="boot" id="boot" role="status" aria-live="polite">
   <div class="boot-in">
@@ -1889,7 +1892,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
     </section>
     <section class="pane pane-r" aria-label="星盤解讀">
       <div class="tx" id="txC">
-      <div class="tx-top"><h2 class="ttl tx-ttl" id="sum"></h2><button type="button" class="pill" id="send" hidden>把這三張加入卡牌頁</button></div>
+      <div class="tx-top"><h2 class="ttl tx-ttl" id="sum"></h2><button type="button" class="tx-add" id="send" hidden data-tip="把這三張加入卡牌頁" aria-label="把這三張加入卡牌頁"></button></div>
       <div class="tx-hint" id="txHint"></div>
       <div id="cards"></div>
       <div id="asp"></div>
@@ -2451,15 +2454,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(
 const KW={"P":[{"k":["自我意識　自我認同與肯定　光芒","生命力　尊嚴　自信　自我實現","榮耀　父親　權威人物　重要的男性長輩"],"t":"陽性權威・精神領袖・國王","s":"日間盤人生目標"},{"k":["波動性　脆弱　記憶　關愛　依附","歸屬感　關懷　包容　照顧　情緒滋養","日常習慣　母親　重要的女性長輩"],"t":"陰性權威・安全庇護・皇后","s":"夜間盤人生目標"},{"k":["邏輯　語言　理解　訊息　交流　學習","信件　文件　口才　書寫　演講","媒體　商業運作　傳遞意志"],"t":"中性橋樑・意識傳遞・信使"},{"k":["感情　社交　流行　喜好　欣賞","美感　鑑賞　審美　品味　氣質　時尚","享受　慵懶　派對　藝術精品","金錢　價值觀　和諧"],"t":"陰性魅力・美與交際・貴族"},{"k":["行動力　衝勁　膽識　慾望　野心","性慾　運動　速度　體能　決斷　對抗","意外　攻擊　界線　手術　傷害危險"],"t":"陽性魅力・征服勝利・戰士"},{"k":["寬大氣度　樂觀慷慨　充滿希望　幸運","理想　願景　意識形態　智慧　道德","精神滋養　法律　海外　國際　指導"],"t":"社會擴張・信仰導師・智者"},{"k":["限制　規範　秩序　結構　責任　約束","耐性　經驗　傳統　專業　實務責任","嚴格　窄而深　堅持　阻礙　老人","恐懼　延遲　壓力"],"t":"社會限制・時間秩序・嚴師"},{"k":["意料之外　不可預測　劇烈轉變　顛覆","叛逆　自由　排除舊體制　解放侷限","科技進步　發明　非主流　社會運動"],"t":"世代突破・自由覺醒・革命者"},{"k":["理想　靈性　直覺　幻象　虛擬","不切實際　迷失　模糊　泡沫化","自我催眠　藝術　精神解脫　救贖　消融","犧牲奉獻　成癮"],"t":"世代夢想・集體靈性・受害者"},{"k":["掌控　貪婪　威脅　權力腐敗　揭露","檯面下曝光　禁忌議題　邪惡　極端","危機　劇烈毀滅　再生　蛻變　轉化","深層心理　死亡"],"t":"世代權力・黑幕揭露・掠奪者"}],"S":[{"k":["獨立　一己之力　勇敢　善於起頭","年輕人　果斷　直球對決　真實　開創"],"t":"自我・行動・效率・第一","sh":"魯莽　不耐煩　好戰　急躁　幼稚"},{"k":["感官敏銳　緩慢　不變的　佔有慾","品味鑑賞　物質安全　舒適圈　享受","耐心　踏實"],"t":"擁有・穩定・舒適・安全","sh":"抗拒改變　固執　鑽牛角尖　計較　懶惰"},{"k":["靈活變通　搜集與傳播資訊　好奇心","不設限　多樣性　化繁為簡　新鮮感","溝通　口才"],"t":"資訊・多元・敏捷・廣泛","sh":"八卦　分神　愛湊熱鬧　雜而不精"},{"k":["家人　自己人　敏感　照顧　念舊保守","安全感　依賴　氛圍記憶"],"t":"情緒・愛・歸屬・保護","sh":"為守護而攻擊　情緒化　玻璃心　退縮"},{"k":["戲劇性　個人風格　顧面子　渴望認同","熱情　霸氣　大眾導向　領導式照顧"],"t":"自信・創意・尊嚴・王者","sh":"霸道　傲慢　愛慕虛榮　自我中心"},{"k":["邏輯分析　修正調整　優化　功能性","服務精神　生活分類　精準細膩　忠誠"],"t":"分析・細節・勤勉・完美","sh":"吹毛求疵　忽略大局　過度注重流程"},{"k":["建立關係　美感品味　保持形象","外交手腕　法律　禮儀　協調　權衡","公平　正義"],"t":"和諧・關係・平衡・友善","sh":"優柔寡斷　立場搖擺　逃避衝突"},{"k":["絕對性　洞察力　重隱私　追求真相","偵探本能　注重深度　毫無保留付出","執著　情感強烈"],"t":"深度・隱藏・慾望・信任","sh":"陰謀論　過於極端　疑心猜忌　控制狂"},{"k":["上帝視角　跨越框架　大而化之","挑戰未知　豁達　故作瀟灑","旅行　學習哲理"],"t":"自由・樂觀・探險・理想","sh":"沒耐心於細節　粗心　逃避承諾　說教"},{"k":["建制結構　穩固　負責任　自律　堅毅","刻苦　保守　傳統歷史　善管理　界線"],"t":"責任・管理・成就・組織","sh":"不解風情　缺乏彈性　過於功利　悲觀"},{"k":["特立獨行　前衛　特色　自主　邏輯跳躍","冷靜抽離　小眾導向　博愛　人道主義","群體　友誼"],"t":"顛覆・自由・獨立・革新","sh":"標新立異　孤僻　叛逆"},{"k":["共情力　浪漫　藝術天賦　療癒　善良","直覺敏銳　慈善　聖母心　精神的完美"],"t":"想像・靈性・奉獻・消融","sh":"逃避現實　迷茫　盲目　沉溺　缺乏邊界"}],"H":[{"k":["自我認同　外貌長相　體型　氣質","性格　行為模式　生命活力　體質","面對世界的動機與啟動模式"],"t":"生命開端・我是誰・個人風格"},{"k":["個人財產　變現能力　消費模式","生活品質　動產　實體資產　私人物品","財務管理　產能　產出　個人商品"],"t":"個人支出・收入・物質資源"},{"k":["手足　同儕關係　鄰居　好朋友　學習","入門課程　校園　新聞　媒體　交通","通路　短程移動　溝通　寫作　流行話題"],"t":"生活圈連結・基礎教育・流通媒體"},{"k":["父母　祖先　家族根源　傳統　隱私","內在歸屬　私人空間　住家","不動產　居家相關事物　晚年生活"],"t":"原生家庭・內心之家・安全根基"},{"k":["桃花　興趣　玩樂　個人舞台　創作","遊戲　約會　歡愉的性　休閒活動","樂透　派對　娛樂產業　投機性投資"],"t":"子女・快樂・戀愛・投機"},{"k":["工作　下屬　僱傭關係　例行公事　作息","生活儀式　家事　做事方式　勞務","貢獻　家畜　疾病　養生　運動"],"t":"基層勞工・健康・生活常規"},{"k":["婚姻　長期伴侶　合作夥伴　他人","契約關係　法律訴訟　競爭關係","商量對象　公開敵人　諮詢對象"],"t":"平等一對一關係・公開敵人・委託"},{"k":["意外之財　配偶的財　遺產繼承","債務　借款　金融保險　高風險投資","權力糾紛　資源整合　商業投資　選品","深層心理"],"t":"他人資源・債務・危機・死亡"},{"k":["專業知識　研究所　學者　專家　老師","出版　國外文化　法律　道德　信念","哲學　派系　宗教　精神追求　世界觀"],"t":"高等教育・長途旅行・意識形態"},{"k":["事業頭銜　公眾形象　事業品牌","老闆　主管　政府單位　高層單位","轉職　升官　得獎　醜聞　社會角色"],"t":"社會形象・事業・名譽・上位者"},{"k":["人脈朋友　社交圈　社群　社團　團體","粉絲觀眾　人脈資源　非營利組織","大眾支持　共同理念的團體　公益"],"t":"社會人脈・大眾群體・理想願望"},{"k":["檯面下　秘密　獨處　恐懼　小人　神鬼","神秘領域　通靈　夢境　閉關　慈善","修行　隔離空間　創作空間　醫院　監獄"],"t":"隱藏的人事物・精神世界・隔離"}]};
 /* 相位造句範例（翠翠寫／確認，2026-12-10）。順序同 ASP：合、六分、三分、對分、四分 */
 const AEX=[
- {c:"☉ 太陽・♌︎ 獅子座・5 宮 ☌ ☿ 水星・♌︎ 獅子座・5 宮",t:"我用自己的<b>風格</b>去<b>書寫</b>、去<b>說話</b>，<b>自信</b>和<b>熱情</b>會<b>聚集</b>在一起，讓我在<b>創作</b>的<b>舞台</b>上最自在。"},
- {c:"☽ 月亮・♓︎ 雙魚座・12 宮 ✱ ♀ 金星・♉︎ 金牛座・2 宮",t:"我在<b>獨處</b>時用來<b>療癒</b>自己的小習慣，只要願意把握<b>機會</b>，也能慢慢變成有<b>美感</b>、讓人感到<b>舒適</b>的<b>個人商品</b>。"},
- {c:"☿ 水星・♋︎ 巨蟹座・2 宮 △ ♃ 木星・♏︎ 天蠍座・6 宮",t:"我能夠透過<b>溫暖</b>的<b>溝通技巧</b>，<b>順暢</b>完成需要<b>洞察</b>的<b>工作</b>，也常常<b>幸運</b>遇到願意<b>指導</b>我的人，讓我的<b>收入</b>跟著變多。"},
- {c:"♀ 金星・♎︎ 天秤座・7 宮 ☍ ♂ 火星・♈︎ 牡羊座・1 宮",t:"我時常<b>獨立</b><b>做自己</b>、<b>想做什麼就做什麼</b>，但<b>伴侶</b>卻習慣<b>保持形象</b>、在意<b>他人</b>的眼光，所以在伴侶關係中容易有<b>衝突</b>發生。"},
- {c:"♂ 火星・♈︎ 牡羊座・10 宮 □ ♄ 土星・♋︎ 巨蟹座・1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
+ {c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>去<b>書寫</b>、去<b>說話</b>，<b>自信</b>和<b>熱情</b>會<b>聚集</b>在一起，讓我在<b>創作</b>的<b>舞台</b>上最自在。"},
+ {c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>時用來<b>療癒</b>自己的小習慣，只要願意把握<b>機會</b>，也能慢慢變成有<b>美感</b>、讓人感到<b>舒適</b>的<b>個人商品</b>。"},
+ {c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>的<b>溝通技巧</b>，<b>順暢</b>完成需要<b>洞察</b>的<b>工作</b>，也常常<b>幸運</b>遇到願意<b>指導</b>我的人，讓我的<b>收入</b>跟著變多。"},
+ {c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我時常<b>獨立</b><b>做自己</b>、<b>想做什麼就做什麼</b>，但<b>伴侶</b>卻習慣<b>保持形象</b>、在意<b>他人</b>的眼光，所以在伴侶關係中容易有<b>衝突</b>發生。"},
+ {c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
 /* 行星＋星座＋宮位的造句範例（翠翠的例句，所有行星都顯示同一句） */
-const MEX='<small>造句範例（☉ 太陽・♊︎ 雙子座・1 宮）</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從下面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
+const MEX='<small>範例：太陽雙子 1 宮</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從下面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
 const XS=t=>`<span class="xs">${t}︎</span>`;
 const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2473,7 +2476,9 @@ function txBlk(id){const t=id[0],n=+id.slice(1),d=KW[t][n];
     (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
     (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:`<span class="tx-art off">文章撰寫中</span>`)+`</div>`}
 /* 可左右滑的一組（行星→星座→宮位） */
-function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">${ids.map((id,i)=>`<button type="button" role="tab" class="${i?"":"on"}" aria-selected="${!i}">${KIND[id[0]]}</button>`).join("")}</div><div class="sw-tr">${ids.map(txBlk).join("")}</div><div class="sw-dots" aria-hidden="true">${ids.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`}
+const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
+function txDone(b,tip){b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip",tip)},1600)}
+function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">${ids.map((id,i)=>`<button type="button" role="tab" class="${i?"":"on"}" aria-selected="${!i}">${txNm(id)}</button>`).join("")}</div><div class="sw-tr">${ids.map(txBlk).join("")}</div><div class="sw-dots" aria-hidden="true">${ids.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`}
 let SWDRAG=null;
 addEventListener("mousemove",e=>{if(SWDRAG)SWDRAG.tr.scrollLeft=SWDRAG.s0-(e.clientX-SWDRAG.x0)});
 addEventListener("mouseup",()=>{if(!SWDRAG)return;const tr=SWDRAG.tr;SWDRAG=null;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.style.scrollSnapType="";tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
@@ -2482,13 +2487,12 @@ function swInit(root){root.querySelectorAll(".sw").forEach(w=>{const tr=w.queryS
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
   tr.addEventListener("mousedown",e=>{if(getComputedStyle(tr).display!="flex"||e.button)return;SWDRAG={tr,x0:e.clientX,s0:tr.scrollLeft};tr.style.scrollSnapType="none";e.preventDefault()})})}
-const ttlOf=(pi,si,h)=>`${XS(P[pi][1])}${P[pi][0]}・${XS(S[si][1])}${S[si][0]}・${h} 宮`;
 function cards(){
   const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
   $("sum").innerHTML=`${XS(P[sel][1])}${P[sel][0]}<span class="dot">・</span>${XS(S[f.s][1])}${S[f.s][0]}<span class="dot">・</span>第 ${p.h} 宮`;
   $("txHint").innerHTML=MEX;
   $("cards").innerHTML=txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)]);swInit($("cards"));
-  $("send").hidden=false;$("send").textContent="把這三張加入卡牌頁";
+  $("send").hidden=false;$("send").innerHTML=ADDSVG;$("send").classList.remove("done");$("send").setAttribute("data-tip","把這三張加入卡牌頁");
 }
 function aspL(){const {as,sel}=ST;return as.filter(q=>q.a==sel||q.b==sel).sort((x,y)=>x.o-y.o)}
 function aspects(){
@@ -2497,16 +2501,15 @@ function aspects(){
   if(!L.length)h+=`<p class="tx-none">${P[sel][0]}在這張星盤裡沒有主要相位。</p>`;
   L.forEach((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k],g=fmt(pl[o].lon),on=ST.aq===j,E=AEX[q.k];
     h+=`<button type="button" class="tx-ar" data-j="${j}" aria-expanded="${on}"><span class="a">${XS(P[sel][1])}${P[sel][0]}${AI(q.k)}${A[0]}　${XS(P[o][1])}${P[o][0]}</span><span class="k">${A[5]}</span>${CHEV}</button>`+
-      `<div class="tx-ao"${on?"":" hidden"}><div class="tx-aoh">${AI(q.k)}<b>${A[0]} ${A[1]}°</b><span>${A[5]}</span></div>`+
-      `<div class="tx-pair"><div><div class="tx-who">${ttlOf(sel,f.s,p.h)}</div>${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}</div><div><div class="tx-who">${ttlOf(o,g.s,pl[o].h)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div></div>`+
-      `<div class="tx-ex"><small>${A[0]}造句範例（${E.c}）</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div>`+
-      `<button type="button" class="pill tx-set" data-set="${j}">整組加入卡牌頁</button></div>`});
+      `<div class="tx-ao"${on?"":" hidden"}><button type="button" class="tx-add tx-aadd" data-set="${j}" data-tip="整組加入卡牌頁" aria-label="整組加入卡牌頁">${ADDSVG}</button>`+
+      `<div class="tx-pair">${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}<div class="tx-link" aria-hidden="true">${AI(q.k)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div>`+
+      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div></div>`});
   $("asp").innerHTML=h;swInit($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
     $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});
     if(op){const box=b.nextElementSibling;box.querySelectorAll(".sw-tr").forEach(t=>t.scrollLeft=0);if(box.scrollIntoView)setTimeout(()=>box.scrollIntoView({block:"nearest",behavior:"smooth"}),30)}draw()});
   $("asp").querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const q=L[+b.dataset.set],o=q.a==sel?q.b:q.a,g=fmt(pl[o].lon);
-    R.push(["P"+sel,"S"+f.s,"H"+(p.h-1)],["A"+q.k],["P"+o,"S"+g.s,"H"+(pl[o].h-1)]);saveR();b.textContent="已加入卡牌頁 ✓";setTimeout(()=>b.textContent="整組加入卡牌頁",1600)});
+    R.push(["P"+sel,"S"+f.s,"H"+(p.h-1)],["A"+q.k],["P"+o,"S"+g.s,"H"+(pl[o].h-1)]);saveR();txDone(b,"整組加入卡牌頁")});
 }
 
 /* ---------- 卡牌頁：一排一排自由排列 ---------- */
@@ -2549,7 +2552,7 @@ let DR=null;
     const id=R[DR.r].splice(DR.i,1)[0];let to=c?+c.dataset.i:R[ri].length;R[ri].splice(Math.min(to,R[ri].length),0,id);DR=null;saveR();renderB()});
 })();
 $("clearB").onclick=()=>{R=[];saveR();renderB()};
-$("send").onclick=()=>{if(!ST)return;const p=ST.pl[ST.sel],f=fmt(p.lon);R.push(["P"+ST.sel,"S"+f.s,"H"+(p.h-1)]);saveR();$("send").textContent="已加入卡牌頁 ✓"};
+$("send").onclick=()=>{if(!ST)return;const p=ST.pl[ST.sel],f=fmt(p.lon),b=$("send");R.push(["P"+ST.sel,"S"+f.s,"H"+(p.h-1)]);saveR();txDone(b,"把這三張加入卡牌頁")};
 
 (()=>{const g=$("guide"),d=$("gdots");if(!g||!d)return;g.addEventListener("scroll",()=>{const ps=g.querySelectorAll(".gpage");let k=0,b=1e9;ps.forEach((p,i)=>{const x=Math.abs(p.getBoundingClientRect().left+p.offsetWidth/2-innerWidth/2);if(x<b){b=x;k=i}});d.querySelectorAll("i").forEach((e,i)=>e.classList.toggle("on",i==k))},{passive:true})})();
 /* ---------- 導覽 ---------- */
