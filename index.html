@@ -1720,11 +1720,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-kind{font-size:11.5px;color:var(--mute);letter-spacing:.15em}
 .tx-name{font-size:18px;font-weight:900;color:var(--maroon);margin:2px 0 3px}
 .tx-theme{font-size:13.5px;font-weight:700;color:var(--pink);margin-bottom:6px;overflow-wrap:anywhere}
-.tx-kw{font-size:14px;line-height:1.9}
-.tx-kw p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.9em}
-.tx-kw span{white-space:nowrap}
-.tx-kw p.wr{display:block;text-align:justify;text-align-last:left;margin:0 -.35em}
-.tx-kw p.wr span{display:inline-block;padding:0 .35em}
+.tx-kw{font-size:14px;line-height:1.9;margin:0}
+.tx-kw span{white-space:nowrap;margin-right:1.6em}
 .tx-sh{margin-top:6px;font-size:12.5px;color:var(--mute);line-height:1.7;word-break:keep-all}
 .tx-sh b{font-weight:700;margin-right:6px}
 .tx-sm{margin-top:4px;font-size:12px;color:var(--mute)}
@@ -1770,7 +1767,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-ar .chev{margin-left:auto;width:16px;height:16px;color:var(--pink);flex:none;transition:transform .2s}
 .tx-ar[aria-expanded=true]{border-bottom-color:transparent}
 .tx-ar[aria-expanded=true] .chev{transform:rotate(180deg)}
-.tx-ao{position:relative;background:#f3ead8;border-left:3px solid var(--khaki2);border-radius:0 10px 10px 0;padding:12px 14px 14px;margin:0 0 8px}
+.tx-ao{position:relative;background:#fff8fb;border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:12px 14px 14px;margin:0 0 8px}
 .tx-aadd{position:absolute;right:-6px;top:-14px;width:28px;height:28px;z-index:2}
 .tx-aadd svg{width:13px;height:13px}
 .tx-link{display:grid;place-items:center}
@@ -2475,9 +2472,9 @@ function txBlk(id){const t=id[0],n=+id.slice(1),d=KW[t][n];
   const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
   const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
   return `<div class="tx-blk"><div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div><div class="tx-theme">${d.t}</div>`+
-    `<div class="tx-kw">${d.k.map(l=>`<p>${l.split("　").map(w=>`<span>${w}</span>`).join(" ")}</p>`).join("")}</div>`+
+    `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(w=>`<span>${w}</span>`).join(" ")}</p>`+
     (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
-    (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:`<span class="tx-art off">文章撰寫中</span>`)+`</div>`}
+    (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
 /* 可左右滑的一組（行星→星座→宮位） */
 const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
 function txDone(b,tip){b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip",tip)},1600)}
@@ -2485,10 +2482,7 @@ function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">$
 let SWDRAG=null;
 addEventListener("mousemove",e=>{if(SWDRAG)SWDRAG.tr.scrollLeft=SWDRAG.s0-(e.clientX-SWDRAG.x0)});
 addEventListener("mouseup",()=>{if(!SWDRAG)return;const tr=SWDRAG.tr;SWDRAG=null;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.style.scrollSnapType="";tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
-/* 關鍵字列：一行放得下就左右撐滿；折行時上面撐滿、最後一行靠左 */
-function txFit(r){(r||document).querySelectorAll(".tx-kw p").forEach(p=>{p.classList.remove("wr");const c=p.children;if(!p.offsetHeight||c.length<2)return;p.classList.toggle("wr",c[c.length-1].offsetTop>c[0].offsetTop+2)})}
-addEventListener("resize",()=>{clearTimeout(txFit.t);txFit.t=setTimeout(()=>txFit(),150)});
-function swInit(root){txFit(root);root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
+function swInit(root){root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
   const set=i=>{bs.forEach((b,j)=>{b.classList.toggle("on",i==j);b.setAttribute("aria-selected",i==j)});ds.forEach((d,j)=>d.classList.toggle("on",i==j))};
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
@@ -2512,7 +2506,7 @@ function aspects(){
       `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div></div>`});
   $("asp").innerHTML=h;swInit($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
-    $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txFit(b.nextElementSibling);
+    $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});
     if(op){const box=b.nextElementSibling;box.querySelectorAll(".sw-tr").forEach(t=>t.scrollLeft=0);if(box.scrollIntoView)setTimeout(()=>box.scrollIntoView({block:"nearest",behavior:"smooth"}),30)}draw()});
 }
 
