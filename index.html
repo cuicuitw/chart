@@ -2649,7 +2649,7 @@ if(IO){new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nod
 const HOWK="cuicui-howto-seen";
 function howOpen(o){const h=$("how");if(!h)return;h.hidden=!o;document.body.classList.toggle("how-on",o);
   if(o){h.querySelector(".how-box").scrollTop=0;h.querySelector(".how-x").focus({preventScroll:true})}
-  else{try{sessionStorage.setItem(HOWK,"1")}catch(e){}}}
+  else{try{localStorage.setItem(HOWK,"1")}catch(e){}}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-how]")){coEnd(true);howOpen(true)}else if(e.target.closest("[data-close]"))howOpen(false)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){if(!$("how").hidden)howOpen(false);else if(!$("coach").hidden)coEnd()}});
 $("howGo").onclick=()=>{howOpen(false);if(document.body.dataset.view!="cards")view("cards");setTimeout(()=>coStart(CARDS_T),250)};
@@ -2663,7 +2663,7 @@ const CARDS_T={name:"使用方式",off:1,total:7,demo:true,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-note"):document.querySelector(".ltog"),h:"占星筆記",anim:()=>{if(!MSQ.matches)coAnimLt()},x:()=>MSQ.matches?"按「筆記」打開占星筆記，可以一邊看卡牌、一邊寫下練習，依分類存好。":"切換到「占星筆記」，可以一邊看卡牌、一邊寫下練習，依分類存好。"},
  {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話，寫進筆記裡：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
  {t:()=>$("deskB"),h:"自我覺察",x:()=>"問問自己：這句話曾在我的生活中哪裡出現過？",last:"開始排卡牌"}],
- back:()=>howOpen(true),fin:()=>{try{sessionStorage.setItem(HOWK,"1")}catch(e){}}};
+ back:()=>howOpen(true),fin:()=>{try{localStorage.setItem(HOWK,"1")}catch(e){}}};
 const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-open"):document.querySelector("#f .frow"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。":"輸入出生日期、時間、地點，星盤會自動更新。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
@@ -2718,7 +2718,7 @@ $("coNext").onclick=()=>{if(COS.steps[COI].last)coEnd();else coGo(COI+1,1)};
 $("coPrev").onclick=()=>coGo(COI-1,-1);
 $("coSkip").onclick=()=>coEnd();
 addEventListener("resize",()=>{if(COI>=0)coPos()});addEventListener("scroll",()=>{if(COI>=0)coPos()},{passive:true});
-function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip"))howOpen(true)},450)}
+function howFirst(){let s=null;try{s=localStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip")){howOpen(true);try{localStorage.setItem(HOWK,"1")}catch(e){}}},450)}
 function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
@@ -2830,8 +2830,8 @@ var DB=desk("deskB","cuicui-desk-board","button,.bcard,.dreset");
 /* ---------- 等待頁＋網站導覽 ---------- */
 const T0=Date.now(),INTROK="cuicui-intro-v1";let BOOTED=false;
 function bootDone(){if(BOOTED)return;BOOTED=true;const w=Math.max(0,1600-(Date.now()-T0));setTimeout(()=>{const b=$("boot");b.classList.add("out");setTimeout(()=>b.remove(),500);
-  let seen=null;try{seen=sessionStorage.getItem(INTROK)}catch(e){seen="1"}
-  if(!seen&&document.body.dataset.view=="chart")introOpen();else if(IO)replay($(VIEW[document.body.dataset.view]))},w)}
+  let seen=null;try{seen=localStorage.getItem(INTROK)}catch(e){seen="1"}
+  if(!seen&&document.body.dataset.view=="chart"){introOpen();try{localStorage.setItem(INTROK,"1")}catch(e){}}else if(IO)replay($(VIEW[document.body.dataset.view]))},w)}
 setTimeout(bootDone,12000);
 let IS=0;const IST=[...document.querySelectorAll("#intro .ist")];
 $("idots").innerHTML=IST.map((_,i)=>`<i data-i="${i}"></i>`).join("");
@@ -2840,7 +2840,7 @@ function introGo(n,dir){IS=Math.max(0,Math.min(IST.length-1,n));IST.forEach((s,i
   $("idots").querySelectorAll("i").forEach((d,i)=>d.classList.toggle("on",i==IS));
   $("iprev").style.visibility=IS?"visible":"hidden";$("inext").textContent=IS==IST.length-1?"下一步：實際操作看看 →":"下一步"}
 function introOpen(){const it=$("intro");it.hidden=false;document.body.classList.add("intro-on");introGo(0,1);requestAnimationFrame(()=>it.classList.add("on"))}
-function introClose(){const it=$("intro");it.classList.remove("on");document.body.classList.remove("intro-on");setTimeout(()=>{it.hidden=true},300);try{sessionStorage.setItem(INTROK,"1")}catch(e){}
+function introClose(){const it=$("intro");it.classList.remove("on");document.body.classList.remove("intro-on");setTimeout(()=>{it.hidden=true},300);try{localStorage.setItem(INTROK,"1")}catch(e){}
   if(document.body.dataset.view!="chart")view("chart");else if(IO)replay($("vChart"))}
 $("inext").onclick=()=>{if(IS==IST.length-1){introClose();setTimeout(()=>coStart(CHART_T),350)}else introGo(IS+1,1)};
 $("iprev").onclick=()=>introGo(IS-1,-1);
