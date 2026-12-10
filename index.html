@@ -1789,7 +1789,10 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 body.cards-wip #vCards>.wip{display:block}
 body.cards-wip #vCards>.wip~*{display:none!important}
 body.cards-wip[data-view=cards] #mbar{display:none!important}
-.wip{max-width:560px;margin:0 auto;padding:56px 24px 72px;text-align:left}
+body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 .4H28M.4 0V28' stroke='%23ffbddb' stroke-width='.8' stroke-dasharray='1.6 3.067'/%3E%3C/svg%3E") 0 0/28px 28px;padding:34px 24px 54px;min-height:calc(100dvh - var(--topH,70px) - 30px);box-sizing:border-box}
+.wip{max-width:640px;margin:0 auto;text-align:left;background:#fefbf4;border:1px solid #a59c88;border-radius:52px;padding:48px 24px 44px}
+@media (max-width:760px){body.cards-wip #vCards{min-height:calc(100dvh - var(--topH,64px))}}
+@media (min-width:761px){body.cards-wip #vCards{padding:40px 24px 60px}.wip{max-width:720px;border-radius:64px;padding:60px 56px 56px}}
 .wip h2{display:flex;align-items:flex-end;gap:10px;margin:0 0 6px;color:var(--pink);font-size:24px;font-weight:900;letter-spacing:.12em}
 .wip .wip-pen{position:relative;width:54px;height:30px;flex:none}
 .wip .wip-pen svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1939,7 +1942,7 @@ body.cards-wip[data-view=cards] #mbar{display:none!important}
 
 <!-- ===== 占星卡牌 ===== -->
 <section id="vCards" class="view">
-  <div class="wip paper" id="wip"></div>
+  <div class="wip" id="wip"></div>
   <div class="split split-c">
     <aside class="pane pane-lib paper" aria-label="卡牌符號">
       <div class="lbars"><button type="button" class="libbar" id="libBtn" aria-expanded="false" aria-controls="lib">占星卡牌<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="libbar notebar" id="noteBtn" aria-expanded="false" aria-controls="notes">占星筆記<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -2617,7 +2620,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".top"))menu(false)})
 /* ---------- 動態：進場由下往上淡入 ---------- */
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TQ=matchMedia("(pointer:coarse) and (min-width:761px)");
-const RVSEL='.brand,#nav,.ig,#f .fld,#f .adv,#f .frow2>*,.wheel-wrap,.tog,.par>*,.note,.sumrow,.trio>div,#asp>*,#asp li,.infobar,.lcol,.guide,.gdots,.board-foot,.bk-top,.bk h3,.plan,.cta,.faq details,.ab .tog,.abp>*';
+const RVSEL='.brand,#nav,.ig,#f .fld,#f .adv,#f .frow2>*,.wheel-wrap,.tog,.par>*,.note,.sumrow,.trio>div,#asp>*,#asp li,.infobar,.lcol,.guide,.gdots,.board-foot,.bk-top,.bk h3,.plan,.cta,.faq details,.ab .tog,.abp>*,.wip h2,.wip-sub,.wip-tot,.wip li,.wip-go,.tx-top,.tx-hint,#cards .sw';
 const IO=("IntersectionObserver" in window&&!RM)?new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.style.setProperty("--d",Math.min(k++,6)*60+"ms");el.classList.add("in");IO.unobserve(el)}})},{rootMargin:"0px 0px -5% 0px"}):null;
 function arm(root,extra,mark){if(!IO)return;root.querySelectorAll(RVSEL+(extra?","+extra:"")).forEach(el=>{if(el.closest(".rv:not(.in)")&&el.closest(".rv")!==el)return;el.classList.add("rv");if(mark)return;if(!el.classList.contains("in")||extra)IO.observe(el)})}
 function replay(root){if(!IO)return;arm(root,".brow .bcard",true);const els=[...root.querySelectorAll(".rv")];els.forEach(el=>{IO.unobserve(el);el.classList.add("rv0");el.classList.remove("in")});void root.offsetHeight;requestAnimationFrame(()=>{els.forEach(el=>el.classList.remove("rv0"));requestAnimationFrame(()=>{els.forEach(el=>IO.observe(el));arm(root,".brow .bcard")})})}
@@ -2980,7 +2983,7 @@ function wipAnim(){const w=$("wip");if(!w||!document.body.classList.contains("ca
   if(rm){fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});return}
   setTimeout(()=>{fills.forEach(f=>{f.style.transition="";f.style.width=f.dataset.w+"%"});
     const t0=performance.now(),D=1200;(function tick(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
-      nums.forEach(n=>n.textContent=Math.round(+n.dataset.n*e));if(k<1)requestAnimationFrame(tick)})(t0)},250);
+      nums.forEach(n=>n.textContent=Math.round(+n.dataset.n*e));if(k<1)requestAnimationFrame(tick)})(t0)},450);
 }
 wipR();
 /* 後台按鈕：只有站長帳號登入時才顯示（非站長看不到） */
