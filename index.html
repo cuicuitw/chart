@@ -1037,7 +1037,8 @@ body.intro-on{overflow:hidden}
 .coach{position:fixed;inset:0;z-index:230;pointer-events:auto}
 .coach[hidden]{display:none}
 .co-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(43,40,35,.6);transition:all .35s cubic-bezier(.2,.8,.3,1);pointer-events:none;outline:2px dashed #f2a6c6;outline-offset:3px}
-.co-tip{position:fixed;background:#fefbf4;border:1px solid #a59c88;border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:left .35s,top .35s}
+.co-tip{position:fixed;background:#fefbf4;border:1px solid #a59c88;border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.co-tip.out{opacity:0;animation:none}
 .co-tip.in{animation:coin .35s ease}
 @keyframes coin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .co-n{margin:0;font-size:11px;font-weight:700;letter-spacing:.2em;color:#766f5e}
@@ -1204,41 +1205,12 @@ body.mem-on .gest{display:none!important}
 
 /* ===== 占星筆記 ===== */
 .lbars{display:contents}
-.notebar{display:none}
-.ltog,.mem-tabs{display:flex;border:1.5px solid var(--brown);border-radius:99px;padding:3px;gap:2px;background:#fff}
-.ltog button,.mem-tabs button{flex:1;border:0;background:none;border-radius:99px;height:34px;font:900 15px/1 var(--zh);letter-spacing:.14em;color:var(--brown);cursor:pointer;transition:background .15s,color .15s}
-.ltog button.on,.mem-tabs button.on{background:var(--brown);color:#fff}
-.ltog{max-width:340px;margin:0 auto 24px}
+.mem-tabs{display:flex;border:1.5px solid var(--brown);border-radius:99px;padding:3px;gap:2px;background:#fff}
+.mem-tabs button{flex:1;border:0;background:none;border-radius:99px;height:34px;font:900 15px/1 var(--zh);letter-spacing:.14em;color:var(--brown);cursor:pointer;transition:background .15s,color .15s}
+.mem-tabs button.on{background:var(--brown);color:#fff}
 .mem-tabs{margin:4px 0 6px}.mem-tabs button{height:32px;font-size:14px}
-.notes{display:none}
-.notes-m{display:block}
-@media (min-width:1024px){
-  body[data-lt=note] #vCards .libhead,body[data-lt=note] #vCards .lib{display:none}
-  body[data-lt=note] #vCards .notes{display:block;max-width:340px;margin:0 auto}
-}
-@media (max-width:760px), (orientation:portrait) and (max-width:1100px){.ltog{display:none!important}}
-@media (min-width:761px) and (max-width:1023px){
-  #vCards .ltog{display:flex;order:2;width:min(340px,calc(100% - 48px));margin:18px auto 0}
-  body[data-lt=note] #vCards .libhead,body[data-lt=note] #vCards .lib{display:none!important}
-  body[data-lt=note] #vCards .notes{display:block;order:3;padding:16px 24px 22px;border-bottom:1.5px solid var(--pink);max-width:560px;margin:0 auto;width:100%;box-sizing:border-box}
-}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   #vCards .lbars{display:none!important}
-  .npanel .notes{display:block}
-  .mbar .mb-note{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:50px;height:42px;border-radius:12px!important;border:1.5px solid #766f5e!important;background:#fff;color:#766f5e;font-size:11px;font-weight:900;letter-spacing:.05em;line-height:1}
-  .mbar .mb-note svg{width:20px;height:20px}
-  body.np-on{padding-bottom:52vh}
-}
-.npanel{display:none}
-@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
-  .npanel:not([hidden]){display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:70;height:52vh;max-height:52vh;background:#fefbf4;border-radius:18px 18px 0 0;box-shadow:0 -10px 28px rgba(0,0,0,.22);transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.3,1);padding-bottom:env(safe-area-inset-bottom)}
-  .npanel.on{transform:none}
-  .np-head{flex:none;position:relative;display:flex;align-items:center;justify-content:center;height:44px;border-bottom:1px dashed var(--line)}
-  .np-head b{font-size:15px;font-weight:900;letter-spacing:.16em;color:var(--ink)}
-  .np-grab{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:80px;height:14px;border:0;background:none;padding:0;display:grid;place-items:center}
-  .np-grab i{display:block;width:40px;height:4px;border-radius:2px;background:#d3ccbe}
-  .np-x{position:absolute;right:10px;top:7px;width:30px;height:30px;border-radius:50%;border:0;background:#766f5e;color:#fff;font-size:14px;display:grid;place-items:center;padding:0}
-  .np-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 16px}
 }
 .nt-top{display:flex;gap:8px;align-items:center}
 .nt-f{flex:1;min-width:0;height:36px;border:1.5px solid var(--brown2);border-radius:99px;background:#fff;padding:0 12px;font:700 16px var(--zh);color:var(--ink)}
@@ -1268,7 +1240,6 @@ body.mem-on .gest{display:none!important}
 .nt-back{border:0;background:none;padding:4px 0;font:700 14px var(--zh);color:var(--brown);cursor:pointer}
 .nt-dq{display:flex;align-items:center;gap:8px;background:#fff3f3;border-radius:10px;padding:10px 12px;font-size:13.5px}
 .nt-dq span{flex:1}.nt-dq .pill{height:30px;padding:0 12px;font-size:13px}
-@media (max-width:760px), (orientation:portrait) and (max-width:1100px){.npanel .nt-ed textarea{min-height:120px}}
 /* 使用方式第 1 步：電腦版文字與 2–6 步說明小卡一致 */
 @media (min-width:1024px){.hg>p{font-size:14px;line-height:1.8;font-weight:500;color:var(--ink)}}
 /* 網站導覽第 1 頁按鈕不換行 */
@@ -1285,7 +1256,6 @@ body.mem-on .gest{display:none!important}
   #f .ftour{display:none}
   #vCards .desk{border-top:0}
   .mb-wide small{font-weight:400}
-  .mbar .mb-note,.mbar .mb-note span{font-weight:400}
   .foot{display:none!important}
   #nav .nav-foot{display:grid;justify-items:center;gap:10px;width:100%;margin-top:10px;padding:14px 16px 4px;border-top:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-size:12px;text-align:center}
 }
@@ -1295,13 +1265,6 @@ body.mem-on .gest{display:none!important}
   .mvrow .mvtour{font-size:12px!important;line-height:1.6;letter-spacing:.06em;font-weight:700}
 }
 
-/* 使用方式：占星筆記切換的滑鼠點選示範 */
-.co-cur{position:fixed;left:0;top:0;z-index:6;pointer-events:none;animation:cocur 2.6s ease-in-out infinite;will-change:transform}
-.co-cur[hidden]{display:none}
-.co-cur svg{display:block;width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.co-cur i{position:absolute;left:-14px;top:-14px;width:32px;height:32px;border-radius:50%;border:2.5px solid #f2a6c6;opacity:0;animation:corip 2.6s ease-out infinite}
-@keyframes cocur{0%,8%{transform:translate(var(--x0),var(--y0))}38%{transform:translate(var(--x1),var(--y1))}42%{transform:translate(var(--x1),var(--y1)) scale(.82)}48%,100%{transform:translate(var(--x1),var(--y1))}}
-@keyframes corip{0%,41%{opacity:0;transform:scale(.3)}44%{opacity:1;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.4)}}
 body.co-on .desk .gest{display:none!important}
 
 /* 網站導覽按鈕：星盤區右上角（所有裝置） */
@@ -1778,6 +1741,16 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .mk-sl b{display:block;font-size:16px;line-height:1.6}
 .mk-sl b.no{color:var(--mute);font-weight:400;font-size:13.5px}
 .mk-t{display:block;width:100%;margin-top:12px;border:1px solid var(--khaki);border-radius:8px;background:#fff;color:var(--ink);padding:9px 11px;font:inherit;font-size:16px;line-height:1.7;min-height:68px;resize:vertical}
+.mk-t{line-height:30px;min-height:76px;padding:7px 12px;background:#fff repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px) 0 7px local}
+.mk-a{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.mk-s{height:36px;background:var(--maroon);border-color:var(--maroon);color:#fff;letter-spacing:.08em}
+.mk-s:hover{background:#68082f}
+.mk-s:disabled{opacity:.6}
+.mk-g{border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:700;color:var(--brown);text-decoration:underline;text-underline-offset:3px}
+.mk-m{font-size:13px;color:var(--maroon);font-weight:700}
+.tx-aw{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--brown)}
+#asp>.tx-qx{border:0;padding:0;margin-bottom:4px}
+.nsec{margin-top:30px;border-top:1px solid var(--pink2);scroll-margin-top:calc(var(--topH) + 8px)}
 .mk-t::placeholder{color:var(--mute);opacity:1;font-size:14px}
 .mk-d{margin-top:10px;font-size:14px}
 .mk-d summary{cursor:pointer;color:var(--brown);font-size:13px}
@@ -1960,6 +1933,7 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
       <div id="cards"></div>
       <div class="tx-hint" id="txHint"></div>
       <div id="asp"></div>
+      <div class="nsec" id="noteSec"><h3 class="tx-ah">占星筆記</h3><div class="notes" id="notes"></div></div>
       </div>
     </section>
   </div>
@@ -1970,11 +1944,9 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
   <div class="wip" id="wip"></div>
   <div class="split split-c">
     <aside class="pane pane-lib paper" aria-label="卡牌符號">
-      <div class="lbars"><button type="button" class="libbar" id="libBtn" aria-expanded="false" aria-controls="lib">占星卡牌<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="libbar notebar" id="noteBtn" aria-expanded="false" aria-controls="notes">占星筆記<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <div class="ltog" role="tablist" aria-label="切換"><button type="button" role="tab" data-lt="lib" aria-selected="true" class="on">占星卡牌</button><button type="button" role="tab" data-lt="note" aria-selected="false">占星筆記</button></div>
+      <div class="lbars"><button type="button" class="libbar" id="libBtn" aria-expanded="false" aria-controls="lib">占星卡牌<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></button></div>
       <div class="libhead"><h2>占星卡牌</h2><span>選擇符號加入卡牌</span><button type="button" class="helpq" data-how data-tip="使用方式" aria-label="使用方式">?</button></div>
       <div class="lib" id="lib"></div>
-      <div class="notes" id="notes"></div>
     </aside>
     <section class="pane pane-board" aria-label="排列區">
       <div class="desk" id="deskB"><div class="desk-in">
@@ -2244,7 +2216,6 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
   </div>
 </div>
 
-<div class="npanel" id="npanel" hidden role="dialog" aria-label="占星筆記"><div class="np-head"><button type="button" class="np-grab" id="npGrab" aria-label="收起筆記"><i></i></button><b>占星筆記</b><button type="button" class="np-x" id="npX" aria-label="收起筆記">✕</button></div><div class="np-body" id="npBody"></div></div>
 <div class="mbar" id="mbar" hidden></div>
 <div class="msheet" id="msheet" hidden><div class="ms-bg" data-msclose></div><div class="ms-panel" role="dialog" aria-modal="true" aria-label="查詢與卡牌清單"><button type="button" class="ms-grab" data-msclose aria-label="收起"><i></i></button><div class="ms-body"><div id="msF"></div><div id="msL"></div></div></div></div>
 <div class="coach" id="coach" hidden aria-live="polite">
@@ -2496,8 +2467,7 @@ document.querySelectorAll(".tog button").forEach(b=>b.onclick=()=>{const p=b.dat
   mv.addEventListener("animationend",()=>mv.classList.remove("sw-l","sw-r"));
 })();
 /* 手機卡牌頁：占星卡牌收納列 */
-$("libBtn").onclick=()=>{const o=!document.body.classList.contains("lib-open");document.body.classList.toggle("lib-open",o);$("libBtn").setAttribute("aria-expanded",o);if(o){document.body.classList.remove("note-open");$("noteBtn").setAttribute("aria-expanded",false)}};
-$("noteBtn").onclick=()=>{const o=!document.body.classList.contains("note-open");document.body.classList.toggle("note-open",o);$("noteBtn").setAttribute("aria-expanded",o);if(o){document.body.classList.remove("lib-open");$("libBtn").setAttribute("aria-expanded",false)}};
+$("libBtn").onclick=()=>{const o=!document.body.classList.contains("lib-open");document.body.classList.toggle("lib-open",o);$("libBtn").setAttribute("aria-expanded",o);};
 
 /* 卡牌 */
 const CARD=id=>{const t=id[0],n=+id.slice(1);
@@ -2522,13 +2492,14 @@ const colC=(h,id)=>`<div><h3>${h}</h3><div class="cbox">${cardHTML(id)}<button t
 function addOne(id,btn){if(!R.length||R[R.length-1].length>=5)R.push([]);R[R.length-1].push(id);saveR();if(btn){btn.classList.add("done");btn.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{btn.classList.remove("done");btn.setAttribute("data-tip","加入卡牌頁")},1600)}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){e.stopPropagation();addOne(b.dataset.add,b)}},true);
 const KW={"P":[{"k":["自我認同　光芒　創造力","生命力　尊嚴　自信　自我實現","榮耀　領導力　父親　權威人物　男性長輩"],"t":"陽性權威・精神領袖・國王","s":"日間盤主導權威","sh":"傲慢　怨天尤人　輕視他人　自我中心"},{"k":["波動性　記憶　關愛　依附　情緒","歸屬感　關懷　包容　照顧　情緒滋養","日常習慣　母親　女性長輩"],"t":"陰性權威・安全庇護・皇后","s":"夜間盤主導權威","sh":"脆弱　防衛　膽小　敏感　怕羞　不堅定"},{"k":["邏輯　語言　理解　思考　機智","訊息　交流　學習　信件　文件","口才　書寫　演講　媒體","交易買賣　傳遞意志"],"t":"中性橋樑・意識傳遞・信使","sh":"謊言　謀略　好辯　狡詐　吹牛　裝懂"},{"k":["戀愛　感情　社交　流行　喜好　欣賞","美感　品味　氣質　時尚　調解","享受　派對　藝術精品","金錢　價值觀　和諧"],"t":"陰性魅力・美與交際・貴族","sh":"貪圖享樂　懶散　虛榮　膚淺　嫉妒　三心二意"},{"k":["行動力　衝勁　勇氣　慾望　野心","性慾　運動　速度　體能　決斷　對抗","競爭　意外　界線　手術　傷害危險"],"t":"陽性魅力・征服勝利・戰士","sh":"衝動　暴躁　好鬥　粗暴　挑釁　莽撞　攻擊"},{"k":["寬大氣度　樂觀慷慨　充滿希望　幸運　富足","理想　願景　意識形態　智慧　道德　成長","精神滋養　法律　海外　指導"],"t":"社會擴張・信仰導師・智者","sh":"盲目樂觀　揮霍　好高騖遠　放縱　偽善　自以為是"},{"k":["限制　規範　秩序　結構　責任　紀律","耐性　經驗　傳統　專業　務實","嚴格　窄而深　堅持　阻礙　老人","恐懼　延遲　壓力"],"t":"社會限制・時間秩序・嚴師","sh":"悲觀　冷漠　猜疑　吝嗇　僵化　批評"},{"k":["意料之外　不可預測　劇烈轉變　顛覆","叛逆　自由　排除舊體制　解放侷限","科技進步　發明　非主流　社會運動"],"t":"世代突破・自由覺醒・革命者"},{"k":["理想　靈性　直覺　幻象　虛擬","不切實際　迷失　模糊　泡沫化","自我催眠　藝術　精神解脫　救贖　消融","犧牲奉獻　成癮"],"t":"世代夢想・集體靈性・受害者"},{"k":["掌控　貪婪　威脅　權力腐敗　揭露","檯面下曝光　禁忌議題　邪惡　極端","危機　劇烈毀滅　再生　蛻變　轉化","深層心理　死亡"],"t":"世代權力・黑幕揭露・掠奪者"}],"S":[{"k":["獨立　一己之力　勇敢　競爭","年輕人　果斷　直球對決　真實　開創"],"t":"自我・行動・效率・第一","sh":"魯莽　不耐煩　好戰　幼稚　虎頭蛇尾"},{"k":["感官敏銳　緩慢　不變的","品味鑑賞　物質安全　舒適圈　享受","耐心　踏實　忠誠　理財"],"t":"擁有・穩定・舒適・安全","sh":"抗拒改變　固執　鑽牛角尖　計較　懶惰　佔有慾"},{"k":["靈活變通　搜集與傳播資訊　好奇心","不設限　多樣性　化繁為簡　新鮮感","溝通　口才　多才多藝"],"t":"資訊・多元・敏捷・廣泛","sh":"八卦　分神　愛湊熱鬧　雜而不精　前後不一"},{"k":["家人　自己人　敏感　照顧　念舊保守","安全感　氛圍記憶　顧家"],"t":"情緒・愛・歸屬・保護","sh":"為守護而攻擊　情緒化　玻璃心　退縮　依賴"},{"k":["戲劇性　個人風格　渴望認同　赤子之心","熱情　霸氣　慷慨　創作","大眾導向　領導式照顧"],"t":"自信・創意・尊嚴・王者","sh":"霸道　傲慢　愛慕虛榮　自我中心　顧面子"},{"k":["邏輯分析　修正調整　優化　功能性","服務精神　生活分類　精準細膩　忠誠","整潔　謙遜"],"t":"分析・細節・勤勉・完美","sh":"吹毛求疵　忽略大局　過度注重流程"},{"k":["建立關係　美感品味　保持形象　優雅","外交手腕　法律　禮儀　協調　權衡","公平　正義"],"t":"和諧・關係・平衡・友善","sh":"優柔寡斷　立場搖擺　逃避衝突　濫好人"},{"k":["絕對性　洞察力　重隱私　追求真相","偵探本能　注重深度　毫無保留付出","執著　情感強烈　意志堅定　重生"],"t":"深度・隱藏・慾望・信任","sh":"陰謀論　過於極端　疑心猜忌　控制狂　報復心"},{"k":["上帝視角　跨越框架　大而化之","挑戰未知　豁達　誠實坦率","旅行　學習哲理　戶外"],"t":"自由・樂觀・探險・理想","sh":"沒耐心於細節　粗心　逃避承諾　說教　故作瀟灑"},{"k":["建制結構　穩固　負責任　自律　堅毅","刻苦　保守　傳統歷史　善管理　界線","上進　企圖心"],"t":"責任・管理・成就・組織","sh":"不解風情　缺乏彈性　過於功利　悲觀　工作狂"},{"k":["特立獨行　前衛　特色　自主　邏輯跳躍","冷靜抽離　小眾導向　博愛　人道主義","群體　友誼　創新　正義感"],"t":"顛覆・自由・獨立・革新","sh":"標新立異　孤僻　叛逆　冷漠疏離"},{"k":["共情力　浪漫　藝術天賦　療癒　善良","直覺敏銳　慈善　無私　想像力"],"t":"想像・靈性・奉獻・消融","sh":"逃避現實　迷茫　盲目　沉溺　缺乏邊界　意志薄弱"}],"H":[{"k":["自我認同　外貌長相　體型　氣質","性格　行為模式　生命活力　體質","面對世界的動機與啟動模式"],"t":"生命開端・我是誰・個人風格"},{"k":["個人財產　變現能力　消費模式","生活品質　動產　實體資產　私人物品","財務管理　產能　產出　個人商品"],"t":"個人支出・收入・物質資源"},{"k":["手足　同儕關係　鄰居　閨蜜　死黨　學習","入門課程　校園　新聞　媒體　交通","通路　短程移動　溝通　寫作　流行話題","謠言　文件契約"],"t":"生活圈連結・基礎教育・流通媒體"},{"k":["父母　祖先　家族根源　傳統　隱私","內在歸屬　私人空間　住家","不動產　居家相關事物　晚年生活"],"t":"原生家庭・內心之家・安全根基"},{"k":["桃花　興趣　玩樂　個人舞台　創作　才華","遊戲　約會　歡愉的性　休閒活動","樂透　派對　娛樂產業　投機性投資"],"t":"子女・快樂・戀愛・投機"},{"k":["工作　工作環境　同事　下屬　僱傭關係","例行公事　作息　生活儀式　家事　做事方式","勞務　貢獻　家畜　疾病　養生　運動"],"t":"基層勞工・健康・生活常規"},{"k":["婚姻　長期伴侶　合作夥伴　他人","契約關係　法律訴訟　競爭關係","商量對象　公開敵人　諮詢對象"],"t":"平等一對一關係・公開敵人・委託"},{"k":["意外之財　配偶的財　遺產繼承","債務　借款　金融保險　稅務　高風險投資","權力糾紛　資源整合　商業投資　他人產品","深層心理"],"t":"他人資源・債務・危機・死亡"},{"k":["專業知識　研究所　學者　專家　老師","出版　國外文化　法律　道德　信念","哲學　派系　宗教　精神追求　世界觀"],"t":"高等教育・長途旅行・意識形態"},{"k":["事業頭銜　公眾形象　事業品牌","老闆　主管　政府單位　高層單位","轉職　升官　得獎　醜聞　社會角色"],"t":"社會形象・事業・名譽・上位者"},{"k":["朋友　社交圈　社群　社團　團體","粉絲觀眾　人脈資源　非營利組織","大眾支持　共同理念的團體　公益"],"t":"社會人脈・大眾群體・理想願望"},{"k":["檯面下　秘密　獨處　恐懼　小人　神鬼","神秘領域　通靈　夢境　閉關　慈善　幕後工作","修行　隔離空間　創作空間　醫院　監獄"],"t":"隱藏的人事物・精神世界・隔離"}]};
-/* 相位造句範例（翠翠寫／確認，2026-12-10）。順序同 ASP：合、六分、三分、對分、四分 */
+/* 相位造句範例（翠翠寫／確認，2026-12-10；2026-12-14 加上每個詞的出處）。順序同 ASP：合、六分、三分、對分、四分
+   w＝這種相位的兩個角色怎麼互動 */
 const AEX=[
- {c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>去<b>書寫</b>、去<b>說話</b>，<b>自信</b>和<b>熱情</b>會<b>聚集</b>在一起，讓我在<b>創作</b>的<b>舞台</b>上最自在。"},
- {c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>時用來<b>療癒</b>自己的小習慣，只要願意把握<b>機會</b>，也能慢慢變成有<b>美感</b>、讓人感到<b>舒適</b>的<b>個人商品</b>。"},
- {c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>的<b>溝通技巧</b>，<b>順暢</b>完成需要<b>洞察</b>的<b>工作</b>，也常常<b>幸運</b>遇到願意<b>指導</b>我的人，讓我的<b>收入</b>跟著變多。"},
- {c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我時常<b>獨立</b><b>做自己</b>、<b>想做什麼就做什麼</b>，但<b>伴侶</b>卻習慣<b>保持形象</b>、在意<b>他人</b>的眼光，所以在伴侶關係中容易有<b>衝突</b>發生。"},
- {c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
+ {w:"兩個角色站在一起，力量聚集成一股。",c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>（獅子座）去<b>書寫</b>、去<b>說話</b>（水星），<b>自信</b>（太陽）和<b>熱情</b>（獅子座）會<b>聚集</b>（合相）在一起，讓我在<b>創作</b>的<b>舞台</b>（第五宮）上最自在。"},
+ {w:"兩個角色互相給機會，願意主動就能合作。",c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>（第十二宮）時用來<b>療癒</b>（雙魚座）自己的<b>小習慣</b>（月亮），只要願意把握<b>機會</b>（六分相），也能慢慢變成有<b>美感</b>（金星）、讓人感到<b>舒適</b>（金牛座）的<b>個人商品</b>（第二宮）。"},
+ {w:"兩個角色很有默契，配合起來很順。",c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>（巨蟹座）的<b>溝通技巧</b>（水星），<b>順暢</b>（三分相）完成需要<b>洞察</b>（天蠍座）的<b>工作</b>（第六宮），也常常<b>幸運</b>遇到願意<b>指導</b>（木星）我的人，讓我的<b>收入</b>（第二宮）跟著變多。"},
+ {w:"兩個角色站在對立面，各有立場，容易起衝突。",c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我時常<b>獨立</b>（牡羊座）<b>做自己</b>（第一宮）、<b>想做什麼就做什麼</b>（火星），但<b>伴侶</b>（第七宮）卻習慣<b>保持形象</b>（天秤座）、在意<b>他人的眼光</b>（金星），所以在伴侶關係中容易有<b>衝突</b>（對分相）發生。"},
+ {w:"兩個角色互相卡住，各做各的，容易內耗。",c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>（第十宮）上<b>果斷</b>（牡羊座）<b>往前衝</b>（火星），<b>心裡</b>（第一宮）卻常常冒出要先負起<b>責任</b>（土星）、顧好<b>安全感</b>（巨蟹座）的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>（四分相）。"}];
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
 /* 行星＋星座＋宮位的造句範例（翠翠的例句） */
@@ -2577,16 +2548,30 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
   tr.addEventListener("mousedown",e=>{if(getComputedStyle(tr).display!="flex"||e.button)return;SWDRAG={tr,x0:e.clientX,s0:tr.scrollLeft};tr.style.scrollSnapType="none";e.preventDefault()})})}
-/* 拼成自己的一句話：每組「行星＋星座＋宮位」各記一份，重新整理就清空 */
+/* 拼成自己的一句話：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
+function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
+  return `<div class="mk-w" data-mk="${key}"><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的句子" placeholder="${ph}"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
+$("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
+$("txC").addEventListener("click",async e=>{
+  if(e.target.closest(".mk-g")){$("noteSec").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+  const b=e.target.closest(".mk-s");if(!b)return;const w=b.closest(".mk-w"),m=MK[w.dataset.mk],t=m.t.trim(),say=x=>{m.msg=x;document.querySelectorAll(".mk-w").forEach(v=>{if(MK[v.dataset.mk]===m)v.querySelector(".mk-m").textContent=x})};
+  if(!t){say("先寫一句話，再存成筆記。");w.querySelector(".mk-t").focus();return}
+  const tail=typeof m.o.tail=="function"?m.o.tail():m.o.tail,o={cat:m.o.cat,title:m.o.title,body:t+(tail?"\n\n"+tail:"")};
+  b.disabled=true;
+  /* 同一組再存一次＝更新原本那則（登入後編號會換，所以也用標題和內文找） */
+  try{const old=NOTES.find(n=>n.id===m.nid)||(m.body&&NOTES.find(n=>n.title===o.title&&n.body===m.body));m.nid=await nPut(old&&old.id,o);m.body=o.body;say("已存成筆記 ✓")}
+  catch(er){say("儲存失敗，請稍後再試。")}
+  b.disabled=false});
 function mkMark(){const m=MK[MKK];if(!m)return;
   $("cards").querySelectorAll(".tx-w").forEach(b=>b.setAttribute("aria-pressed",m[b.dataset.k]===b.dataset.w));
   $("txHint").querySelectorAll(".mk-sl b").forEach(b=>{const w=m[b.dataset.k];b.textContent=w||"點一個詞";b.classList.toggle("no",!w)})}
-function mkDraw(key){const m=MK[key]||(MK[key]={t:""});
+function mkDraw(ids){const key=ids.join(),m=MK[key]||(MK[key]={t:""});
   if(key!==MKK){MKK=key;
     $("txHint").innerHTML=`<h3 class="mk-h">拼成你自己的一句話</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
-      `<textarea class="mk-t" rows="2" aria-label="寫下你的句子" placeholder="用這三個詞，寫一句像你的話"></textarea><details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
-    const t=$("txHint").querySelector(".mk-t");t.value=m.t;t.oninput=()=>{m.t=t.value}}
+      mkBox(key,"用這三個詞，對應人生的事項組成一句話。",{cat:"行星",title:ids.map((id,i)=>i<2?(i?S:P)[+id.slice(1)][0]:"第 "+(+id.slice(1)+1)+" 宮").join("・"),tail:()=>["P","S","H"].map((k,i)=>m[k]?ASK[k][2]+"："+m[k]:"").filter(Boolean).join("\n")})+`<details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
+    mkFill($("txHint"))}
   mkMark()}
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".tx-w");if(!b)return;
   const m=MK[MKK],k=b.dataset.k,first=!m[k],i="PSH".indexOf(k);m[k]=m[k]===b.dataset.w?null:b.dataset.w;mkMark();
@@ -2597,19 +2582,20 @@ function cards(){
   const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
   $("sum").innerHTML=`${XS(P[sel][1])}${P[sel][0]}<span class="dot">・</span>${XS(S[f.s][1])}${S[f.s][0]}<span class="dot">・</span>第 ${p.h} 宮`;
   const ids=["P"+sel,"S"+f.s,"H"+(p.h-1)];
-  $("cards").innerHTML=txSw(ids,true);swInit($("cards"));mkDraw(ids.join());
+  $("cards").innerHTML=txSw(ids,true);swInit($("cards"));mkDraw(ids);
 }
 function aspL(){const {as,sel}=ST;return as.filter(q=>q.a==sel||q.b==sel).sort((x,y)=>x.o-y.o)}
 function aspects(){
   const {pl,sel}=ST,L=aspL(),p=pl[sel],f=fmt(p.lon);
   let h=`<h3 class="tx-ah">${P[sel][0]}的相位 ${L.length?TAP:""}</h3>`;
+  h+=`<div class="tx-q">兩個角色怎麼互動？</div><p class="tx-qx">相位是兩個角色的對手戲，決定他們會互相幫忙，還是起衝突。</p>`;
   if(!L.length)h+=`<p class="tx-none">${P[sel][0]}在這張星盤裡沒有主要相位。</p>`;
   L.forEach((q,j)=>{const o=q.a==sel?q.b:q.a,A=ASP[q.k],g=fmt(pl[o].lon),on=ST.aq===j,E=AEX[q.k];
     h+=`<button type="button" class="tx-ar" data-j="${j}" aria-expanded="${on}"><span class="a">${XS(P[sel][1])}${P[sel][0]}${AI(q.k)}${A[0]}　${XS(P[o][1])}${P[o][0]}</span><span class="k">${A[5]}</span>${CHEV}</button>`+
-      `<div class="tx-ao"${on?"":" hidden"}>`+
+      `<div class="tx-ao"${on?"":" hidden"}><p class="tx-aw">${E.w}</p>`+
       `<div class="tx-pair">${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}<div class="tx-link" aria-hidden="true">${AI(q.k)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div>`+
-      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}<span class="ask">換你試試：從上面兩組各挑幾個關鍵字，造一句你自己的話。</span></div></div>`});
-  $("asp").innerHTML=h;swInit($("asp"));
+      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}${mkBox("A"+[sel,f.s,p.h,q.k,o,g.s,pl[o].h].join(),"換你試試：從上面兩組各挑幾個關鍵字，對應人生的事項組成一句話。",{cat:"相位",title:`${P[sel][0]}${A[0]}${P[o][0]}`,tail:[[sel,f.s,p.h],[o,g.s,pl[o].h]].map(a=>`${P[a[0]][0]}・${S[a[1]][0]}・第 ${a[2]} 宮`).join("\n")})}</div></div>`});
+  $("asp").innerHTML=h;swInit($("asp"));mkFill($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
     $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txOrph(b.nextElementSibling);
     if(op){const box=b.nextElementSibling;box.querySelectorAll(".sw-tr").forEach(t=>t.scrollLeft=0);if(box.scrollIntoView)setTimeout(()=>box.scrollIntoView({block:"nearest",behavior:"smooth"}),30)}draw()});
@@ -2703,48 +2689,39 @@ $("howGo").onclick=()=>{howOpen(false);if(document.body.dataset.view!="cards")vi
 /* ---------- 使用方式：在畫面上一步一步介紹 ---------- */
 let COI=-1,COS=null,COBAK=null;
 const GSTXT=()=>MSQ.matches?"用兩隻手指放大縮小，一指左右滑動可以移動卡牌。":"在卡牌區滾動滑鼠滾輪放大縮小，按住左鍵拖曳可以移動。";
-const CARDS_T={name:"使用方式",off:1,total:7,demo:true,steps:[
+const CARDS_T={name:"使用方式",off:1,total:6,demo:true,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-wide"):$("lib"),h:"選擇符號",x:()=>MSQ.matches?"點這裡打開卡牌清單，選符號就會加入卡牌。":"點符號，卡牌就會加進右邊。"},
  {t:()=>$("deskB"),h:"放大縮小・移動",x:GSTXT,g:true},
  {t:()=>document.querySelector("#board .brow"),h:"排列卡牌",x:()=>"一排放「行星＋星座＋宮位」。可以拖曳換位置，按 ✕ 移除。"},
- {t:()=>MSQ.matches?document.querySelector("#mbar .mb-note"):document.querySelector(".ltog"),h:"占星筆記",anim:()=>{if(!MSQ.matches)coAnimLt()},x:()=>MSQ.matches?"按「筆記」打開占星筆記，可以一邊看卡牌、一邊寫下練習，依分類存好。":"切換到「占星筆記」，可以一邊看卡牌、一邊寫下練習，依分類存好。"},
- {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話，寫進筆記裡：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
+ {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
  {t:()=>$("deskB"),h:"自我覺察",x:()=>"問問自己：這句話曾在我的生活中哪裡出現過？",last:"開始排卡牌"}],
  back:()=>howOpen(true),fin:()=>{try{localStorage.setItem(HOWK,"1")}catch(e){}}};
 const CHART_T={name:"網站導覽",off:1,total:8,steps:[
- {t:()=>MSQ.matches?document.querySelector("#mbar .mb-open"):document.querySelector("#f .frow"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。":"輸入出生日期、時間、地點，星盤會自動更新。"},
+ {t:()=>MSQ.matches?$("mbar"):$("f"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。想看此刻的天空，點「現在天象」。":"輸入出生日期、時間、地點，星盤會自動更新。想看此刻的天空，點「現在天象」。"},
+ {t:()=>$("wheel"),h:"點行星",x:()=>MSQ.matches?"點星盤上的行星，下面會換成它的關鍵字。":"點星盤上的行星，右邊會換成它的關鍵字。"},
+ {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看三個問題，每一格點一個有感覺的關鍵字。":"看看這三個問題，每一格點一個有感覺的關鍵字。"},
+ {t:()=>$("txHint"),h:"拼成一句話",x:()=>"用選好的三個詞寫成一句話，再按「存成筆記」。寫過的句子會收在這一頁最下面的「占星筆記」。"},
+ {t:()=>$("asp"),h:"相位",x:()=>"相位是兩個角色的對手戲。點一個相位展開，看看他們怎麼互動。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
- {t:()=>MSQ.matches?$("mbNow"):$("now"),h:"現在天象",x:()=>"看此刻天空的星盤。"},
- {t:()=>$("wheel"),h:"點行星",x:()=>"點星盤上的行星，就會出現它的卡牌。"},
- {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。"},
- {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看三個問題，各點一個關鍵字，再到下面寫成一句話。":"三個問題各點一個關鍵字，再到下面寫成一句話。"},
- {t:()=>$("asp"),h:"相位",x:()=>"點一個相位展開，比對兩顆行星，再看造句範例。",last:"開始查詢星盤"}],
+ {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>(MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。")+"剛開始學可以先不用看。",last:"開始查詢星盤"}],
  back:()=>introOpen(),pre:()=>{if(document.body.dataset.view!="chart")view("chart");if(document.body.classList.contains("mv-fold"))$("mvFold").click()}};
-function coStart(T){if(!T)T=CARDS_T;COS=T;if(T===CARDS_T&&typeof ltSet=="function"){ltSet("lib");npClose()}if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
+function coStart(T){if(!T)T=CARDS_T;COS=T;if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
   document.body.classList.add("co-on");document.querySelectorAll(".desk .gest.on").forEach(g=>g.classList.remove("on"));$("coach").hidden=false;const g=document.querySelector(".gest");$("coG").innerHTML=g?g.innerHTML:"";coGo(0,1)}
-function coEnd(){if($("coach").hidden)return;const was=COS;coAnimStop();$("coach").hidden=true;document.body.classList.remove("co-on","co-kw");COI=-1;
-  if(COBAK){R=COBAK;COBAK=null;renderB()}if(COS&&COS.fin)COS.fin();scrollTo(0,0);if(was===CHART_T)cadHint()}
+function coEnd(){if($("coach").hidden)return;const was=COS;$("coach").hidden=true;document.body.classList.remove("co-on","co-kw");COI=-1;
+  if(COBAK){R=COBAK;COBAK=null;renderB()}if(COS&&COS.fin)COS.fin();scrollTo(0,0);if(was===CHART_T){document.querySelector("#vChart .pane-r").scrollTop=0;cadHint()}}
 function cadHint(n=0){try{document.querySelectorAll(".cadd-hint").forEach(e=>e.remove());if(document.body.dataset.view!="chart")return;const b=[...document.querySelectorAll("#vChart .cadd")].find(e=>e.offsetParent);if(!b){if(n<8)setTimeout(()=>cadHint(n+1),500);return}const s=document.createElement("span");s.className="cadd-hint";s.setAttribute("aria-hidden","true");s.innerHTML=`<i></i><svg viewBox="0 0 24 24"><path d="${HANDP}"/></svg><b>點「＋」加入卡牌頁</b>`;b.appendChild(s);const off=()=>{s.remove();document.removeEventListener("click",off,true)};document.addEventListener("click",off,true);setTimeout(()=>{if(s.isConnected)off()},60000)}catch(e){}}
-function coGo(i,dir){coAnimStop();const bb=document.querySelector("#board .brow");if(bb)bb.style.transform="";if(typeof msClose=="function")msClose();const L=COS.steps;while(L[i]&&L[i].skip&&L[i].skip())i+=dir||1;if(i<0){coEnd();COS.back();return}if(i>=L.length){coEnd();return}
+function coGo(i,dir){$("coTip").classList.add("out");const bb=document.querySelector("#board .brow");if(bb)bb.style.transform="";if(typeof msClose=="function")msClose();const L=COS.steps;while(L[i]&&L[i].skip&&L[i].skip())i+=dir||1;if(i<0){coEnd();COS.back();return}if(i>=L.length){coEnd();return}
   COI=i;const S=L[i];document.body.classList.toggle("co-kw",!!(S.ex&&MSQ.matches));$("coN").textContent=COS.name+" "+String(i+1+COS.off).padStart(2,"0")+" / "+String(COS.total).padStart(2,"0");$("coH").textContent=S.h;$("coT").textContent=S.x();
   $("coEx").hidden=!S.ex;$("coEx").innerHTML=S.ex||"";$("coG").hidden=!S.g;$("coPrev").textContent="上一步";$("coNext").textContent=S.last||"下一步";
   const el=S.t();if(el&&el.scrollIntoView){const r=el.getBoundingClientRect();if(r.top<(parseFloat(getComputedStyle(document.body).getPropertyValue("--topH"))||70)+20||r.bottom>innerHeight-80)el.scrollIntoView({block:"center"})}
   if(S.on)S.on();setTimeout(coPos,S.wait&&MSQ.matches?380:60)}
-let CAI=0,CAT=0;
-function coAnimStop(){clearInterval(CAI);clearTimeout(CAT);CAI=0;const c=$("coCur");if(c)c.hidden=true;const v=document.body.dataset.lt||"lib";document.querySelectorAll(".ltog button").forEach(b=>b.classList.toggle("on",b.dataset.lt==v))}
-function coAnimLt(){const bs=document.querySelectorAll(".ltog button");if(bs.length<2||!bs[0].offsetParent)return;let c=$("coCur");
-  if(!c){$("coach").insertAdjacentHTML("beforeend",'<div class="co-cur" id="coCur" hidden aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.3-4.1 2.9 6.6 3-1.3-2.9-6.5h6z" fill="#fff" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/></svg></div>');c=$("coCur")}
-  const a=bs[0].getBoundingClientRect(),b=bs[1].getBoundingClientRect();
-  c.style.setProperty("--x0",Math.round(a.left+a.width*.55)+"px");c.style.setProperty("--y0",Math.round(a.top+a.height*.55)+"px");
-  c.style.setProperty("--x1",Math.round(b.left+b.width*.5)+"px");c.style.setProperty("--y1",Math.round(b.top+b.height*.5)+"px");
-  if(CAI)return;c.hidden=false;c.style.animation="none";void c.offsetWidth;c.style.animation="";
-  const cyc=()=>{bs[0].classList.add("on");bs[1].classList.remove("on");clearTimeout(CAT);CAT=setTimeout(()=>{bs[1].classList.add("on");bs[0].classList.remove("on")},1100)};cyc();CAI=setInterval(cyc,2600)}
 function coRect(el){let L,T,Rr,B;const r0=el.getBoundingClientRect();[L,T,Rr,B]=[r0.left,r0.top,r0.right,r0.bottom];
   if(el.classList.contains("brow")){const cs=el.querySelectorAll(".bcard");if(cs.length){L=T=1e9;Rr=B=-1e9;cs.forEach(c=>{const q=c.getBoundingClientRect();L=Math.min(L,q.left);T=Math.min(T,q.top);Rr=Math.max(Rr,q.right+9);B=Math.max(B,q.bottom+9)})}}
   const dk=el.closest(".desk");if(dk&&dk!==el){const d=dk.getBoundingClientRect();L=Math.max(L,d.left+4);Rr=Math.min(Rr,d.right-4);T=Math.max(T,d.top+4);B=Math.min(B,d.bottom-4)}
   L=Math.max(L,12);Rr=Math.min(Rr,innerWidth-12);return {left:L,top:T,right:Rr,bottom:B,width:Math.max(0,Rr-L),height:Math.max(0,B-T)}}
-function coIn(T,q){if(q)return;T.classList.remove("in");void T.offsetWidth;T.classList.add("in")}
-function coPos(q){if(COI<0)return;if(COS.steps[COI].anim)COS.steps[COI].anim();const el=COS.steps[COI].t(),H=$("coHole"),T=$("coTip");if(!el){H.style.cssText="left:50%;top:50%;width:0;height:0";}else{
+/* 換步驟時字卡先藏起來（.out），換好字和位置才淡入一次 */
+function coIn(T,q){if(q)return;T.classList.remove("out");T.classList.remove("in");void T.offsetWidth;T.classList.add("in")}
+function coPos(q){if(COI<0||q&&$("coTip").classList.contains("out"))return;const el=COS.steps[COI].t(),H=$("coHole"),T=$("coTip");if(!el){H.style.cssText="left:50%;top:50%;width:0;height:0";coIn(T,q)}else{
   const r=coRect(el);H.dataset.k=coKey(r);const p=8,hl=Math.max(4,r.left-p),ht=r.top-p,hr=Math.min(innerWidth-4,r.right+p);H.style.cssText=`left:${hl}px;top:${ht}px;width:${hr-hl}px;height:${r.height+p*2}px`+(q?";transition:none":"");
   T.style.height="";T.style.bottom="auto";
   if(COS.steps[COI].ex&&!MSQ.matches&&innerWidth-316>r.right+12){T.style.width="300px";T.style.left=(innerWidth-316)+"px";T.style.bottom="auto";T.style.top=Math.max(80,Math.min(r.top,innerHeight-T.offsetHeight-16))+"px";coIn(T,q);return}
@@ -2767,13 +2744,13 @@ $("coPrev").onclick=()=>coGo(COI-1,-1);
 $("coSkip").onclick=()=>coEnd();
 addEventListener("resize",()=>{if(COI>=0)coPos(true)});addEventListener("scroll",()=>{if(COI>=0)coPos(true)},{passive:true,capture:true});
 function coKey(r){return [r.left,r.top,r.width,r.height].map(Math.round).join()}
-(function coSync(){requestAnimationFrame(coSync);if(COI<0||!COS||$("coach").hidden)return;const S=COS.steps[COI];if(!S||S.ex)return;const el=S.t();if(!el)return;if(coKey(coRect(el))!==$("coHole").dataset.k)coPos(true)})();
+(function coSync(){requestAnimationFrame(coSync);if(COI<0||!COS||$("coach").hidden)return;const S=COS.steps[COI];if(!S||S.ex||$("coTip").classList.contains("out"))return;const el=S.t();if(!el)return;if(coKey(coRect(el))!==$("coHole").dataset.k)coPos(true)})();
 function howFirst(){let s=null;try{s=localStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards"&&!document.body.classList.contains("cards-wip")){howOpen(true);try{localStorage.setItem(HOWK,"1")}catch(e){}}},450)}
 function view(v){
   if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
   document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v==v;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
-  menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="cards"&&typeof wipAnim=="function")wipAnim();if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
+  menu(false);if(v=="cards"&&!document.body.classList.contains("cards-wip")){preloadCards();renderB();howFirst()}if(v=="cards"&&typeof wipAnim=="function")wipAnim();if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
   requestAnimationFrame(()=>{if(v=="chart"&&ST)sizeMV();if(v=="chart"&&DC)DC.home();if(v=="cards"&&DB)DB.home()});
   if(v!="post"){resetMeta();const base=/^\/blog\//.test(location.pathname)?"/":location.pathname;try{history.replaceState(null,"",HASH[v]?base+HASH[v]:base+location.search)}catch(e){}}
   window.scrollTo(0,0);
@@ -2900,19 +2877,17 @@ document.addEventListener("keydown",e=>{if($("intro").hidden)return;if(e.key=="A
 (()=>{let x0=0,y0=0;const st=document.querySelector(".intro-stage");st.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   st.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy))return;if(dx<0)$("inext").click();else if(IS)introGo(IS-1,-1)},{passive:true})})();
 $("tour").onclick=introOpen;document.querySelectorAll("[data-tour]").forEach(b=>b.onclick=introOpen);
-var NOTESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z M14.5 3.5V7.5H18.5 M9 12h6.5M9 15.5h6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 /* ---------- 手機：下方工作列＋從下方拉出的面板（星盤頁＝輸入星盤資料、卡牌頁＝卡牌清單） ---------- */
 var MSQ=matchMedia("(max-width:760px), (orientation:portrait) and (max-width:1100px)");
 var HOMEF={p:$("f").parentNode,n:$("f").nextSibling},HOMEL={p:$("lib").parentNode,n:$("lib").nextSibling};
-function msOpen(){const v=document.body.dataset.view;if(v!="chart"&&v!="cards")return;if(typeof npClose=="function")npClose();const s=$("msheet");$("msF").hidden=v!="chart";$("msL").hidden=v!="cards";s.hidden=false;document.body.classList.add("ms-on");requestAnimationFrame(()=>s.classList.add("on"))}
+function msOpen(){const v=document.body.dataset.view;if(v!="chart"&&v!="cards")return;const s=$("msheet");$("msF").hidden=v!="chart";$("msL").hidden=v!="cards";s.hidden=false;document.body.classList.add("ms-on");requestAnimationFrame(()=>s.classList.add("on"))}
 function msClose(){const s=$("msheet");if(!s)return;if(s.hidden)return;s.classList.remove("on");document.body.classList.remove("ms-on");setTimeout(()=>{if(!s.classList.contains("on"))s.hidden=true},280)}
 function mbarR(){if(!MSQ||!HOMEF)return;const b=$("mbar"),v=document.body.dataset.view,on=MSQ.matches&&(v=="chart"||v=="cards");b.hidden=!on;document.body.classList.toggle("mbar-on",on);if(!on)return;
   const [yy,mm,dd]=($("date").value||"").split("-");
   if(v=="chart")b.innerHTML=`<button type="button" class="mb-now" id="mbNow">現在天象</button><button type="button" class="mb-sum" data-msopen>${yy?esc(`${+yy}/${+mm}/${+dd} ${$("time").value}`):""}</button><button type="button" class="mb-open" data-msopen>查詢星盤 <span aria-hidden="true">︿</span></button>`;
-  else b.innerHTML=`<button type="button" class="mb-help" data-how aria-label="使用方式">?</button><button type="button" class="mb-open mb-wide" data-msopen><span aria-hidden="true">︿</span> 占星卡牌<small>選擇符號加入卡牌</small></button><button type="button" class="mb-note" data-npopen aria-label="占星筆記">${NOTESVG}<span>筆記</span></button>`;
+  else b.innerHTML=`<button type="button" class="mb-help" data-how aria-label="使用方式">?</button><button type="button" class="mb-open mb-wide" data-msopen><span aria-hidden="true">︿</span> 占星卡牌<small>選擇符號加入卡牌</small></button>`;
   const n=$("mbNow");if(n)n.onclick=()=>{showNow();mbarR()}}
-var HOMEN={p:$("notes").parentNode,n:$("notes").nextSibling};
-function msPlace(){if(MSQ.matches){$("msF").appendChild($("f"));$("msL").appendChild($("lib"));$("npBody").appendChild($("notes"))}else{HOMEF.p.insertBefore($("f"),HOMEF.n);HOMEL.p.insertBefore($("lib"),HOMEL.n);HOMEN.p.insertBefore($("notes"),HOMEN.n);msClose();if(typeof npClose=="function")npClose()}mbarR()}
+function msPlace(){if(MSQ.matches){$("msF").appendChild($("f"));$("msL").appendChild($("lib"));}else{HOMEF.p.insertBefore($("f"),HOMEF.n);HOMEL.p.insertBefore($("lib"),HOMEL.n);msClose()}mbarR()}
 document.addEventListener("click",e=>{if(e.target.closest("[data-msopen]"))msOpen();else if(e.target.closest("[data-msclose]"))msClose()});
 MSQ.addEventListener&&MSQ.addEventListener("change",msPlace);msPlace();
 /* ---------- 手機：星盤與參數區可收合 ---------- */
@@ -2953,7 +2928,7 @@ function acctR(){const b=$("acct");if(!b)return;if(ME){b.classList.add("in");b.s
   else{b.classList.remove("in");b.setAttribute("aria-label","會員登入");b.querySelector(".acct-i").innerHTML=ACCTSVG;b.querySelector(".acct-t").textContent="登入"}}
 const ACCTSVG=$("acct")?$("acct").querySelector(".acct-i").innerHTML:"";
 function mmsg(t,ok){const m=$(ME?"memMsg2":"memMsg");m.textContent=t||"";m.className="mem-msg"+(ok?" ok":"")}
-function memOpen(lead){if(typeof npClose=="function")npClose();$("mem").hidden=false;document.body.classList.add("mem-on");$("memLead").textContent=lead||"登入後，就能把星盤和占星筆記存起來，換手機或電腦也看得到。";memR();fbLoad().catch(e=>mmsg(e.message=="file"?"會員功能要在網站上才能使用。":"會員功能載入失敗，請檢查網路後再試一次。"))}
+function memOpen(lead){$("mem").hidden=false;document.body.classList.add("mem-on");$("memLead").textContent=lead||"登入後，就能把星盤和占星筆記存起來，換手機或電腦也看得到。";memR();fbLoad().catch(e=>mmsg(e.message=="file"?"會員功能要在網站上才能使用。":"會員功能載入失敗，請檢查網路後再試一次。"))}
 /* ---------- 會員後台（站長專用，只讀；權限由 Firestore 規則把關） ---------- */
 function ageOf(s){if(!s)return null;const [y,m,d]=String(s).split("-").map(Number);if(!y||!m||!d)return null;const n=new Date(Date.now()+8*3600e3);const cm=n.getUTCMonth()+1,cd=n.getUTCDate();let a=n.getUTCFullYear()-y;if(cm<m||(cm===m&&cd<d))a--;return a>=0?a:null}
 /* ---------- 後台（站長專用）：左側選單 翠誌文章｜新增文章｜會員資料 ---------- */
@@ -3423,6 +3398,11 @@ async function notesOnUser(u){
   if(u){try{const loc=nLocal();if(loc.length){for(const n of loc.slice().reverse())await FB.nAdd(n);nLocalSave([])}NOTES=await FB.nList()}catch(e){NOTES=[];nMsg("筆記讀取失敗，請稍後再試。")}}
   else NOTES=nLocal();
   NREADY=true;NRA()}
+/* 存一則筆記（id 有值＝更新），回傳筆記編號 */
+async function nPut(id,o){const now=Date.now();
+  if(ME){if(id){await FB.nUpd(id,o);Object.assign(NOTES.find(x=>x.id==id),o,{updated:now})}else{id=await FB.nAdd(o);NOTES.unshift({id,...o,created:now,updated:now})}}
+  else{const a=nLocal(),x=id&&a.find(x=>x.id==id);if(x)Object.assign(x,o,{updated:now});else{id="l"+now;a.unshift({id,...o,created:now,updated:now})}localStorage.setItem(LKN,JSON.stringify(a));NOTES=a}
+  NOTES.sort((p,q)=>q.updated-p.updated);[$("notes"),$("notesM")].forEach(r=>{if(r&&r.dataset.eid==id)r.dataset.eid=""});NRA();return id}
 function nMsg(t){document.querySelectorAll(".nt-msg").forEach(m=>{m.textContent=t||""})}
 function NRA(){[$("notes"),$("notesM")].forEach(r=>r&&NR(r));const dl=$("ntCats");if(dl)dl.innerHTML=nCats().map(c=>`<option value="${escH(c)}">`).join("")}
 function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""});
@@ -3431,7 +3411,7 @@ function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""
     root.dataset.eid=st.id||"new";
     root.innerHTML=`<form class="nt-ed" autocomplete="off"><label><span>分類</span><input class="nt-c" list="ntCats" maxlength="30" placeholder="例如：太陽、自我覺察" value="${escH(n?n.cat:(st.f||""))}"></label>
       <label><span>標題</span><input class="nt-t" maxlength="80" placeholder="筆記主標" value="${escH(n?n.title:"")}"></label>
-      <label class="nt-bl"><span>內文</span><textarea class="nt-b" maxlength="5000" placeholder="看著卡牌，寫下你的練習與聯想…">${escH(n?n.body:"")}</textarea></label>
+      <label class="nt-bl"><span>內文</span><textarea class="nt-b" maxlength="5000" placeholder="寫下你的練習與聯想…">${escH(n?n.body:"")}</textarea></label>
       <p class="nt-msg" aria-live="polite"></p>
       <div class="nt-btns"><button type="button" class="nt-back">← 返回</button><span>${n?'<button type="button" class="pill nt-del">刪除</button>':""}<button type="submit" class="pill nt-save">儲存</button></span></div>
       <div class="nt-dq" hidden><span>確定刪除這則筆記？</span><button type="button" class="pill nt-dno">取消</button><button type="button" class="pill mem-cf-y nt-dok">刪除</button></div></form>`;
@@ -3454,27 +3434,15 @@ function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""
   root.innerHTML=`<div class="nt-top"><select class="nt-f" aria-label="依分類篩選"><option value="">全部分類（${NOTES.length}）</option>${cats.map(c=>`<option value="${escH(c)}"${c==st.f?" selected":""}>${escH(c)}（${NOTES.filter(n=>(n.cat||"未分類")==c).length}）</option>`).join("")}</select><button type="button" class="pill nt-new">＋ 新增筆記</button></div>
     ${ME?"":`<p class="nt-hint">筆記目前只存在這台裝置。<button type="button" class="nt-login">登入</button>後會存到帳號，換手機或電腦也看得到。</p>`}
     <p class="nt-msg" aria-live="polite"></p>
-    <ul class="nt-list">${L.length?L.map(n=>`<li><button type="button" data-nid="${escH(n.id)}"><span class="nt-cat">${escH(n.cat||"未分類")}</span><b>${escH(n.title||"未命名筆記")}</b><small>${nDate(n.updated)}${n.body?"・"+escH(n.body.replace(/\s+/g," ").slice(0,40)):""}</small></button></li>`).join(""):`<li class="nt-empty">${NREADY||!ME?"還沒有筆記。看著卡牌，把想到的句子寫下來吧。":"載入中…"}</li>`}</ul>`;
+    <ul class="nt-list">${L.length?L.map(n=>`<li><button type="button" data-nid="${escH(n.id)}"><span class="nt-cat">${escH(n.cat||"未分類")}</span><b>${escH(n.title||"未命名筆記")}</b><small>${nDate(n.updated)}${n.body?"・"+escH(n.body.replace(/\s+/g," ").slice(0,40)):""}</small></button></li>`).join(""):`<li class="nt-empty">${NREADY||!ME?"還沒有筆記。把想到的句子寫下來吧。":"載入中…"}</li>`}</ul>`;
   root.querySelector(".nt-f").onchange=e=>{st.f=e.target.value;NR(root)};
   root.querySelector(".nt-new").onclick=()=>{st.mode="edit";st.id=null;NR(root);const t=root.querySelector(".nt-t");if(t&&!MSQ.matches)t.focus()};
-  const lg=root.querySelector(".nt-login");if(lg)lg.onclick=()=>{npClose();memOpen("登入後，筆記會存到你的帳號，換手機或電腦也看得到。")};
+  const lg=root.querySelector(".nt-login");if(lg)lg.onclick=()=>{memOpen("登入後，筆記會存到你的帳號，換手機或電腦也看得到。")};
   root.querySelectorAll("[data-nid]").forEach(b=>b.onclick=()=>{st.mode="edit";st.id=b.dataset.nid;NR(root)})}
 document.body.insertAdjacentHTML("beforeend",'<datalist id="ntCats"></datalist>');
-/* 電腦：占星卡牌／占星筆記切換 */
-function ltSet(v){document.body.dataset.lt=v;document.querySelectorAll(".ltog button").forEach(b=>{const on=b.dataset.lt==v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});document.body.classList.remove("note-open");if($("noteBtn"))$("noteBtn").setAttribute("aria-expanded",false)}
-document.querySelectorAll(".ltog button").forEach(b=>b.onclick=()=>ltSet(b.dataset.lt));ltSet("lib");
 /* 會員視窗：星盤存檔／占星筆記切換 */
 function mtSet(v){document.querySelectorAll(".mem-tabs button").forEach(b=>{const on=b.dataset.mt==v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});$("memC").hidden=v!="c";$("memN").hidden=v!="n";$("memS").hidden=v!="s";if(v=="n")NR($("notesM"));if(v=="s")savedLoad()}
 document.querySelectorAll(".mem-tabs button").forEach(b=>b.onclick=()=>mtSet(b.dataset.mt));
-/* 手機：筆記從下方跳出，不擋住卡牌，可一邊縮放卡牌一邊打字 */
-function npOpen(){const p=$("npanel");p.hidden=false;document.body.classList.add("np-on");requestAnimationFrame(()=>{p.classList.add("on");npFit()});NR($("notes"))}
-function npClose(){const p=$("npanel");if(!p||p.hidden)return;const a=document.activeElement;if(a&&p.contains(a))a.blur();p.classList.remove("on");document.body.classList.remove("np-on");setTimeout(()=>{if(!p.classList.contains("on"))p.hidden=true},260)}
-function npFit(){const p=$("npanel");if(!p||p.hidden)return;const vv=window.visualViewport;if(!vv){p.style.bottom="0px";return}
-  const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));p.style.bottom=kb+"px";p.style.maxHeight=Math.round(vv.height*(kb>40?.6:.52))+"px";p.style.height=p.style.maxHeight}
-if(window.visualViewport){visualViewport.addEventListener("resize",npFit);visualViewport.addEventListener("scroll",npFit)}
-document.addEventListener("click",e=>{if(e.target.closest("[data-npopen]"))npOpen()});
-$("npX").onclick=npClose;$("npGrab").onclick=npClose;
-(()=>{let y0=null;const h=$("npanel").querySelector(".np-head");h.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});h.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>50)npClose();y0=null},{passive:true})})();
 NOTES=nLocal();NRA();
 </script>
 </body></html>
