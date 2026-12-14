@@ -1738,6 +1738,13 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .mk-t{line-height:30px;min-height:76px;padding:7px 12px;background:#fff repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px) 0 7px local}
 .mk-p{margin:12px 0 0;font-size:14px;line-height:1.8}
 .mk-p+.mk-t{margin-top:6px}
+.mk-f summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:32px}
+.mk-f summary::-webkit-details-marker{display:none}
+.mk-f .mk-h{margin:0}
+.mk-f .chev{flex:none;width:20px;height:20px;color:var(--maroon);transition:transform .2s}
+.mk-f[open] .chev{transform:rotate(180deg)}
+.mk-f[open] summary{margin-bottom:4px}
+#txHint .mk-p{margin-top:0}
 .mk-p ol{margin:0;padding-left:1.4em}
 .mk-p li+li{margin-top:4px}
 .mk-p li b{color:var(--maroon)}
@@ -2506,8 +2513,8 @@ const ASK={P:["","行星像是劇本裡的角色，代表生命中的各種核�
   H:["對應到哪裡？","宮位是劇本裡的場景，告訴你事情發生在哪裡。"]};
 /* 每顆行星，順序同 P：t＝觀察主題、q＝大標提問、n＝相位提問用的主詞、o＝照該行星關鍵字寫的觀察提問。木土問情境，天海冥問世代 */
 const PQ=[
- {t:"自我",q:"你想成為什麼樣的人？",n:"你想成為的樣子",o:"你做什麼事的時候最有自信？哪件事讓你覺得光榮？什麼時候你會站出來帶領別人？爸爸或生命中的權威人物，怎麼影響你？"},
- {t:"安全感",q:"什麼會讓你安心？",n:"你的安全感",o:"你心情不好時，會怎麼照顧自己？跟誰在一起會有歸屬感？有什麼習慣是每天都想做的？你和媽媽或照顧你的人，關係怎麼樣？"},
+ {t:"自我",q:"你想成為什麼樣的人？",n:"你想成為的樣子",o:"什麼時候你最有自信？什麼事會讓你覺得光榮？在哪裡容易展現領導力？爸爸或生命中的權威人物，怎麼影響你？"},
+ {t:"安全感",q:"什麼會讓你安心？",n:"你的安全感",o:"心情不好時，會希望怎麼被照顧？什麼情況下會感到有歸屬感？你的日常所需會包含什麼？你和媽媽或照顧你的人，關係怎麼樣？"},
  {t:"邏輯表達",q:"你平常都怎麼思考、怎麼表達自己？",n:"你的思考和表達",o:"你習慣用什麼樣的方式理解事情？跟人溝通的時候，你習慣怎麼說明？你比較喜歡用說的，還是用寫的？你平常是怎麼說服別人的？"},
  {t:"喜好",q:"你喜歡什麼？",n:"你的喜好",o:"你的社交狀況怎麼樣？在戀愛關係裡，你是什麼樣子？你欣賞什麼樣的人事物？你的品味是什麼？你喜歡享受什麼？對藝術有什麼想法？"},
  {t:"行動",q:"你會為了什麼去爭取？",n:"你的行動",o:"遇到競爭時，你會怎麼做？跟人起衝突時，你會怎麼反應？你會怎麼去追求你想要的東西？你會怎麼保護自己？"},
@@ -2569,10 +2576,12 @@ $("txC").addEventListener("click",async e=>{
   try{const old=NOTES.find(n=>n.id===m.nid)||(m.body&&NOTES.find(n=>n.title===o.title&&n.body===m.body));m.nid=await nPut(old&&old.id,o);m.body=o.body;say("已存成筆記 ✓")}
   catch(er){say("儲存失敗，請稍後再試。")}
   b.disabled=false});
+/* 觀察提問可收合，換行星或下次再來都記得 */
+const ASKFK="cuicui-ask-fold";let ASKF=false;try{ASKF=!!localStorage.getItem(ASKFK)}catch(e){}
 function mkDraw(ids){const key=ids.join();if(key===MKK)return;MKK=key;
   const [p,g,h]=ids.map(x=>+x.slice(1)),A=PQ[p];
-  $("txHint").innerHTML=`<h3 class="mk-h">觀察主題：${A.t}</h3>`+
-    mkBox(key,`<ol><li><b>先看${P[p][0]}的關鍵字，想想自己</b><p>${A.o}</p></li><li><b>再用${S[g][0]}延伸</b><p>這些事，有沒有${S[g][0]}的展現方式？</p></li><li><b>最後用第 ${h+1} 宮延伸</b><p>它們會對應到這個宮位的哪個人或哪件事？</p></li></ol>`,{cat:"行星",title:`${P[p][0]}・${S[g][0]}・第 ${h+1} 宮`});
+  $("txHint").innerHTML=mkBox(key,`<details class="mk-f"${ASKF?"":" open"}><summary><h3 class="mk-h">觀察主題：${A.t}</h3>${CHEV}</summary><ol><li><b>先看${P[p][0]}的關鍵字，想想自己</b><p>${A.o}</p></li><li><b>再用${S[g][0]}延伸</b><p>這些事，有沒有${S[g][0]}的展現方式？</p></li><li><b>最後用第 ${h+1} 宮延伸</b><p>它們會對應到這個宮位的哪個人或哪件事？</p></li></ol></details>`,{cat:"行星",title:`${P[p][0]}・${S[g][0]}・第 ${h+1} 宮`});
+  $("txHint").querySelector(".mk-f").ontoggle=e=>{ASKF=!e.target.open;try{localStorage.setItem(ASKFK,ASKF?"1":"")}catch(e){}};
   mkFill($("txHint"))}
 function cards(){
   const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
