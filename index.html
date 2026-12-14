@@ -2563,7 +2563,7 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
 /* 觀察自己：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
 function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
-  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="觀察你的人生，寫下你觀察到的狀態…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="回到過去的記憶，寫下你觀察到的狀態…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
 function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
 $("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
 $("txC").addEventListener("click",async e=>{
