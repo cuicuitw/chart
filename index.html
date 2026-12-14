@@ -2563,7 +2563,7 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
 /* 觀察自己：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
 function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
-  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="想到哪一題就寫哪一題，寫下你觀察到的自己…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="觀察你的人生，寫下你觀察到的狀態…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
 function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
 $("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
 $("txC").addEventListener("click",async e=>{
@@ -2580,7 +2580,7 @@ $("txC").addEventListener("click",async e=>{
 const ASKFK="cuicui-ask-fold";let ASKF=false;try{ASKF=!!localStorage.getItem(ASKFK)}catch(e){}
 function mkDraw(ids){const key=ids.join();if(key===MKK)return;MKK=key;
   const [p,g,h]=ids.map(x=>+x.slice(1)),A=PQ[p];
-  $("txHint").innerHTML=mkBox(key,`<details class="mk-f"${ASKF?"":" open"}><summary><h3 class="mk-h">觀察主題：${A.t}</h3>${CHEV}</summary><ol><li><b>先看${P[p][0]}的關鍵字，想想自己</b><p>${A.o}</p></li><li><b>再用${S[g][0]}延伸</b><p>這些事，有沒有${S[g][0]}的展現方式？</p></li><li><b>最後用第 ${h+1} 宮延伸</b><p>它們會對應到這個宮位的哪個人或哪件事？</p></li></ol></details>`,{cat:"行星",title:`${P[p][0]}・${S[g][0]}・第 ${h+1} 宮`});
+  $("txHint").innerHTML=mkBox(key,`<details class="mk-f"${ASKF?"":" open"}><summary><h3 class="mk-h">觀察主題：${A.t}</h3>${CHEV}</summary><ol><li><b>先看${P[p][0]}的關鍵字，想想你的人生</b><p>${A.o}</p></li><li><b>再用${S[g][0]}延伸</b><p>這些事，有沒有${S[g][0]}的展現方式？</p></li><li><b>最後用第 ${h+1} 宮延伸</b><p>它們會對應到這個宮位的哪個人或哪件事？</p></li></ol></details>`,{cat:"行星",title:`${P[p][0]}・${S[g][0]}・第 ${h+1} 宮`});
   $("txHint").querySelector(".mk-f").ontoggle=e=>{ASKF=!e.target.open;try{localStorage.setItem(ASKFK,ASKF?"1":"")}catch(e){}};
   mkFill($("txHint"))}
 function cards(){
@@ -2704,8 +2704,8 @@ const CARDS_T={name:"使用方式",off:1,total:6,demo:true,steps:[
 const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?$("mbar"):$("f"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。想看此刻的天空，點「現在天象」。":"輸入出生日期、時間、地點，星盤會自動更新。想看此刻的天空，點「現在天象」。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>MSQ.matches?"點星盤上的行星，下面會換成它的關鍵字。":"點星盤上的行星，右邊會換成它的關鍵字。"},
- {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"行星是觀察自己的主題，先看它的關鍵字，再滑到星座和宮位。":"行星是觀察自己的主題，先看它的關鍵字，再看星座和宮位。"},
- {t:()=>$("txHint"),h:"觀察自己",x:()=>"照著提問，先想自己在這個主題是什麼樣子，再用星座和宮位延伸。寫完按「存成筆記」，會收在這一頁最下面的「占星筆記」。"},
+ {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"行星是觀察人生的主題，先看它的關鍵字，再滑到星座和宮位。":"行星是觀察人生的主題，先看它的關鍵字，再看星座和宮位。"},
+ {t:()=>$("txHint"),h:"觀察你的人生",x:()=>"照著提問，先想這個主題在你的人生裡是什麼狀態，再用星座和宮位延伸。寫完按「存成筆記」，會收在這一頁最下面的「占星筆記」。"},
  {t:()=>$("asp"),h:"相位",x:()=>"相位是兩個角色的對手戲。點一個相位展開，看看他們怎麼互動。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>(MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。")+"剛開始學可以先不用看。",last:"開始查詢星盤"}],
