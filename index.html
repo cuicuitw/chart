@@ -1742,6 +1742,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .mk-sl b.no{color:var(--mute);font-weight:400;font-size:13.5px}
 .mk-t{display:block;width:100%;margin-top:12px;border:1px solid var(--khaki);border-radius:8px;background:#fff;color:var(--ink);padding:9px 11px;font:inherit;font-size:16px;line-height:1.7;min-height:68px;resize:vertical}
 .mk-t{line-height:30px;min-height:76px;padding:7px 12px;background:#fff repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px) 0 7px local}
+.mk-p{margin:12px 0 0;font-size:14px;line-height:1.8}
+.mk-p+.mk-t{margin-top:6px}
 .mk-a{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .mk-s{height:36px;background:var(--maroon);border-color:var(--maroon);color:#fff;letter-spacing:.08em}
 .mk-s:hover{background:#68082f}
@@ -2495,11 +2497,11 @@ const KW={"P":[{"k":["自我認同　光芒　創造力","生命力　尊嚴　�
 /* 相位造句範例（翠翠寫／確認，2026-12-10；2026-12-14 加上每個詞的出處）。順序同 ASP：合、六分、三分、對分、四分
    w＝這種相位的兩個角色怎麼互動 */
 const AEX=[
- {w:"兩個角色站在一起，力量聚集成一股。",c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>（獅子座）去<b>書寫</b>、去<b>說話</b>（水星），<b>自信</b>（太陽）和<b>熱情</b>（獅子座）會<b>聚集</b>（合相）在一起，讓我在<b>創作</b>的<b>舞台</b>（第五宮）上最自在。"},
- {w:"兩個角色互相給機會，願意主動就能合作。",c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>（第十二宮）時用來<b>療癒</b>（雙魚座）自己的<b>小習慣</b>（月亮），只要願意把握<b>機會</b>（六分相），也能慢慢變成有<b>美感</b>（金星）、讓人感到<b>舒適</b>（金牛座）的<b>個人商品</b>（第二宮）。"},
- {w:"兩個角色很有默契，配合起來很順。",c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>（巨蟹座）的<b>溝通技巧</b>（水星），<b>順暢</b>（三分相）完成需要<b>洞察</b>（天蠍座）的<b>工作</b>（第六宮），也常常<b>幸運</b>遇到願意<b>指導</b>（木星）我的人，讓我的<b>收入</b>（第二宮）跟著變多。"},
- {w:"兩個角色站在對立面，各有立場，容易起衝突。",c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我時常<b>獨立</b>（牡羊座）<b>做自己</b>（第一宮）、<b>想做什麼就做什麼</b>（火星），但<b>伴侶</b>（第七宮）卻習慣<b>保持形象</b>（天秤座）、在意<b>他人的眼光</b>（金星），所以在伴侶關係中容易有<b>衝突</b>（對分相）發生。"},
- {w:"兩個角色互相卡住，各做各的，容易內耗。",c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>（第十宮）上<b>果斷</b>（牡羊座）<b>往前衝</b>（火星），<b>心裡</b>（第一宮）卻常常冒出要先負起<b>責任</b>（土星）、顧好<b>安全感</b>（巨蟹座）的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>（四分相）。"}];
+ {w:"兩個角色合而為一，行星吉凶決定順暢或阻礙。",c:"太陽獅子 5 宮 ☌ 水星獅子 5 宮",t:"我用自己的<b>風格</b>（獅子座）去<b>書寫</b>、去<b>說話</b>（水星），<b>自信</b>（太陽）和<b>熱情</b>（獅子座）會<b>聚集</b>（合相）在一起，讓我在<b>創作</b>的<b>舞台</b>（第五宮）上最自在。"},
+ {w:"兩個角色具友好關係，願意主動就能合作。",c:"月亮雙魚 12 宮 ✱ 金星金牛 2 宮",t:"我在<b>獨處</b>（第十二宮）時用來<b>療癒</b>（雙魚座）自己的<b>小習慣</b>（月亮），只要願意把握<b>機會</b>（六分相），也能慢慢變成有<b>美感</b>（金星）、讓人感到<b>舒適</b>（金牛座）的<b>個人商品</b>（第二宮）。"},
+ {w:"兩個角色很有默契，自然而然有良好的互動合作。",c:"水星巨蟹 2 宮 △ 木星天蠍 6 宮",t:"我能夠透過<b>溫暖</b>（巨蟹座）的<b>溝通技巧</b>（水星），<b>順暢</b>（三分相）完成需要<b>洞察</b>（天蠍座）的<b>工作</b>（第六宮），也常常<b>幸運</b>遇到願意<b>指導</b>（木星）我的人，讓我的<b>收入</b>（第二宮）跟著變多。"},
+ {w:"兩個角色站在對立面，各有立場，容易起衝突、分離、敵意。",c:"金星天秤 7 宮 ☍ 火星牡羊 1 宮",t:"我是一個用<b>行動力</b>（火星）<b>表現自己</b>（第一宮）的人，而且我容易<b>一意孤行</b>（牡羊座），但<b>伴侶</b>（第七宮）是一個喜歡<b>社交與和諧氛圍</b>（金星）的人，而且時常會<b>顧及他人</b>、<b>保持形象</b>（天秤座），所以我容易和伴侶起<b>衝突</b>（對分相）。"},
+ {w:"兩個角色互爭主權，難以達到共識，容易內耗。",c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>（第十宮）上<b>果斷</b>（牡羊座）<b>往前衝</b>（火星），<b>心裡</b>（第一宮）卻常常冒出要先負起<b>責任</b>（土星）、顧好<b>安全感</b>（巨蟹座）的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>（四分相）。"}];
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
 /* 行星＋星座＋宮位的造句範例（翠翠的例句） */
@@ -2551,13 +2553,13 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
 /* 拼成自己的一句話：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
 function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
-  return `<div class="mk-w" data-mk="${key}"><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的句子" placeholder="${ph}"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+  return `<div class="mk-w" data-mk="${key}"><p class="mk-p">${ph}</p><textarea class="mk-t" rows="2" maxlength="2000" aria-label="${ph}" placeholder="寫下你觀察到的自己…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
 function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
 $("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
 $("txC").addEventListener("click",async e=>{
   if(e.target.closest(".mk-g")){$("noteSec").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
   const b=e.target.closest(".mk-s");if(!b)return;const w=b.closest(".mk-w"),m=MK[w.dataset.mk],t=m.t.trim(),say=x=>{m.msg=x;document.querySelectorAll(".mk-w").forEach(v=>{if(MK[v.dataset.mk]===m)v.querySelector(".mk-m").textContent=x})};
-  if(!t){say("先寫一句話，再存成筆記。");w.querySelector(".mk-t").focus();return}
+  if(!t){say("先寫下你的觀察，再存成筆記。");w.querySelector(".mk-t").focus();return}
   const tail=typeof m.o.tail=="function"?m.o.tail():m.o.tail,o={cat:m.o.cat,title:m.o.title,body:t+(tail?"\n\n"+tail:"")};
   b.disabled=true;
   /* 同一組再存一次＝更新原本那則（登入後編號會換，所以也用標題和內文找） */
@@ -2569,8 +2571,8 @@ function mkMark(){const m=MK[MKK];if(!m)return;
   $("txHint").querySelectorAll(".mk-sl b").forEach(b=>{const w=m[b.dataset.k];b.textContent=w||"點一個詞";b.classList.toggle("no",!w)})}
 function mkDraw(ids){const key=ids.join(),m=MK[key]||(MK[key]={t:""});
   if(key!==MKK){MKK=key;
-    $("txHint").innerHTML=`<h3 class="mk-h">拼成你自己的一句話</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
-      mkBox(key,"用這三個詞，對應人生的事項組成一句話。",{cat:"行星",title:ids.map((id,i)=>i<2?(i?S:P)[+id.slice(1)][0]:"第 "+(+id.slice(1)+1)+" 宮").join("・"),tail:()=>["P","S","H"].map((k,i)=>m[k]?ASK[k][2]+"："+m[k]:"").filter(Boolean).join("\n")})+`<details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
+    $("txHint").innerHTML=`<h3 class="mk-h">在生活裡找到它</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
+      mkBox(key,"想想看，生活裡什麼時候的你，會讓你想到這三個詞？把那件事寫下來。",{cat:"行星",title:ids.map((id,i)=>i<2?(i?S:P)[+id.slice(1)][0]:"第 "+(+id.slice(1)+1)+" 宮").join("・"),tail:()=>["P","S","H"].map((k,i)=>m[k]?ASK[k][2]+"："+m[k]:"").filter(Boolean).join("\n")})+`<details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
     mkFill($("txHint"))}
   mkMark()}
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".tx-w");if(!b)return;
@@ -2594,7 +2596,7 @@ function aspects(){
     h+=`<button type="button" class="tx-ar" data-j="${j}" aria-expanded="${on}"><span class="a">${XS(P[sel][1])}${P[sel][0]}${AI(q.k)}${A[0]}　${XS(P[o][1])}${P[o][0]}</span><span class="k">${A[5]}</span>${CHEV}</button>`+
       `<div class="tx-ao"${on?"":" hidden"}><p class="tx-aw">${E.w}</p>`+
       `<div class="tx-pair">${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}<div class="tx-link" aria-hidden="true">${AI(q.k)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div>`+
-      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}${mkBox("A"+[sel,f.s,p.h,q.k,o,g.s,pl[o].h].join(),"換你試試：從上面兩組各挑幾個關鍵字，對應人生的事項組成一句話。",{cat:"相位",title:`${P[sel][0]}${A[0]}${P[o][0]}`,tail:[[sel,f.s,p.h],[o,g.s,pl[o].h]].map(a=>`${P[a[0]][0]}・${S[a[1]][0]}・第 ${a[2]} 宮`).join("\n")})}</div></div>`});
+      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}${mkBox("A"+[sel,f.s,p.h,q.k,o,g.s,pl[o].h].join(),"想想看，這兩個角色在你的生活裡怎麼互動？從上面找幾個符合的詞，把那件事寫下來。",{cat:"相位",title:`${P[sel][0]}${A[0]}${P[o][0]}`,tail:[[sel,f.s,p.h],[o,g.s,pl[o].h]].map(a=>`${P[a[0]][0]}・${S[a[1]][0]}・第 ${a[2]} 宮`).join("\n")})}</div></div>`});
   $("asp").innerHTML=h;swInit($("asp"));mkFill($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
     $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txOrph(b.nextElementSibling);
@@ -2700,7 +2702,7 @@ const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?$("mbar"):$("f"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。想看此刻的天空，點「現在天象」。":"輸入出生日期、時間、地點，星盤會自動更新。想看此刻的天空，點「現在天象」。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>MSQ.matches?"點星盤上的行星，下面會換成它的關鍵字。":"點星盤上的行星，右邊會換成它的關鍵字。"},
  {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看三個問題，每一格點一個有感覺的關鍵字。":"看看這三個問題，每一格點一個有感覺的關鍵字。"},
- {t:()=>$("txHint"),h:"拼成一句話",x:()=>"用選好的三個詞寫成一句話，再按「存成筆記」。寫過的句子會收在這一頁最下面的「占星筆記」。"},
+ {t:()=>$("txHint"),h:"在生活裡找到它",x:()=>"看著選好的三個詞，想想生活裡哪件事很像，寫下來按「存成筆記」。寫過的會收在這一頁最下面的「占星筆記」。"},
  {t:()=>$("asp"),h:"相位",x:()=>"相位是兩個角色的對手戲。點一個相位展開，看看他們怎麼互動。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>(MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。")+"剛開始學可以先不用看。",last:"開始查詢星盤"}],
