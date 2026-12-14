@@ -1755,7 +1755,6 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 #cards .sw-tabs,#cards .sw-dots{display:none}
 #cards .sw-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
 #cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px}
-#cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:block}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   #vChart .pane-r{padding:20px 16px 32px}
   .tx-ttl{font-size:19px}
@@ -1763,8 +1762,27 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   #cards .sw-tabs{display:flex}#cards .sw-dots{display:flex}
   #cards .sw-tr{display:flex;overflow-x:auto;gap:0}
   #cards .sw-tr>.tx-blk{border:0;border-radius:0;padding-top:10px}
-  #cards .sw-tr>.tx-blk .tx-kind,#cards .sw-tr>.tx-blk .tx-name{display:none}
 }
+/* 三個問題：點關鍵字、拼成自己的一句話 */
+.tx-q{font-size:17px;font-weight:900;color:var(--maroon);line-height:1.5}
+.tx-qx{font-size:13px;color:var(--brown);line-height:1.7;margin:2px 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--khaki)}
+.tx-w{display:inline-block;white-space:nowrap;word-spacing:0;border:0;background:none;padding:0 3px;margin:0 -3px;border-radius:4px;line-height:1.7;text-align:left}
+@media (hover:hover){.tx-w:hover{color:var(--maroon)}}
+.tx-w[aria-pressed=true]{background:var(--hl);color:var(--maroon);font-weight:700}
+#cards .tx-sh{word-spacing:.5em}
+.tx-hint{padding:13px 16px 14px;margin-top:14px}
+.mk-h{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--maroon)}
+.mk-h::before{content:"✦ "}
+.mk-sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mk-sl div{border-bottom:1.5px solid var(--brown);font-size:12px;color:var(--mute);min-height:50px}
+.mk-sl b{display:block;font-size:16px;line-height:1.6}
+.mk-sl b.no{color:var(--mute);font-weight:400;font-size:13.5px}
+.mk-t{display:block;width:100%;margin-top:12px;border:1px solid var(--khaki);border-radius:8px;background:#fff;color:var(--ink);padding:9px 11px;font:inherit;font-size:16px;line-height:1.7;min-height:68px;resize:vertical}
+.mk-t::placeholder{color:var(--mute);opacity:1;font-size:14px}
+.mk-d{margin-top:10px;font-size:14px}
+.mk-d summary{cursor:pointer;color:var(--brown);font-size:13px}
+.mk-d small{margin-top:4px}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){#cards .tx-kw,#cards .tx-sh{line-height:2.3}}
 /* 相位 */
 .tx-ah{display:flex;align-items:center;gap:6px;margin:22px 0 6px;font-size:15px;color:var(--brown)}
 .tx-ah svg{width:17px;height:17px;color:var(--pink)}
@@ -2513,24 +2531,29 @@ const AEX=[
  {c:"火星牡羊 10 宮 □ 土星巨蟹 1 宮",t:"我想在<b>事業</b>上<b>果斷</b>往前衝，心裡卻常常冒出要先負起<b>責任</b>、顧好<b>安全感</b>的聲音，兩邊拉扯，讓我容易卡住、<b>內耗</b>。"}];
 /* 教學文章連結：寫好一篇就加一行，例如 "P0":"#post/sun" */
 const ART={};
-/* 行星＋星座＋宮位的造句範例（翠翠的例句，所有行星都顯示同一句） */
-const MEX='<small>範例：太陽雙子 1 宮</small>我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<span class="ask">換你試試：從上面的行星、星座、宮位各挑幾個關鍵字，造一句你自己的話。</span>';
+/* 行星＋星座＋宮位的造句範例（翠翠的例句） */
+const MEX='我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<small>太陽雙子 1 宮</small>';
+/* 三個問題（解釋文字由翠翠撰寫，2026-12-14） */
+const ASK={P:["誰在行動？","行星像是劇本裡的角色，代表生命中的各種核心本質。","誰"],
+  S:["用什麼方式？","星座是演員的演技，決定用什麼風格展現自己。","用什麼方式"],
+  H:["在哪個生活領域？","宮位是劇本裡的場景，告訴你事情發生在哪裡。","在哪裡"]};
 const XS=t=>`<span class="xs">${t}︎</span>`;
 const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const KIND={P:"行星",S:"星座",H:"宮位"};
 /* 一塊文字：行星／星座／宮位 */
-function txBlk(id){const t=id[0],n=+id.slice(1),d=KW[t][n];
+function txBlk(id,main){const t=id[0],n=+id.slice(1),d=KW[t][n];
   const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
   const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
-  return `<div class="tx-blk"><div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div><div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
-    `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(w=>`<span>${w}</span>`).join(" ")}</p>`+
-    (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+
+  const wd=w=>main?`<button type="button" class="tx-w" data-w="${w}" data-k="${t}" aria-pressed="false">${w}</button>`:`<span>${w}</span>`;
+  return `<div class="tx-blk">`+(main?`<div class="tx-q">${ASK[t][0]}</div><div class="tx-qx">${ASK[t][1]}</div>`:`<div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div>`)+`<div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
+    `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(wd).join(" ")}</p>`+
+    (d.sh?`<div class="tx-sh"><b>陰影面</b>${main?d.sh.split("　").filter(Boolean).map(wd).join(" "):d.sh}</div>`:"")+
     (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
 /* 可左右滑的一組（行星→星座→宮位） */
 const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
 function txDone(b,tip){b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip",tip)},1600)}
-function txSw(ids){return `<div class="sw"><div class="sw-tabs" role="tablist">${ids.map((id,i)=>`<button type="button" role="tab" class="${i?"":"on"}" aria-selected="${!i}">${txNm(id)}</button>`).join("")}</div><div class="sw-tr">${ids.map(txBlk).join("")}</div><div class="sw-dots" aria-hidden="true">${ids.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`}
+function txSw(ids,main){return `<div class="sw"><div class="sw-tabs" role="tablist">${ids.map((id,i)=>`<button type="button" role="tab" class="${i?"":"on"}" aria-selected="${!i}">${main?KIND[id[0]]:txNm(id)}</button>`).join("")}</div><div class="sw-tr">${ids.map(id=>txBlk(id,main)).join("")}</div><div class="sw-dots" aria-hidden="true">${ids.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>`}
 let SWDRAG=null;
 addEventListener("mousemove",e=>{if(SWDRAG)SWDRAG.tr.scrollLeft=SWDRAG.s0-(e.clientX-SWDRAG.x0)});
 addEventListener("mouseup",()=>{if(!SWDRAG)return;const tr=SWDRAG.tr;SWDRAG=null;const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.style.scrollSnapType="";tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
@@ -2545,19 +2568,36 @@ function txOrph(r){(r||document).querySelectorAll(".tx-kw").forEach(p=>{
   for(let j=o.length-2;j>=0;j--){const a=o.slice();a.push(a.splice(j,1)[0]);set(a);if(txLast(p)>1)return}
   for(let i=0;i<o.length;i++)for(let j=i+1;j<o.length;j++){const a=o.slice();[a[i],a[j]]=[a[j],a[i]];set(a);if(txLast(p)>1)return}
   p.innerHTML=p.dataset.o})}
-addEventListener("resize",()=>{clearTimeout(txOrph.t);txOrph.t=setTimeout(()=>txOrph(),150)});
-if(document.fonts){document.fonts.ready.then(()=>txOrph());document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>txOrph())}
+/* 重新排字後，把已選的關鍵字標回去 */
+const txFix=()=>{txOrph();mkMark()};
+addEventListener("resize",()=>{clearTimeout(txOrph.t);txOrph.t=setTimeout(txFix,150)});
+if(document.fonts){document.fonts.ready.then(txFix);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",txFix)}
 function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{const tr=w.querySelector(".sw-tr"),bs=[...w.querySelectorAll(".sw-tabs button")],ds=[...w.querySelectorAll(".sw-dots i")];
   const set=i=>{bs.forEach((b,j)=>{b.classList.toggle("on",i==j);b.setAttribute("aria-selected",i==j)});ds.forEach((d,j)=>d.classList.toggle("on",i==j))};
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
   tr.addEventListener("mousedown",e=>{if(getComputedStyle(tr).display!="flex"||e.button)return;SWDRAG={tr,x0:e.clientX,s0:tr.scrollLeft};tr.style.scrollSnapType="none";e.preventDefault()})})}
+/* 拼成自己的一句話：每組「行星＋星座＋宮位」各記一份，重新整理就清空 */
+const MK={};let MKK="";
+function mkMark(){const m=MK[MKK];if(!m)return;
+  $("cards").querySelectorAll(".tx-w").forEach(b=>b.setAttribute("aria-pressed",m[b.dataset.k]===b.dataset.w));
+  $("txHint").querySelectorAll(".mk-sl b").forEach(b=>{const w=m[b.dataset.k];b.textContent=w||"點一個詞";b.classList.toggle("no",!w)})}
+function mkDraw(key){const m=MK[key]||(MK[key]={t:""});
+  if(key!==MKK){MKK=key;
+    $("txHint").innerHTML=`<h3 class="mk-h">拼成你自己的一句話</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
+      `<textarea class="mk-t" rows="2" aria-label="寫下你的句子" placeholder="用這三個詞，寫一句像你的話"></textarea><details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
+    const t=$("txHint").querySelector(".mk-t");t.value=m.t;t.oninput=()=>{m.t=t.value}}
+  mkMark()}
+$("cards").addEventListener("click",e=>{const b=e.target.closest(".tx-w");if(!b)return;
+  const m=MK[MKK],k=b.dataset.k,first=!m[k],i="PSH".indexOf(k);m[k]=m[k]===b.dataset.w?null:b.dataset.w;mkMark();
+  /* 手機：第一次選好一格，自動滑到下一格 */
+  const tr=$("cards").querySelector(".sw-tr"),key=MKK;
+  if(first&&i<2&&!m["PSH"[i+1]]&&getComputedStyle(tr).display=="flex")setTimeout(()=>{if(key===MKK)tr.scrollTo({left:(i+1)*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},450)});
 function cards(){
   const {pl,sel}=ST,p=pl[sel],f=fmt(p.lon),dp=KW.P[sel],ds=KW.S[f.s],dh=KW.H[p.h-1];
   $("sum").innerHTML=`${XS(P[sel][1])}${P[sel][0]}<span class="dot">・</span>${XS(S[f.s][1])}${S[f.s][0]}<span class="dot">・</span>第 ${p.h} 宮`;
-  $("txHint").innerHTML=MEX;
-  $("cards").innerHTML=txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)]);swInit($("cards"));
-  
+  const ids=["P"+sel,"S"+f.s,"H"+(p.h-1)];
+  $("cards").innerHTML=txSw(ids,true);swInit($("cards"));mkDraw(ids.join());
 }
 function aspL(){const {as,sel}=ST;return as.filter(q=>q.a==sel||q.b==sel).sort((x,y)=>x.o-y.o)}
 function aspects(){
@@ -2677,7 +2717,7 @@ const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?$("mbNow"):$("now"),h:"現在天象",x:()=>"看此刻天空的星盤。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>"點星盤上的行星，就會出現它的卡牌。"},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。"},
- {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看行星、星座、宮位的關鍵字，試著照關鍵字串成一句話。":"行星、星座、宮位的關鍵字，試著串成一句話。"},
+ {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看三個問題，各點一個關鍵字，再到下面寫成一句話。":"三個問題各點一個關鍵字，再到下面寫成一句話。"},
  {t:()=>$("asp"),h:"相位",x:()=>"點一個相位展開，比對兩顆行星，再看造句範例。",last:"開始查詢星盤"}],
  back:()=>introOpen(),pre:()=>{if(document.body.dataset.view!="chart")view("chart");if(document.body.classList.contains("mv-fold"))$("mvFold").click()}};
 function coStart(T){if(!T)T=CARDS_T;COS=T;if(T===CARDS_T&&typeof ltSet=="function"){ltSet("lib");npClose()}if(T.pre)T.pre();if(T.demo){COBAK=R;R=[["P0","S2","H0"]];renderB()}
