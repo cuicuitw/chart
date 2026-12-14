@@ -1716,7 +1716,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 #cards{margin-top:12px}
 #cards .sw{background:none;border:0;border-radius:0;overflow:visible}
 #cards .sw-tabs,#cards .sw-dots{display:none}
-#cards .sw-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
+#cards .sw-tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible}
+#cards .sw-tr>.tx-blk:first-child{grid-column:1/-1;border-color:var(--pink)}
 #cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   #vChart .pane-r{padding:20px 16px 32px}
@@ -1726,8 +1727,10 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   #cards .sw-tr{display:flex;overflow-x:auto;gap:0}
   #cards .sw-tr>.tx-blk{border:0;border-radius:0;padding-top:10px}
 }
+#cards .tx-q[data-k=P]{font-size:20px}
 /* 三個問題：點關鍵字、拼成自己的一句話 */
 .tx-q{font-size:17px;font-weight:900;color:var(--maroon);line-height:1.5}
+.tx-q.wait{font-size:15px;color:var(--mute)}
 .tx-qx{font-size:13px;color:var(--brown);line-height:1.7;margin:2px 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--khaki)}
 .tx-w{display:inline-block;white-space:nowrap;word-spacing:0;border:0;background:none;padding:0 3px;margin:0 -3px;border-radius:4px;line-height:1.7;text-align:left}
 @media (hover:hover){.tx-w:hover{color:var(--maroon)}}
@@ -1736,7 +1739,9 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .tx-hint{padding:13px 16px 14px;margin-top:14px}
 .mk-h{margin:0 0 8px;font-size:15px;line-height:1.6;color:var(--maroon)}
 .mk-h::before{content:"✦ "}
-.mk-sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mk-sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.mk-sl div:first-child{grid-column:1/-1}
+.mk-sl div:first-child b:not(.no){font-size:20px}
 .mk-sl div{border-bottom:1.5px solid var(--brown);font-size:12px;color:var(--mute);min-height:50px}
 .mk-sl b{display:block;font-size:16px;line-height:1.6}
 .mk-sl b.no{color:var(--mute);font-weight:400;font-size:13.5px}
@@ -1744,6 +1749,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .mk-t{line-height:30px;min-height:76px;padding:7px 12px;background:#fff repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px) 0 7px local}
 .mk-p{margin:12px 0 0;font-size:14px;line-height:1.8}
 .mk-p+.mk-t{margin-top:6px}
+.mk-p ol{margin:0;padding-left:1.4em}
+#asp .mk-p li{display:list-item;background:none;border:0;border-radius:0;padding:0;margin:0}
 .mk-a{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
 .mk-s{height:36px;background:var(--maroon);border-color:var(--maroon);color:#fff;letter-spacing:.08em}
 .mk-s:hover{background:#68082f}
@@ -2506,10 +2513,23 @@ const AEX=[
 const ART={};
 /* 行星＋星座＋宮位的造句範例（翠翠的例句） */
 const MEX='我的<b>人生追求</b>（太陽）是<b>做自己</b>（第一宮），並透過<b>靈敏</b>、<b>好奇</b>與<b>溝通</b>天賦（雙子座）展現出來。<small>太陽雙子 1 宮</small>';
-/* 三個問題（解釋文字由翠翠撰寫，2026-12-14） */
-const ASK={P:["誰在行動？","行星像是劇本裡的角色，代表生命中的各種核心本質。","誰"],
-  S:["用什麼方式？","星座是演員的演技，決定用什麼風格展現自己。","用什麼方式"],
-  H:["在哪個生活領域？","宮位是劇本裡的場景，告訴你事情發生在哪裡。","在哪裡"]};
+/* 引導順序：行星為主 → 星座形容怎麼展現 → 宮位是哪個人或哪件事（翠翠 2026-12-14）
+   ASK＝[還沒輪到時的標題, 解釋（翠翠撰寫）, 練習區的小標] */
+const ASK={P:["","行星像是劇本裡的角色，代表生命中的各種核心本質。",""],
+  S:["用什麼方式展現？","星座是演員的演技，決定用什麼風格展現自己。","展現方式"],
+  H:["對應到哪裡？","宮位是劇本裡的場景，告訴你事情發生在哪裡。","對應的人或事"]};
+/* 每顆行星的提問，順序同 P：q＝先問自己、n＝後面提問的主詞、t＝練習區小標。木土問情境，天海冥問世代 */
+const PQ=[
+ {q:"你想成為什麼樣的人？",n:"你想成為的樣子",t:"自我"},
+ {q:"什麼會讓你安心？",n:"你的安全感",t:"安全感"},
+ {q:"你平常都怎麼思考、怎麼表達自己？",n:"你的思考和表達",t:"邏輯表達"},
+ {q:"你喜歡什麼？",n:"你的喜好",t:"喜好"},
+ {q:"你會為了什麼去爭取？",n:"你的行動",t:"行動"},
+ {q:"什麼情況下，你的心態會比較開闊、樂觀？",n:"你的樂觀",t:"樂觀"},
+ {q:"什麼情況下，你會覺得比較有壓力？",n:"你的壓力",t:"壓力"},
+ {q:"你這個世代的人，想要突破什麼？",n:"這個世代想突破的事",t:"世代的突破"},
+ {q:"你這個世代的人，懷抱著什麼夢想？",n:"這個世代的夢想",t:"世代的夢想"},
+ {q:"你這個世代的人，怎麼看待權力？想掌控什麼？",n:"這個世代想掌控的事",t:"世代的權力"}];
 const XS=t=>`<span class="xs">${t}︎</span>`;
 const CHEV='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A5.5 5.5 0 0112.5 20h-1.2a5 5 0 01-3.9-1.9L4.6 14.6a1.5 1.5 0 012.3-1.9L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2519,7 +2539,7 @@ function txBlk(id,main){const t=id[0],n=+id.slice(1),d=KW[t][n];
   const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
   const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
   const wd=w=>main?`<button type="button" class="tx-w" data-w="${w}" data-k="${t}" aria-pressed="false">${w}</button>`:`<span>${w}</span>`;
-  return `<div class="tx-blk">`+(main?`<div class="tx-q">${ASK[t][0]}</div><div class="tx-qx">${ASK[t][1]}</div>`:`<div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div>`)+`<div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
+  return `<div class="tx-blk">`+(main?`<div class="tx-q" data-k="${t}">${t=="P"?PQ[n].q:ASK[t][0]}</div><div class="tx-qx">${ASK[t][1]}</div>`:`<div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div>`)+`<div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
     `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(wd).join(" ")}</p>`+
     (d.sh?`<div class="tx-sh"><b>陰影面</b>${main?d.sh.split("　").filter(Boolean).map(wd).join(" "):d.sh}</div>`:"")+
     (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
@@ -2553,7 +2573,7 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
 /* 拼成自己的一句話：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
 function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
-  return `<div class="mk-w" data-mk="${key}"><p class="mk-p">${ph}</p><textarea class="mk-t" rows="2" maxlength="2000" aria-label="${ph}" placeholder="寫下你觀察到的自己…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="寫下你觀察到的自己…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
 function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
 $("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
 $("txC").addEventListener("click",async e=>{
@@ -2568,11 +2588,14 @@ $("txC").addEventListener("click",async e=>{
   b.disabled=false});
 function mkMark(){const m=MK[MKK];if(!m)return;
   $("cards").querySelectorAll(".tx-w").forEach(b=>b.setAttribute("aria-pressed",m[b.dataset.k]===b.dataset.w));
-  $("txHint").querySelectorAll(".mk-sl b").forEach(b=>{const w=m[b.dataset.k];b.textContent=w||"點一個詞";b.classList.toggle("no",!w)})}
+  $("txHint").querySelectorAll(".mk-sl b").forEach(b=>{const w=m[b.dataset.k];b.textContent=w||"點一個詞";b.classList.toggle("no",!w)});
+  /* 選好行星的詞，才出現星座的提問；選好星座，才出現宮位的提問 */
+  const [pi,si,hi]=MKK.split(",").map(x=>+x.slice(1)),q={S:m.P&&`${PQ[pi].n}，像不像${S[si][0]}的展現方式？選一個最像的詞。`,H:m.P&&m.S&&`${PQ[pi].n}，會對應到第 ${hi+1} 宮的哪個人或哪件事？`};
+  ["S","H"].forEach(k=>{const e=$("cards").querySelector(`.tx-q[data-k=${k}]`);if(e){e.textContent=q[k]||ASK[k][0];e.classList.toggle("wait",!q[k])}})}
 function mkDraw(ids){const key=ids.join(),m=MK[key]||(MK[key]={t:""});
   if(key!==MKK){MKK=key;
-    $("txHint").innerHTML=`<h3 class="mk-h">在生活裡找到它</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
-      mkBox(key,"想想看，生活裡什麼時候的你，會讓你想到這三個詞？把那件事寫下來。",{cat:"行星",title:ids.map((id,i)=>i<2?(i?S:P)[+id.slice(1)][0]:"第 "+(+id.slice(1)+1)+" 宮").join("・"),tail:()=>["P","S","H"].map((k,i)=>m[k]?ASK[k][2]+"："+m[k]:"").filter(Boolean).join("\n")})+`<details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
+    $("txHint").innerHTML=`<h3 class="mk-h">在生活裡找到它</h3><div class="mk-sl" aria-live="polite">${["P","S","H"].map(k=>`<div>${k=="P"?PQ[+ids[0].slice(1)].t:ASK[k][2]}<b data-k="${k}"></b></div>`).join("")}</div>`+
+      mkBox(key,`從「${PQ[+ids[0].slice(1)].n}」開始寫，再寫它怎麼展現、對應到哪個人或哪件事。`,{cat:"行星",title:ids.map((id,i)=>i<2?(i?S:P)[+id.slice(1)][0]:"第 "+(+id.slice(1)+1)+" 宮").join("・"),tail:()=>["P","S","H"].map((k,i)=>m[k]?(k=="P"?PQ[+ids[0].slice(1)].t:ASK[k][2])+"："+m[k]:"").filter(Boolean).join("\n")})+`<details class="mk-d"><summary>看翠翠怎麼寫</summary>${MEX}</details>`;
     mkFill($("txHint"))}
   mkMark()}
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".tx-w");if(!b)return;
@@ -2596,7 +2619,7 @@ function aspects(){
     h+=`<button type="button" class="tx-ar" data-j="${j}" aria-expanded="${on}"><span class="a">${XS(P[sel][1])}${P[sel][0]}${AI(q.k)}${A[0]}　${XS(P[o][1])}${P[o][0]}</span><span class="k">${A[5]}</span>${CHEV}</button>`+
       `<div class="tx-ao"${on?"":" hidden"}><p class="tx-aw">${E.w}</p>`+
       `<div class="tx-pair">${txSw(["P"+sel,"S"+f.s,"H"+(p.h-1)])}<div class="tx-link" aria-hidden="true">${AI(q.k)}</div>${txSw(["P"+o,"S"+g.s,"H"+(pl[o].h-1)])}</div>`+
-      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}${mkBox("A"+[sel,f.s,p.h,q.k,o,g.s,pl[o].h].join(),"想想看，這兩個角色在你的生活裡怎麼互動？從上面找幾個符合的詞，把那件事寫下來。",{cat:"相位",title:`${P[sel][0]}${A[0]}${P[o][0]}`,tail:[[sel,f.s,p.h],[o,g.s,pl[o].h]].map(a=>`${P[a[0]][0]}・${S[a[1]][0]}・第 ${a[2]} 宮`).join("\n")})}</div></div>`});
+      `<div class="tx-ex"><small>範例：${E.c}</small>${E.t}${mkBox("A"+[sel,f.s,p.h,q.k,o,g.s,pl[o].h].join(),`<ol><li>先看兩顆行星：${PQ[sel].n}、${PQ[o].n}，各是什麼？</li><li>再看星座和宮位：它們怎麼展現？對應到哪個人、哪件事？</li><li>最後看相位：放在一起，是互相合作，還是互相拉扯？</li></ol>`,{cat:"相位",title:`${P[sel][0]}${A[0]}${P[o][0]}`,tail:[[sel,f.s,p.h],[o,g.s,pl[o].h]].map(a=>`${P[a[0]][0]}・${S[a[1]][0]}・第 ${a[2]} 宮`).join("\n")})}</div></div>`});
   $("asp").innerHTML=h;swInit($("asp"));mkFill($("asp"));
   $("asp").querySelectorAll(".tx-ar").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,op=ST.aq!==j;ST.aq=op?j:null;
     $("asp").querySelectorAll(".tx-ar").forEach(x=>{const me=+x.dataset.j===ST.aq;x.setAttribute("aria-expanded",me);x.nextElementSibling.hidden=!me});if(op)txOrph(b.nextElementSibling);
@@ -2695,14 +2718,14 @@ const CARDS_T={name:"使用方式",off:1,total:6,demo:true,steps:[
  {t:()=>MSQ.matches?document.querySelector("#mbar .mb-wide"):$("lib"),h:"選擇符號",x:()=>MSQ.matches?"點這裡打開卡牌清單，選符號就會加入卡牌。":"點符號，卡牌就會加進右邊。"},
  {t:()=>$("deskB"),h:"放大縮小・移動",x:GSTXT,g:true},
  {t:()=>document.querySelector("#board .brow"),h:"排列卡牌",x:()=>"一排放「行星＋星座＋宮位」。可以拖曳換位置，按 ✕ 移除。"},
- {t:()=>document.querySelector("#board .brow"),h:"照著關鍵字造句",x:()=>"觀察卡牌關鍵字，運用聯想力來串成一句話：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
+ {t:()=>document.querySelector("#board .brow"),h:"看著關鍵字聯想",x:()=>"先從行星的關鍵字想自己的事，再看星座怎麼形容它、宮位對應到哪裡。寫出來會像這樣：",ex:"我的人生追求（<b>太陽</b>）是做自己（<b>第一宮</b>），並透過靈敏、好奇與溝通天賦（<b>雙子座</b>）展現出來。"},
  {t:()=>$("deskB"),h:"自我覺察",x:()=>"問問自己：這句話曾在我的生活中哪裡出現過？",last:"開始排卡牌"}],
  back:()=>howOpen(true),fin:()=>{try{localStorage.setItem(HOWK,"1")}catch(e){}}};
 const CHART_T={name:"網站導覽",off:1,total:8,steps:[
  {t:()=>MSQ.matches?$("mbar"):$("f"),h:"輸入出生資料",x:()=>MSQ.matches?"點「查詢星盤」輸入出生日期、時間、地點，就能排出星盤。想看此刻的天空，點「現在天象」。":"輸入出生日期、時間、地點，星盤會自動更新。想看此刻的天空，點「現在天象」。"},
  {t:()=>$("wheel"),h:"點行星",x:()=>MSQ.matches?"點星盤上的行星，下面會換成它的關鍵字。":"點星盤上的行星，右邊會換成它的關鍵字。"},
- {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"左右滑動看三個問題，每一格點一個有感覺的關鍵字。":"看看這三個問題，每一格點一個有感覺的關鍵字。"},
- {t:()=>$("txHint"),h:"在生活裡找到它",x:()=>"看著選好的三個詞，想想生活裡哪件事很像，寫下來按「存成筆記」。寫過的會收在這一頁最下面的「占星筆記」。"},
+ {t:()=>$("cards"),h:"行星・星座・宮位",x:()=>MSQ.matches?"先回答行星的問題，選一個關鍵字，再滑到星座和宮位，看它們怎麼對應。":"先回答行星的問題，選一個關鍵字，再看星座和宮位怎麼對應。"},
+ {t:()=>$("txHint"),h:"在生活裡找到它",x:()=>"從行星開始寫自己的故事，再連到星座和宮位。寫完按「存成筆記」，會收在這一頁最下面的「占星筆記」。"},
  {t:()=>$("asp"),h:"相位",x:()=>"相位是兩個角色的對手戲。點一個相位展開，看看他們怎麼互動。"},
  {t:()=>$("saveC"),h:"存星盤",x:()=>"排好的星盤按「☆ 存星盤」就能保存。要先用 Google 帳號登入，才能存到你的帳號，換手機或電腦也看得到。",on:()=>{if(MSQ.matches)msOpen()},wait:1},
  {t:()=>document.querySelector("#vChart .tog"),h:"參數",x:()=>(MSQ.matches?"切換星盤、常用參數、古典參數。":"切換常用參數與古典參數。")+"剛開始學可以先不用看。",last:"開始查詢星盤"}],
