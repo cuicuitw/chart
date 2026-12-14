@@ -1713,19 +1713,23 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .sw-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s}
 .sw-dots i.on{background:var(--pink);width:16px;border-radius:3px}
 /* 主區：電腦三欄並排，手機變成可滑的框 */
+@media (min-width:1240px){#cards .tx-q{font-size:16px}}
 #cards{margin-top:12px}
 #cards .sw{background:none;border:0;border-radius:0;overflow:visible}
 #cards .sw-tabs,#cards .sw-dots{display:none}
-#cards .sw-tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible}
-#cards .sw-tr>.tx-blk:first-child{grid-column:1/-1;border-color:var(--pink)}
-#cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px}
+#cards .sw-tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 12px;overflow:visible}
+#cards .sw-tr>.tx-blk{border:1px solid var(--line);border-radius:12px;padding-top:12px;display:grid;grid-row:1/-1;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);align-content:start}
+#cards .sw-tr>.tx-blk:first-child{border-color:var(--pink)}
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
   #vChart .pane-r{padding:20px 16px 32px}
   .tx-ttl{font-size:19px}
+}
+/* 右欄放不下三欄時，改成跟手機一樣左右滑 */
+@media (max-width:1239px){
   #cards .sw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
   #cards .sw-tabs{display:flex}#cards .sw-dots{display:flex}
   #cards .sw-tr{display:flex;overflow-x:auto;gap:0}
-  #cards .sw-tr>.tx-blk{border:0;border-radius:0;padding-top:10px}
+  #cards .sw-tr>.tx-blk{display:block;border:0;border-radius:0;padding-top:10px}
 }
 /* 觀察自己：行星的提問與書寫區 */
 .tx-q{font-size:17px;font-weight:900;color:var(--maroon);line-height:1.5}
@@ -2530,10 +2534,10 @@ const KIND={P:"行星",S:"星座",H:"宮位"};
 function txBlk(id,main){const t=id[0],n=+id.slice(1),d=KW[t][n];
   const name=t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮";
   const a=ART[id],nm=t=="H"?"第"+CN[n]+"宮":(t=="P"?P[n][0]:S[n][0]);
-  return `<div class="tx-blk">`+(main?`<div class="tx-q">${t=="P"?PQ[n].q:ASK[t][0]}</div><div class="tx-qx">${ASK[t][1]}</div>`:`<div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div>`)+`<div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
+  return `<div class="tx-blk">`+(main?`<div class="tx-q">${t=="P"?PQ[n].q:ASK[t][0]}</div><div class="tx-qx">${ASK[t][1]}</div>`:`<div class="tx-kind">${KIND[t]}</div><div class="tx-name">${name}</div>`)+`<div class="tx-rest"><div class="tx-theme">${d.t}</div>`+(d.s?`<div class="tx-sm">${d.s}</div>`:"")+
     `<p class="tx-kw">${d.k.join("　").split("　").filter(Boolean).map(w=>`<span>${w}</span>`).join(" ")}</p>`+
     (d.sh?`<div class="tx-sh"><b>陰影面</b>${d.sh}</div>`:"")+
-    (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div>`}
+    (a?`<a class="tx-art" href="${a}">→ 讀〈${nm}〉教學文章</a>`:"")+`</div></div>`}
 /* 可左右滑的一組（行星→星座→宮位） */
 const txNm=id=>{const t=id[0],n=+id.slice(1);return t=="P"?XS(P[n][1])+P[n][0]:t=="S"?XS(S[n][1])+S[n][0]:"第 "+(n+1)+" 宮"};
 function txDone(b,tip){b.classList.add("done");b.setAttribute("data-tip","已加入卡牌頁 ✓");setTimeout(()=>{b.classList.remove("done");b.setAttribute("data-tip",tip)},1600)}
