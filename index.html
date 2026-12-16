@@ -3030,7 +3030,7 @@ function wipAnim(){const w=$("wip");if(!w||!document.body.classList.contains("ca
 wipR();
 /* 後台按鈕：只有站長帳號登入時才顯示（非站長看不到） */
 function admBtnR(u){const ok=!!(u&&u.email===ADM_EMAIL&&u.emailVerified);const b=$("admBtn");if(b)b.hidden=!ok;const ma=$("memAdm");if(ma)ma.hidden=!ok;
-  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin")}catch(e){}if(typeof wipR=="function")wipR();
+  try{ok?localStorage.setItem("cuicui-admin","1"):localStorage.removeItem("cuicui-admin");if(ok)localStorage.setItem("cuicui-owner","1")}catch(e){}if(typeof wipR=="function")wipR();
 }
 
 /* 翠誌文章：列表、分類管理、編輯器 */
@@ -3392,7 +3392,9 @@ $("memList").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)retu
 $("memDelAcc").onclick=()=>{$("memCf").hidden=false};
 $("memCfNo").onclick=()=>{$("memCf").hidden=true};
 $("memCfYes").onclick=async()=>{const b=$("memCfYes");b.disabled=true;try{await FB.deleteAccount();memClose()}catch(e){mmsg("刪除失敗，請重新登入後再試一次。")}b.disabled=false;$("memCf").hidden=true};
-(()=>{let s=null;try{s=localStorage.getItem(MKEY)}catch(e){}const go=()=>fbLoad().then(()=>{try{if(sessionStorage.getItem("cuicui-visit"))return;sessionStorage.setItem("cuicui-visit","1")}catch(e){}FB.visit()}).catch(()=>{});if(s)setTimeout(go,400);else if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();
+/* 閱覽人數不計算站長：站長登入過的裝置（登出後仍有效）、本機測試、PR 預覽網址（網址含 --） */
+const noCount=()=>{if(/^(localhost|127\.0\.0\.1)$|--/.test(location.hostname))return true;try{return localStorage.getItem("cuicui-owner")=="1"||localStorage.getItem("cuicui-admin")=="1"}catch(e){return false}};
+(()=>{let s=null;try{s=localStorage.getItem(MKEY)}catch(e){}const go=()=>fbLoad().then(()=>{if(noCount())return;try{if(sessionStorage.getItem("cuicui-visit"))return;sessionStorage.setItem("cuicui-visit","1")}catch(e){}FB.visit()}).catch(()=>{});if(s)setTimeout(go,400);else if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();
 
 /* ---------- 占星筆記（未登入存在裝置；登入後存在帳號） ---------- */
 const LKN="cuicui-notes-v1",NPRE=["行星","星座","宮位","相位","自我覺察","生活觀察","其他"];
