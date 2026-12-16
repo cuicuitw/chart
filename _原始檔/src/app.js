@@ -437,7 +437,7 @@ $("coSkip").onclick=()=>coEnd();
 addEventListener("resize",()=>{if(COI>=0)coPos()});addEventListener("scroll",()=>{if(COI>=0)coPos()},{passive:true});
 function howFirst(){let s=null;try{s=sessionStorage.getItem(HOWK)}catch(e){s="1"}if(!s)setTimeout(()=>{if(document.body.dataset.view=="cards")howOpen(true)},450)}
 function view(v){
-  if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";document.body.dataset.view=v;
+  if(!VIEW[v])v="chart";if(v=="blog"&&!blogOK())v="chart";if(v!="admin")edQuit();document.body.dataset.view=v;
   Object.entries(VIEW).forEach(([k,id])=>$(id).hidden=k!=v);
   document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v==v;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
   menu(false);if(v!="cards"&&typeof npClose=="function")npClose();if(v=="cards"){preloadCards();renderB();howFirst()}if(v=="admin")setTimeout(adminOpen,0);if(v=="blog")setTimeout(blogOpen,0);if(typeof msClose=="function"){msClose();mbarR()}
@@ -635,11 +635,12 @@ async function adminOpen(){
   for(let i=0;i<2&&!ok;i++){try{await fbLoad();ok=true}catch(e){FBL=null;if(i==0)await new Promise(r=>setTimeout(r,1500))}}
   if(!ok){$("admMsg").textContent="後台載入失敗，請檢查網路後再試一次。";return}
   const u=await new Promise(r=>{let un=null;un=FB.onUser(x=>{if(un)un();r(x)})});
-  if(!ADM_NAV){ADM_NAV=true;$("admPvX").onclick=()=>{$("admPv").hidden=true};$("admTog").onclick=()=>document.querySelector(".adm2-nav").classList.toggle("open");document.querySelectorAll("#vAdmin [data-an]").forEach(b=>b.addEventListener("click",()=>admGo(b.dataset.an)));document.addEventListener("selectionchange",edSelChange);window.addEventListener("scroll",edSelChange,{passive:true,capture:true});if(window.visualViewport){visualViewport.addEventListener("resize",edSelChange);visualViewport.addEventListener("scroll",edSelChange)}}
+  if(!ADM_NAV){ADM_NAV=true;$("admPvX").onclick=()=>{$("admPv").hidden=true};$("admTog").onclick=()=>document.querySelector(".adm2-nav").classList.toggle("open");document.querySelectorAll("#vAdmin [data-an]").forEach(b=>b.addEventListener("click",()=>admGo(b.dataset.an)));document.addEventListener("selectionchange",edSelChange);if(window.visualViewport){visualViewport.addEventListener("resize",edKb);visualViewport.addEventListener("scroll",edKb)}}
   if(!u){admGo("list",true);$("anList").innerHTML=`<button type="button" class="pill" id="admLogin">用 Google 帳號登入</button>`;$("admLogin").onclick=()=>memOpen("登入後才能使用後台。");return}
   admGo("list");
 }
 function admGo(p,skip){
+  if(!edLeave())return;
   document.querySelectorAll("#vAdmin [data-an]").forEach(b=>b.classList.toggle("on",b.dataset.an===p));
   const nv=document.querySelector(".adm2-nav"),tg=$("admTog");if(nv)nv.classList.remove("open");
   if(tg){const cur=document.querySelector('#vAdmin [data-an="'+p+'"]');tg.textContent=(cur?cur.textContent:"選單")+" ▾"}
@@ -710,6 +711,7 @@ function admBtnR(u){const ok=!!(u&&u.email===ADM_EMAIL&&u.emailVerified);const b
 /* 翠誌文章：列表、分類管理、編輯器 */
 async function postListOpen(){
   const box=$("anList");box.innerHTML='<p class="adm-lead">讀取中…</p>';
+  await Promise.race([ED_Q,new Promise(r=>setTimeout(r,8000))]);
   try{[POSTS,PCATS]=await Promise.all([FB.postsAll(),FB.catsAll().catch(()=>[])])}catch(e){box.innerHTML='<p class="adm-msg">文章讀取失敗，請重新整理後再試。</p>';return}
   POSTS.sort((a,b)=>(b.updated||0)-(a.updated||0));
   box.innerHTML=`<div class="adm2-row"><h3 class="adm-h">翠誌文章</h3><div><button type="button" class="pill" id="pCats">分類管理</button> <button type="button" class="pill" id="pNew">＋ 新增文章</button></div></div><div id="pCatBox"></div>`+
@@ -782,23 +784,25 @@ function edCatFill(cur){$("edCat").innerHTML=`<option value="">未分類</option
 function edRefreshSel(){const cur=$("edCat").value,sub=$("edSub").value;edCatFill(cur);edSubFill(sub)}
 function edSubFill(cur){$("edSub").innerHTML=`<option value="">無</option>`+edSubs().map(c=>`<option value="${escH(c.name)}"${c.name===cur?" selected":""}>${escH(c.name)}</option>`).join("")}
 function edBtns(p){
-  $("edBtns").innerHTML=`<button type="button" class="pill" data-es="preview">預覽</button><button type="button" class="pill" data-es="draft">存成草稿</button><button type="button" class="pill" data-es="published">${p.status==="published"?"更新上架":"上架發布"}</button>${p.status==="published"?'<button type="button" class="pill" data-es="draft">改回草稿</button>':""}${p.id?'<button type="button" class="pill" data-es="del">刪除文章</button>':""}<button type="button" class="pill" data-es="back">回列表</button>`;
+  const on=p.status==="published";$("edPub").textContent=on?"更新上架":"發布";
+  $("edBtns").innerHTML=(on?'<button type="button" class="pill" data-es="draft">改回草稿</button>':"")+(p.id?'<button type="button" class="pill" data-es="del">刪除文章</button>':"");
 }
 function postEditorOpen(p){
-  p=p||{};EDP=p;const box=$("anNew");
+  ED_ON=false;clearTimeout(ED_T);clearTimeout(ED_LT);p={...(p||{})};EDP=p;EDR=null;EDSEL=null;const box=$("anNew");
   const tops=PCATS.filter(c=>!c.parent);
-  box.innerHTML=`<h3 class="adm-h">${p.id?"編輯文章":"新增文章"}</h3>
-  <div class="ed2">
+  box.innerHTML=`<div class="ed2">
+    <div class="ed2-head">
+      <div class="ed2-bar"><button type="button" class="ed2-back" data-es="back">← 回列表</button><span class="ed2-stat" id="edStat" aria-live="polite"></span><button type="button" class="ed2-act" data-es="preview">預覽</button><button type="button" class="ed2-act go" id="edPub" data-es="published"></button></div>
+      <div class="ed2-tb" id="edTB" role="toolbar" aria-label="文字格式"><button type="button" data-ec="h2">標題</button><button type="button" data-ec="h3">副標</button><button type="button" class="more" data-ec="p">內文</button><button type="button" data-ec="blockquote">引言</button><i class="d"></i><button type="button" data-ec="bold" aria-label="粗體"><b>B</b></button><button type="button" class="more" data-ec="italic" aria-label="斜體"><i>I</i></button><button type="button" class="more" data-ec="underline" aria-label="底線"><u>U</u></button><i class="d"></i><button type="button" class="more" data-ec="ul">點列</button><button type="button" class="more" data-ec="ol">編號</button><button type="button" class="more" data-ec="link">連結</button><i class="d"></i><button type="button" data-ec="img">圖片</button><button type="button" class="more" data-ec="hr">分隔線</button><button type="button" class="m-only" data-ec="more" aria-label="更多工具" aria-expanded="false">⋯</button></div>
+    </div>
+    <p id="edMsg" class="adm-msg" aria-live="polite"></p>
+    <div class="ed2-old" id="edOld" hidden></div>
     <div class="ed2-main">
       <textarea id="edT" class="ed2-title" rows="1" maxlength="120" placeholder="文章標題">${escH(p.title||"")}</textarea>
       <div class="ed2-imginfo" id="edInfo" hidden><label>照片簡述（給搜尋與螢幕閱讀器用，不會顯示）<input id="edAlt" maxlength="200"></label><label>圖說（照片下方顯示，可不填；併排時整排共用一個）<input id="edCap" maxlength="200"></label></div>
       <div class="ed2-body" id="edB" contenteditable="true" spellcheck="false" aria-label="文章內文"></div>
       <button type="button" class="ed2-del" id="edDel" hidden>刪除</button>
       <div class="ed2-size" id="edSize" hidden><button type="button" id="edPair" class="ed2-txt">併排</button><button type="button" id="edUnpair" class="ed2-txt">拆開</button></div><div class="ed2-grip" id="edGrip" aria-label="拖曳調整圖片大小" role="slider"></div>
-      <button type="button" class="ed2-plus" id="edPlus" hidden aria-label="加入內容">+</button>
-      <div class="ed2-pm" id="edPM" hidden><button type="button" data-eplus="img">圖片</button><button type="button" data-eplus="hr">分隔線（· · ·）</button></div>
-      <div class="ed2-tb" id="edTB" hidden role="toolbar" aria-label="文字格式"><button type="button" class="ed2-tbar" id="edTL" aria-label="往左捲動">‹</button><div class="ed2-tbs" id="edTS"><button type="button" data-ec="h2">標題</button><button type="button" data-ec="h3">副標</button><button type="button" data-ec="p">內文</button><button type="button" data-ec="blockquote">引言</button><button type="button" data-ec="bold"><b>B</b></button><button type="button" data-ec="italic"><i>I</i></button><button type="button" data-ec="underline"><u>U</u></button><button type="button" data-ec="ul">點列</button><button type="button" data-ec="ol">編號</button><button type="button" data-ec="link">連結</button></div><button type="button" class="ed2-tbar" id="edTR" aria-label="往右捲動">›</button></div>
-      <p class="pe-hint">選取文字會出現格式工具。在空白行按「＋」可加入圖片。</p>
     </div>
     <aside class="ed2-side is-closed"><button type="button" class="ed2-stog" id="edSTog" aria-expanded="false"><span>文章設定（分類、封面、摘要、SEO）</span><i class="ed2-sico" aria-hidden="true"></i></button>
       <label>分類<select id="edCat"><option value="">未分類</option>${tops.map(c=>`<option value="${escH(c.name)}"${c.name===p.cat?" selected":""}>${escH(c.name)}</option>`).join("")}</select></label>
@@ -810,13 +814,12 @@ function postEditorOpen(p){
         <label>SEO 標題<input id="edSt" maxlength="70" value="${escH(p.seoTitle||"")}"></label>
         <label>SEO 描述<textarea id="edSd" rows="2" maxlength="180">${escH(p.seoDesc||"")}</textarea></label></details>
       <div class="pe-btns" id="edBtns"></div>
-      <p id="edMsg" class="adm-msg" aria-live="polite"></p>
     </aside>
   </div>`;
   $("edB").innerHTML=sanitizeBody(bodyIsHtml(p.body)?p.body:legacyToHtml(p.body));
   edCatFill(p.cat||"");
   edSubFill(p.sub||"");
-  $("edSTog").onclick=()=>{const a=$("edSTog").closest(".ed2-side");const closed=a.classList.toggle("is-closed");$("edSTog").setAttribute("aria-expanded",String(!closed))};
+  $("edSTog").onclick=()=>edSideOpen($("edSTog").closest(".ed2-side").classList.contains("is-closed"));
   $("edCatD").addEventListener("toggle",()=>{if($("edCatD").open)catPanel("edCatBox",edRefreshSel)});
   edBtns(p);
   const t=$("edT");const fit=()=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};t.addEventListener("input",fit);fit();
@@ -826,22 +829,31 @@ function postEditorOpen(p){
   G.addEventListener("pointerdown",e=>{if(!EDSEL||EDSEL.tagName!=="IMG")return;e.preventDefault();GD={im:EDSEL,x:e.clientX,w:EDSEL.getBoundingClientRect().width,base:$("edB").clientWidth||1};try{G.setPointerCapture(e.pointerId)}catch(_){}});
   G.addEventListener("pointermove",e=>{if(!GD)return;const dx=e.clientX-GD.x;const pct=Math.min(100,Math.max(10,Math.round((GD.w+dx)/GD.base*100)));GD.im.style.width=pct===100?"":pct+"%";const r=GD.im.getBoundingClientRect(),pr=$("edB").parentElement.getBoundingClientRect();edSizeShow(GD.im,r,pr)});
   const GEND=()=>{GD=null};G.addEventListener("pointerup",GEND);G.addEventListener("pointercancel",GEND);$("edUnpair").onclick=edUnpair;
-  $("edB").addEventListener("keyup",edPlace);$("edB").addEventListener("click",edPlace);$("edB").addEventListener("input",edPlace);
+  try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(e){}
+  $("edB").addEventListener("input",e=>{if(e.isComposing)$("edB").classList.remove("is-empty");else edNorm()});
+  $("edB").addEventListener("compositionend",()=>setTimeout(edNorm,0));
+  $("edB").addEventListener("keydown",edKey);
   $("edB").addEventListener("paste",async e=>{
     const cd=e.clipboardData;if(!cd)return;
     const files=[...cd.files].filter(f=>/^image\//.test(f.type));
-    if(files.length){e.preventDefault();for(const f of files){const url=await edUpload(f,"posts/images",$("edMsg"));if(url)edImgInsert(url)}edPlace();return}
-    if(/<img[\s>]/i.test(cd.getData("text/html")||"")){e.preventDefault();document.execCommand("insertText",false,cd.getData("text/plain")||"");$("edMsg").textContent="從網頁複製的圖片無法保留，請用「＋」的「圖片」上傳。"}
+    if(files.length){e.preventDefault();for(const f of files){const url=await edUpload(f,"posts/images",$("edMsg"));if(url)edImgInsert(url)}return}
+    if(/<img[\s>]/i.test(cd.getData("text/html")||"")){e.preventDefault();document.execCommand("insertText",false,cd.getData("text/plain")||"");$("edMsg").textContent="從網頁複製的圖片無法保留，請用工具列的「圖片」上傳。"}
   });
-  $("edTB").addEventListener("mousedown",e=>{const b=e.target.closest("[data-ec]");if(!b)return;e.preventDefault();edFmt(b.dataset.ec)});
-  $("edTB").addEventListener("mousedown",e=>{const a=e.target.closest(".ed2-tbar");if(!a)return;e.preventDefault();$("edTS").scrollBy({left:a.id==="edTL"?-140:140,behavior:"smooth"})});
-  $("edPlus").onclick=()=>{$("edPM").hidden=!$("edPM").hidden};
-  $("edPM").onclick=e=>{const b=e.target.closest("[data-eplus]");if(!b)return;$("edPM").hidden=true;if(b.dataset.eplus==="hr"){edHrInsert();return}edPickImage(async f=>{const url=await edUpload(f,"posts/images",$("edMsg"));if(url)edImgInsert(url)})};
+  /* mousedown 不搶走游標，按工具時文字選取才不會消失 */
+  $("edTB").addEventListener("mousedown",e=>e.preventDefault());
+  $("edTB").addEventListener("click",e=>{const b=e.target.closest("[data-ec]");if(b)edFmt(b.dataset.ec)});
   $("edCovF").onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await edUpload(f,"posts/covers",$("edMsg"));e.target.value="";if(!url)return;
-    EDP.cover=url;$("edCovP").innerHTML=`<img src="${escH(url)}" alt="">`;$("edCovX").hidden=false;$("edMsg").textContent="封面已上傳，記得按存檔。"};
+    EDP.cover=url;edCovR();edDirty()};
   $("edCovB").onclick=()=>edCovPick(false);
-  $("edCovX").onclick=()=>{EDP.cover="";$("edCovP").innerHTML="<em>尚未設定</em>";$("edCovX").hidden=true;$("edMsg").textContent="封面已移除，記得按存檔。"};
-  $("edBtns").onclick=e=>{const b=e.target.closest("[data-es]");if(b)edSave(b.dataset.es)};
+  $("edCovX").onclick=()=>{EDP.cover="";edCovR();edDirty()};
+  box.firstElementChild.onclick=e=>{const b=e.target.closest("[data-es]");if(b)edSave(b.dataset.es)};
+  edNorm();edKb();
+  /* 任何修改都算「還沒存」：內文（含圖片大小、圖說）與設定欄位 */
+  new MutationObserver(()=>{if(EDP===p)edDirty()}).observe($("edB"),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["style","alt","class","href"]});
+  const fd=e=>{if(e.target.matches("input,textarea,select")&&e.target.type!=="file"&&!e.target.closest("#edCatBox,#edInfo"))edDirty()};
+  box.firstElementChild.addEventListener("input",fd);box.firstElementChild.addEventListener("change",fd);
+  edStat(p.status==="published"?"已上架":p.id?"草稿":"");
+  ED_V=ED_S=0;setTimeout(()=>{if(EDP===p){ED_V=ED_S=0;ED_ON=true;edOldR(p)}},0);
 }
 function edSelect(e){const t=e.target,del=$("edDel");
   if(t.tagName==="IMG"||t.tagName==="HR"){EDSEL=t;const r=t.getBoundingClientRect(),pr=$("edB").parentElement.getBoundingClientRect();del.style.top=Math.max(0,r.top-pr.top-38)+"px";del.style.left=Math.max(0,r.right-pr.left-64)+"px";del.hidden=false;edSizeShow(t,r,pr);if(t.tagName==="IMG")infoShow(t)}
@@ -863,45 +875,89 @@ function edPair(){const im=EDSEL;if(!im||im.tagName!=="IMG")return;const exist=i
   if(!exist){blk.replaceWith(box);im.classList.remove("ial","iar");box.appendChild(im)}
   im2.classList.remove("ial","iar");box.appendChild(im2);
   if(p2&&p2!==$("edB")&&p2!==box&&p2.parentNode&&!p2.querySelector("img,figure")&&!p2.textContent.trim())p2.remove();
-  $("edSize").hidden=true;$("edInfo").hidden=true;EDSEL=null;$("edDel").hidden=true;$("edMsg").textContent="已併排，記得按存檔。"}
+  $("edSize").hidden=true;$("edInfo").hidden=true;EDSEL=null;$("edDel").hidden=true;$("edMsg").textContent="已併排。"}
 function edUnpair(){const im=EDSEL;const box=im&&im.closest?im.closest(".ed-pair"):null;if(!box)return;const outs=[...box.children].map(c=>{if(c.tagName==="FIGURE")return c;const p=document.createElement("p");if(c.tagName==="FIGCAPTION"){p.textContent=c.textContent;return p}p.appendChild(c);return p});box.replaceWith(...outs);
-  $("edSize").hidden=true;$("edInfo").hidden=true;EDSEL=null;$("edDel").hidden=true;$("edMsg").textContent="已拆開，記得按存檔。"}
+  $("edSize").hidden=true;$("edInfo").hidden=true;EDSEL=null;$("edDel").hidden=true;$("edMsg").textContent="已拆開。"}
 function openPreview(){
   const sub=$("edSub").value,cats=[$("edCat").value,sub&&sub!=="無"?sub:""].filter(Boolean).join("・");
   const cover=EDP&&EDP.cover&&ED_IMG.test(EDP.cover)?`<img class="blg-cover" src="${escH(EDP.cover)}" alt="">`:"";
   $("admPvBody").innerHTML=`<div class="pv-cat2"><span>${escH(cats||"未分類")}</span><span>${escH(fmtD(Date.now()))}</span></div><h1 class="pv-t2">${escH($("edT").value||"（未填標題）")}</h1><hr class="pv-rule2"><div class="blg-body">${sanitizeBody($("edB").innerHTML)}</div>`;
   $("admPv").hidden=false;
 }
+/* ---------- 工具列：游標所在的段落、套用格式 ---------- */
+const ED_CMD={bold:"bold",italic:"italic",underline:"underline",ul:"insertUnorderedList",ol:"insertOrderedList"};
+let EDR=null;
+function edCaret(el,end){const r=document.createRange();r.selectNodeContents(el);r.collapse(!end);const s=getSelection();s.removeAllRanges();s.addRange(r);EDR=r.cloneRange()}
+function edTop(n){const B=$("edB");while(n&&n.parentNode!==B)n=n.parentNode;return n||null}
+function edBlocks(){const s=getSelection(),B=$("edB");if(!s.rangeCount||!B.contains(s.anchorNode)||s.anchorNode===B)return[];const r=s.getRangeAt(0);
+  return [...B.children].filter(x=>r.collapsed?x.contains(r.startContainer):r.intersectsNode(x)&&!(r.endOffset===0&&(r.endContainer===x||x.contains(r.endContainer)&&edAtStart(x,r.endContainer))&&!x.contains(r.startContainer)))}
+function edAtStart(x,n){while(n!==x){if(n.previousSibling)return false;n=n.parentNode}return true}
+/* 沒有包在段落裡的文字包成 <p>；全部刪光時留一個空段落 */
+function edNorm(){
+  const B=$("edB");if(!B)return;
+  const s=getSelection(),had=s.rangeCount&&B.contains(s.anchorNode),an=s.anchorNode,ao=s.anchorOffset;let p=null,chg=false;
+  [...B.childNodes].forEach(n=>{
+    const inl=n.nodeType===3||(n.nodeType===1&&/^(A|B|I|U|STRONG|EM|SPAN|BR|FONT|CODE)$/.test(n.tagName));
+    if(!inl){p=null;return}
+    if(n.nodeType===3&&!n.nodeValue.trim()&&!p){n.remove();return}
+    if(!p){p=document.createElement("p");n.before(p)}p.appendChild(n);chg=true});
+  /* 清單不能包在段落裡，拆出來（不然存檔再打開會多空行） */
+  [...B.querySelectorAll(":scope>p>ul,:scope>p>ol")].forEach(l=>{const w=l.parentNode,q=[s.anchorNode,s.anchorOffset,s.focusNode,s.focusOffset];w.replaceWith(...w.childNodes);if(q[0]&&l.contains(q[0])&&l.contains(q[2]))s.setBaseAndExtent(...q)});
+  if(!B.firstChild){p=document.createElement("p");p.innerHTML="<br>";B.appendChild(p);if(had)edCaret(p)}
+  else if(chg&&had){if(an===B)edCaret(B.children[Math.min(ao,B.children.length-1)]||B.lastElementChild,true);else if(B.contains(an))s.collapse(an,ao)}
+  edEmpty();
+}
+function edEmpty(){const B=$("edB");B.classList.toggle("is-empty",B.children.length===1&&B.firstElementChild.tagName==="P"&&!B.textContent&&!B.querySelector("img"))}
 function edSelChange(){
   const tb=$("edTB"),B=$("edB");if(!tb||!B)return;
-  const sel=window.getSelection();
-  if(!sel||!sel.rangeCount||sel.isCollapsed||!B.contains(sel.anchorNode)){tb.hidden=true;return}
-  tb.hidden=false;
-  const r=sel.getRangeAt(0).getBoundingClientRect();
-  const vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,vt=vv?vv.offsetTop:0;
-  const w=tb.offsetWidth,h=tb.offsetHeight;
-  /* 工具列放在選取文字那一排的下方；下方放不下才放到上方 */
-  let top=r.bottom+10;if(top+h>vt+vh-8)top=Math.max(8+vt,r.top-h-10);
-  tb.style.top=Math.round(top)+"px";
-  tb.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-w-8,r.left)))+"px";
+  const s=getSelection(),inB=!!s.rangeCount&&B.contains(s.anchorNode);
+  if(inB)EDR=s.getRangeAt(0).cloneRange();
+  const t=inB?edTop(s.anchorNode):null;
+  tb.querySelectorAll("[data-ec]").forEach(b=>{const c=b.dataset.ec;if(c==="more")return;
+    const on=!!t&&(ED_CMD[c]?document.queryCommandState(ED_CMD[c]):c==="link"?!!(s.anchorNode.parentElement&&s.anchorNode.parentElement.closest("#edB a")):t.tagName.toLowerCase()===(c==="p"&&t.tagName==="DIV"?"div":c));
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
 }
+/* 手機：鍵盤打開時，工具列貼在鍵盤上方 */
+function edKb(){const tb=$("edTB"),vv=window.visualViewport;if(!tb||!vv)return;const k=Math.max(0,Math.round(window.innerHeight-vv.offsetTop-vv.height)),on=k>80&&vv.scale<1.05;tb.style.bottom=on?k+"px":"";tb.classList.toggle("kb",on)}
+function edFocus(){const B=$("edB"),s=getSelection();if(s.rangeCount&&B.contains(s.anchorNode)&&s.anchorNode!==B)return;
+  const r=EDR&&B.contains(EDR.startContainer)&&EDR.startContainer!==B?EDR:null;B.focus();if(r){s.removeAllRanges();s.addRange(r)}else edCaret(B.lastElementChild||B,true)}
 function edFmt(c){
-  if(c==="bold")document.execCommand("bold");
-  else if(c==="italic")document.execCommand("italic");
-  else if(c==="underline")document.execCommand("underline");
-  else if(c==="ul")document.execCommand("insertUnorderedList");
-  else if(c==="ol")document.execCommand("insertOrderedList");
-  else if(c==="link"){const sel=window.getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return;const rg=sel.getRangeAt(0).cloneRange();const u=(prompt("輸入網址（需以 https:// 開頭）")||"").trim();if(!u)return;if(!/^https?:\/\//i.test(u)){$("edMsg").textContent="網址要以 https:// 開頭。";return}sel.removeAllRanges();sel.addRange(rg);document.execCommand("createLink",false,u)}
-  else document.execCommand("formatBlock",false,"<"+c+">");
+  if(c==="more"){const tb=$("edTB"),o=tb.classList.toggle("open");tb.querySelector("[data-ec=more]").setAttribute("aria-expanded",String(o));return}
+  edNorm();edFocus();
+  if(c==="img"){const at=edTop(getSelection().anchorNode);edPickImage(async f=>{const url=await edUpload(f,"posts/images",$("edMsg"));if(url)edImgInsert(url,at)});return}
+  if(c==="hr"){edInsert(document.createElement("hr"));return}
+  if(c==="link"){edLink();return}
+  if(ED_CMD[c]){document.execCommand(ED_CMD[c]);edNorm();edSelChange();return}
+  /* 段落格式：再按一次變回內文 */
+  let bl=edBlocks();if(!bl.length)return;
+  const is=b=>b.tagName==="DIV"?"p":b.tagName.toLowerCase();
+  const to=c!=="p"&&bl.every(b=>is(b)===c)?"p":c;
+  if(bl.some(b=>/^[UO]L$/.test(b.tagName))){["insertUnorderedList","insertOrderedList"].forEach(k=>{if(document.queryCommandState(k))document.execCommand(k)});edNorm();bl=edBlocks()}
+  document.execCommand("formatBlock",false,"<"+to+">");
+  edBlocks().forEach(b=>{if(!/^(P|DIV|H2|H3|BLOCKQUOTE)$/.test(b.tagName)||b.classList.contains("ed-pair")||b.querySelector("img"))return;
+    if(is(b)===to&&!b.querySelector("p,div,h2,h3,blockquote"))return;
+    /* 瀏覽器沒有換成功時自己換 */
+    const s=getSelection(),a=[s.anchorNode,s.anchorOffset,s.focusNode,s.focusOffset],n=document.createElement(to);
+    b.querySelectorAll("p,div,h2,h3,blockquote").forEach(x=>{if(x.nextSibling)x.after(document.createElement("br"));x.replaceWith(...x.childNodes)});
+    while(b.firstChild)n.appendChild(b.firstChild);b.replaceWith(n);
+    if(n.contains(a[0])&&n.contains(a[2]))s.setBaseAndExtent(...a);else edCaret(n,true)});
+  edNorm();edSelChange();
 }
-function edPlace(){
-  const B=$("edB"),plus=$("edPlus"),pm=$("edPM");const sel=window.getSelection();
-  if(!sel||!sel.rangeCount||!B.contains(sel.anchorNode)){plus.hidden=true;pm.hidden=true;return}
-  const n=sel.anchorNode;const blk=n.nodeType===1?n:n.parentElement;
-  const empty=blk&&blk!==B&&B.contains(blk)&&blk.textContent.trim()===""&&!blk.querySelector("img");
-  if(!empty){plus.hidden=true;pm.hidden=true;return}
-  const r=blk.getBoundingClientRect(),pr=B.parentElement.getBoundingClientRect();
-  plus.style.top=(r.top-pr.top+4)+"px";pm.style.top=(r.top-pr.top+38)+"px";plus.hidden=false;
+function edLink(){
+  const s=getSelection(),a=s.anchorNode.parentElement&&s.anchorNode.parentElement.closest("#edB a");
+  if(s.isCollapsed&&!a){$("edMsg").textContent="請先選取要加連結的文字，再按「連結」。";return}
+  if(a&&s.isCollapsed){const r=document.createRange();r.selectNodeContents(a);s.removeAllRanges();s.addRange(r)}
+  const rg=s.getRangeAt(0).cloneRange(),v=prompt("貼上網址（https:// 開頭；清空就是移除連結）",a?a.getAttribute("href"):"");
+  if(v===null)return;const u=v.trim();$("edB").focus();s.removeAllRanges();s.addRange(rg);
+  if(!u){if(a)document.execCommand("unlink");return}
+  if(!/^https?:\/\//i.test(u)){$("edMsg").textContent="網址要以 https:// 開頭。";return}
+  $("edMsg").textContent="";document.execCommand("createLink",false,u);
+}
+/* 在標題或引言按 Enter：空的引言變回內文，才能離開引言 */
+function edKey(e){
+  if(e.key!=="Enter"||e.shiftKey||e.isComposing||e.keyCode===229)return;
+  const t=edTop(getSelection().anchorNode);
+  if(t&&/^(BLOCKQUOTE|H2|H3)$/.test(t.tagName)&&!t.textContent.trim()&&!t.querySelector("img")){e.preventDefault();const p=document.createElement("p");p.innerHTML="<br>";t.replaceWith(p);edCaret(p)}
 }
 function edPickImage(cb){const f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=()=>{if(f.files&&f.files[0])cb(f.files[0])};f.click()}
 async function edUpload(file,folder,msgEl){
@@ -911,25 +967,16 @@ async function edUpload(file,folder,msgEl){
   try{const url=await Promise.race([FB.upload(file,folder),new Promise((_,rj)=>setTimeout(()=>rj(new Error("timeout")),20000))]);msgEl.textContent="";return url}
   catch(e){msgEl.textContent=e&&e.message==="timeout"?"上傳逾時：請確認 Storage 已在控制台開通，並已發布 storage.rules。":"上傳失敗：請確認 Storage 已開通並已發布 storage.rules。";return null}
 }
-function edHrInsert(){
-  const B=$("edB"),sel=window.getSelection();
-  let blk=sel&&sel.rangeCount&&B.contains(sel.anchorNode)?sel.anchorNode:null;
-  if(blk&&blk.nodeType===3)blk=blk.parentElement;
-  const hr=document.createElement("hr");
-  if(blk&&blk!==B&&B.contains(blk)){if(blk.textContent.trim()===""&&!blk.querySelector("img"))blk.replaceWith(hr);else blk.after(hr)}else B.appendChild(hr);
-  const nx=document.createElement("p");nx.innerHTML="<br>";hr.after(nx);
-  const rg=document.createRange();rg.setStart(nx,0);rg.collapse(true);const s=window.getSelection();s.removeAllRanges();s.addRange(rg);
+/* 把圖片或分隔線放到游標那一段的後面（空白段落就直接取代），後面留一個空段落繼續寫 */
+function edInsert(el,at){
+  const B=$("edB");let t=at&&at.parentNode===B?at:edTop(getSelection().anchorNode);
+  if(!t)t=B.lastElementChild;
+  if(t&&/^(P|DIV)$/.test(t.tagName)&&!t.textContent.trim()&&!t.querySelector("img"))t.replaceWith(el);else if(t)t.after(el);else B.appendChild(el);
+  let nx=el.nextElementSibling;
+  if(!nx||nx.tagName!=="P"||nx.textContent.trim()||nx.querySelector("img")){nx=document.createElement("p");nx.innerHTML="<br>";el.after(nx)}
+  edCaret(nx);edEmpty();
 }
-function edImgInsert(url){
-  const B=$("edB"),sel=window.getSelection();
-  const img=document.createElement("img");img.src=url;img.alt="";
-  let blk=sel&&sel.rangeCount&&B.contains(sel.anchorNode)?sel.anchorNode:null;
-  if(blk&&blk.nodeType===3)blk=blk.parentElement;
-  const wrap=document.createElement("p");wrap.appendChild(img);
-  if(blk&&blk!==B&&B.contains(blk)){if(blk.textContent.trim()===""&&!blk.querySelector("img"))blk.replaceWith(wrap);else blk.after(wrap)}else B.appendChild(wrap);
-  const nx=document.createElement("p");nx.innerHTML="<br>";wrap.after(nx);
-  const rg=document.createRange();rg.setStart(nx,0);rg.collapse(true);const s=window.getSelection();s.removeAllRanges();s.addRange(rg);
-}
+function edImgInsert(url,at){const p=document.createElement("p"),im=document.createElement("img");im.src=url;im.alt="";p.appendChild(im);edInsert(p,at)}
 function makeSlug(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function edCovPick(force){
   const box=$("edCovPick");const imgs=[...$("edB").querySelectorAll("img")].map(i=>i.getAttribute("src")).filter(x=>ED_IMG.test(x||""));
@@ -938,27 +985,91 @@ function edCovPick(force){
   box.innerHTML=`<p class="ed2-covhint">${force?"發布前請點一張內文圖片當封面：":"點一張內文圖片當封面："}</p><div class="ed2-covgrid">${imgs.map((x,i)=>`<button type="button" class="ed2-covitem${x===EDP.cover?" on":""}" data-cp="${i}"><img src="${escH(x)}" alt=""></button>`).join("")}</div>${force?'<button type="button" class="pill" id="edNoCov">不設封面，直接發布</button>':""}`;
   box.onclick=e=>{
     const b=e.target.closest("[data-cp]");
-    if(b){EDP.cover=imgs[+b.dataset.cp];$("edCovP").innerHTML=`<img src="${escH(EDP.cover)}" alt="">`;$("edCovX").hidden=false;box.hidden=true;box.innerHTML="";
-      if(force)edSave("published",true);else $("edMsg").textContent="已設為封面，記得按上架或存檔。";return}
+    if(b){EDP.cover=imgs[+b.dataset.cp];edCovR();edDirty();box.hidden=true;box.innerHTML="";
+      if(force)edSave("published",true);return}
     if(e.target.closest("#edNoCov")){box.hidden=true;box.innerHTML="";edSave("published",true)}
   };
 }
-async function edSave(a,skipCov){
-  const msg=$("edMsg");
-  if(a==="back"){admGo("list");return}
-  if(a==="del"){if(!EDP||!EDP.id)return;if(!confirm("確定要刪除這篇文章嗎？刪除後無法復原。"))return;
-    try{await FB.postDel(EDP.id);admGo("list")}catch(e){msg.textContent="刪除失敗，請稍後再試。"}return}
-  const title=$("edT").value.trim();
-  if(!title){msg.textContent="請先填寫標題。";return}
-  if(a==="preview"){openPreview();return}
-  const status=a==="draft"?"draft":"published";
-  if(status==="published"&&!EDP.cover&&!skipCov&&$("edB").querySelector("img")){edCovPick(true);msg.textContent="";return}
-  const data={title,slug:EDP.slug||makeSlug(),cat:$("edCat").value,sub:$("edSub").value,summary:$("edSum").value.trim(),cover:EDP.cover||"",body:sanitizeBody($("edB").innerHTML),seoTitle:$("edSt").value.trim(),seoDesc:$("edSd").value.trim(),status,publishedAt:EDP.publishedAt||(status==="published"?Date.now():null)};
-  msg.textContent="儲存中…";
-  try{const id=await FB.postSave(EDP.id||null,data);EDP={...EDP,...data,id};edBtns(EDP);
-    msg.textContent=status==="draft"?"已存成草稿 ✓":"已上架發布 ✓"}
-  catch(e){msg.textContent="儲存失敗，請稍後再試。"}
+/* ---------- 存檔 ----------
+   草稿：停筆 2.5 秒自動存到網站（仍是草稿，讀者看不到）。
+   已上架的文章：不自動更新網站，只留底在這台裝置，按「更新上架」才公開。 */
+var ED_ON=false;let ED_V=0,ED_S=0,ED_T=0,ED_LT=0,ED_Q=Promise.resolve();
+const edKeyOf=p=>"cuicui-ed:"+(p.id||"new");
+const edStat=t=>{const s=$("edStat");if(s)s.textContent=t};
+const edOff=()=>ED_ON&&ED_V!==ED_S;
+function edData(p){if(!p.slug)p.slug=makeSlug();
+  return{title:$("edT").value.trim(),slug:p.slug,cat:$("edCat").value,sub:$("edSub").value,summary:$("edSum").value.trim(),cover:p.cover||"",body:sanitizeBody($("edB").innerHTML),seoTitle:$("edSt").value.trim(),seoDesc:$("edSd").value.trim()}}
+function edLocal(){clearTimeout(ED_LT);if(!edOff())return;try{localStorage.setItem(edKeyOf(EDP),JSON.stringify({t:Date.now(),d:edData(EDP)}))}catch(e){}}
+function edLocalDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function edDirty(){
+  if(!ED_ON)return;ED_V++;clearTimeout(ED_LT);ED_LT=setTimeout(edLocal,400);clearTimeout(ED_T);
+  if(EDP.status==="published"){edStat("有修改，還沒更新到網站");return}
+  edStat("編輯中…");ED_T=setTimeout(edAuto,2500);
 }
+function edAuto(){
+  clearTimeout(ED_T);if(!edOff()||EDP.status==="published")return ED_Q;
+  if(!EDP.id&&!$("edT").value.trim()&&!$("edB").textContent.trim()&&!$("edB").querySelector("img"))return ED_Q;
+  return edPut("draft",true);
+}
+/* 存檔一個接一個做，避免同一篇新文章存成兩篇 */
+function edPut(status,auto){
+  const p=EDP,v=ED_V,d=edData(p);
+  const job=ED_Q.then(async()=>{
+    if(p.gone||(auto&&p.status==="published"))return false;
+    const mine=()=>ED_ON&&EDP===p,k0=edKeyOf(p);
+    if(mine())edStat("儲存中…");
+    const slow=setTimeout(()=>{if(mine())edStat("網路較慢，內容先留在這台裝置")},8000);
+    try{
+      const data={...d,status,publishedAt:p.publishedAt||(status==="published"?Date.now():null)};
+      const id=await FB.postSave(p.id||null,data);
+      Object.assign(p,{id,status,publishedAt:data.publishedAt});
+      if(mine()){
+        ED_S=Math.max(ED_S,v);edBtns(p);
+        if(k0!==edKeyOf(p))edLocalDel(k0);
+        if(ED_V===ED_S){edLocalDel(edKeyOf(p));edStat(status==="published"?"已更新到網站 ✓":"已自動存成草稿 ✓")}
+        else if(status==="published")edStat("有修改，還沒更新到網站");else if(!auto){clearTimeout(ED_T);ED_T=setTimeout(edAuto,2500)}
+      }else if(k0)edLocalDel(k0);
+      return true;
+    }catch(e){if(mine())edStat("存檔失敗，內容先留在這台裝置");return false}
+    finally{clearTimeout(slow)}
+  });
+  ED_Q=job.catch(()=>{});return job;
+}
+/* 離開編輯器：草稿先存好；已上架的文章留底在這台裝置 */
+function edQuit(){if(!ED_ON)return;edLocal();edAuto();clearTimeout(ED_T);ED_ON=false}
+function edLeave(){
+  if(edOff()&&EDP.status==="published"&&!confirm("這篇文章有修改，還沒更新到網站。確定要離開嗎？\n\n內容會留在這台裝置，下次打開這篇可以拿回來。"))return false;
+  edQuit();return true;
+}
+addEventListener("beforeunload",e=>{if(!edOff())return;edLocal();e.preventDefault();e.returnValue=""});
+/* 上次沒存到網站的內容：問要不要拿回來 */
+function edOldR(p){
+  let o=null;const k=edKeyOf(p);try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+  if(!o||!o.d)return;const z=$("edOld");z.hidden=false;
+  z.innerHTML=`<span>這台裝置有一份還沒存到網站的內容（${escH(new Date(o.t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}))}）</span><button type="button" class="pill" data-old="1">拿回來</button><button type="button" class="pill" data-old="0">不用了</button>`;
+  z.onclick=e=>{const b=e.target.closest("[data-old]");if(!b)return;z.hidden=true;
+    if(b.dataset.old==="0"){if(!edOff())edLocalDel(k);return}
+    const d=o.d;$("edT").value=d.title||"";$("edT").dispatchEvent(new Event("input"));$("edB").innerHTML=sanitizeBody(d.body);edNorm();
+    edCatFill(d.cat||"");edSubFill(d.sub||"");$("edSum").value=d.summary||"";$("edSt").value=d.seoTitle||"";$("edSd").value=d.seoDesc||"";EDP.cover=d.cover||"";edCovR();edDirty()};
+}
+function edCovR(){const c=EDP.cover,ok=c&&ED_IMG.test(c);$("edCovP").innerHTML=ok?`<img src="${escH(c)}" alt="">`:"<em>尚未設定</em>";$("edCovX").hidden=!ok}
+async function edSave(a,skipCov){
+  const msg=$("edMsg");msg.textContent="";
+  if(a==="back"){admGo("list");return}
+  if(a==="preview"){openPreview();return}
+  if(a==="del"){if(!EDP.id)return;if(!confirm("確定要刪除這篇文章嗎？刪除後無法復原。"))return;
+    const p=EDP;clearTimeout(ED_T);clearTimeout(ED_LT);await ED_Q;
+    try{await FB.postDel(p.id);p.gone=true;edLocalDel(edKeyOf(p));ED_ON=false;admGo("list")}catch(e){msg.textContent="刪除失敗，請稍後再試。"}return}
+  if(a==="published"){
+    if(!$("edT").value.trim()){msg.textContent="請先填寫標題，再發布。";$("edT").focus();return}
+    if(!EDP.cover&&!skipCov&&$("edB").querySelector("img")){edSideOpen(true);edCovPick(true);$("edCovPick").scrollIntoView({block:"center"});return}
+  }
+  clearTimeout(ED_T);const btn=$("edPub");btn.disabled=true;
+  const was=EDP.status,ok=await edPut(a==="draft"?"draft":"published");
+  if($("edPub"))$("edPub").disabled=false;
+  if($("edMsg"))$("edMsg").textContent=!ok?"儲存失敗，請稍後再試。":a==="draft"?"已改回草稿，讀者看不到這篇了。":was==="published"?"已更新上架 ✓":"已發布 ✓";
+}
+function edSideOpen(o){const a=$("edSTog").closest(".ed2-side");a.classList.toggle("is-closed",!o);$("edSTog").setAttribute("aria-expanded",String(o))}
 /* 翠誌：公開列表與單篇文章 */
 function setMeta(t,d,u){document.title=t;const m=document.querySelector('meta[name="description"]');if(m)m.content=d;let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}c.href=u}
 function resetMeta(){setMeta(DEF_T,DEF_D,"https://cuicui.tw/")}
