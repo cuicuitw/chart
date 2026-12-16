@@ -1,4 +1,5 @@
 /* ===================== 翠脆的心・星盤與卡牌 ===================== */
+const QS0=location.search; // 進站時的網址參數（切換頁面會清掉，要先記下來）
 /* ---------- 可以自己改的資料 ---------- */
 // 行星：[名稱, 符號, 英文檔名]
 const P=[["太陽","☉","sun"],["月亮","☽","moon"],["水星","☿","mercury"],["金星","♀","venus"],["火星","♂","mars"],["木星","♃","jupiter"],["土星","♄","saturn"],["天王星","♅","uranus"],["海王星","♆","neptune"],["冥王星","♇","pluto"]];
@@ -642,10 +643,30 @@ function admGo(p,skip){
   document.querySelectorAll("#vAdmin [data-an]").forEach(b=>b.classList.toggle("on",b.dataset.an===p));
   const nv=document.querySelector(".adm2-nav"),tg=$("admTog");if(nv)nv.classList.remove("open");
   if(tg){const cur=document.querySelector('#vAdmin [data-an="'+p+'"]');tg.textContent=(cur?cur.textContent:"選單")+" ▾"}
-  $("anList").hidden=p!=="list";$("anNew").hidden=p!=="new";$("anMem").hidden=p!=="mem";
+  $("anList").hidden=p!=="list";$("anNew").hidden=p!=="new";$("anMem").hidden=p!=="mem";$("anSrc").hidden=p!=="src";
   $("admMsg").textContent="";
   if(skip)return;
-  if(p==="list")postListOpen();else if(p==="new")postEditorOpen(null);else admMembersOpen();
+  if(p==="list")postListOpen();else if(p==="new")postEditorOpen(null);else if(p==="src")admSrcOpen();else admMembersOpen();
+}
+/* 來源統計（只讀）：每天每個來源的次數，不含會員資料 */
+let SRC_DAYS=7;
+async function admSrcOpen(){
+  const box=$("anSrc"),n=SRC_DAYS,keys=Object.keys(SRCN);
+  box.innerHTML=`<h2>來源統計</h2><div class="adm-filters"><label>期間<select id="srcDays">${[7,30,90].map(d=>`<option value="${d}"${d==n?" selected":""}>最近 ${d} 天</option>`).join("")}</select></label></div><div id="srcOut"><p class="adm-sum">讀取中…</p></div>`;
+  $("srcDays").onchange=e=>{SRC_DAYS=+e.target.value;admSrcOpen()};
+  let list;try{list=await FB.srcList(dayTW(2*n-1),dayTW())}catch(e){if(n===SRC_DAYS&&$("srcOut"))$("srcOut").innerHTML=`<p class="adm-msg">讀取失敗，請確認是用站長帳號登入，再試一次。</p>`;return}
+  if(n!==SRC_DAYS||!$("srcOut"))return;
+  const start=dayTW(n-1),zero=()=>Object.fromEntries(keys.map(k=>[k,0])),cur=zero(),prev=zero(),days={};
+  list.forEach(x=>{const m=/^src_(\d{4}-\d\d-\d\d)_([a-z]+)$/.exec(x.id);if(!m||!(m[2] in cur))return;const v=Number(x.views)||0;
+    if(m[1]>=start){cur[m[2]]+=v;(days[m[1]]=days[m[1]]||zero())[m[2]]+=v}else prev[m[2]]+=v});
+  const sum=o=>keys.reduce((a,k)=>a+o[k],0),tot=sum(cur),mx=Math.max(1,...keys.map(k=>cur[k])),num=v=>v.toLocaleString("zh-TW");
+  const rows=Object.keys(days).sort().reverse();
+  $("srcOut").innerHTML=`<div class="adm-cards"><div class="adm-card">最近 ${n} 天<b>${num(tot)}</b></div><div class="adm-card">前 ${n} 天<b>${num(sum(prev))}</b></div></div>`+
+    `<ul class="src-l">${keys.map(k=>`<li><span>${SRCN[k]}</span><i><em style="width:${cur[k]/mx*100}%"></em></i><b>${num(cur[k])}</b><small>${tot?Math.round(cur[k]/tot*100):0}%・前期 ${num(prev[k])}</small></li>`).join("")}</ul>`+
+    `<h3 class="adm-h">每天的次數</h3>`+(rows.length?`<div class="adm-tw"><table class="adm-t src-t"><thead><tr><th>日期</th>${keys.map(k=>`<th>${SRCN[k]}</th>`).join("")}<th>合計</th></tr></thead><tbody>${rows.map(d=>`<tr><td>${d}</td>${keys.map(k=>`<td>${num(days[d][k])}</td>`).join("")}<td>${num(sum(days[d]))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="adm-sum">這段期間還沒有紀錄。</p>`)+
+    `<h3 class="adm-h">貼文用的專屬連結</h3><ul class="src-k">${["ig","fb","line"].map(k=>`<li><span>${SRCN[k]}</span><code>https://cuicui.tw/?from=${k}</code><button type="button" class="pill" data-src="${k}">複製</button></li>`).join("")}</ul>`+
+    `<p class="adm-lead">這裡是開啟次數，不是人數。朋友私訊轉傳或自己輸入網址，通常會歸在「直接進入／不明」。</p>`;
+  $("srcOut").querySelectorAll("[data-src]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText("https://cuicui.tw/?from="+b.dataset.src);b.textContent="已複製"}catch(e){b.textContent="請手動複製"}setTimeout(()=>{b.textContent="複製"},2000)});
 }
 /* 會員資料（沿用原本的後台內容，只讀） */
 async function admMembersOpen(){
@@ -1045,9 +1066,26 @@ $("memList").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)retu
 $("memDelAcc").onclick=()=>{$("memCf").hidden=false};
 $("memCfNo").onclick=()=>{$("memCf").hidden=true};
 $("memCfYes").onclick=async()=>{const b=$("memCfYes");b.disabled=true;try{await FB.deleteAccount();memClose()}catch(e){mmsg("刪除失敗，請重新登入後再試一次。")}b.disabled=false;$("memCf").hidden=true};
+/* 訪客來源：專屬連結 ?from=ig|fb|line 優先，其次看上一個網站，再看 App 內建瀏覽器；只得到一個分類，不記錄完整網址 */
+const SRCN={ig:"Instagram",fb:"Facebook",line:"LINE",search:"搜尋引擎",site:"其他網站",direct:"直接進入／不明"};
+function srcOf(search,ref,ua,self){
+  const q=new URLSearchParams(search),f=(q.get("from")||q.get("utm_source")||"").toLowerCase();
+  const al={ig:"ig",instagram:"ig",fb:"fb",facebook:"fb",line:"line"};if(Object.prototype.hasOwnProperty.call(al,f))return al[f];
+  let h="";try{h=new URL(ref).hostname.toLowerCase()}catch(e){}
+  if(h&&h.replace(/^www\./,"")===String(self).replace(/^www\./,""))h="";
+  if(/(^|\.)instagram\.com$|^com\.instagram\./.test(h))return "ig";
+  if(/(^|\.)(facebook\.com|fb\.com|messenger\.com|fb\.me)$|^com\.facebook\./.test(h))return "fb";
+  if(/(^|\.)line\.me$|^jp\.naver\.line\./.test(h))return "line";
+  if(/^(www\.)?google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox$|(^|\.)(bing\.com|duckduckgo\.com|ecosia\.org|baidu\.com)$|(^|\.)search\.(yahoo\.com|yahoo\.co\.jp|brave\.com)$/.test(h))return "search";
+  if(/Instagram/.test(ua))return "ig";if(/FBAN|FBAV|FB_IAB/.test(ua))return "fb";if(/\bLine\//.test(ua))return "line";
+  return h?"site":"direct"}
+const dayTW=(off=0)=>new Date(Date.now()+8*3600e3-off*864e5).toISOString().slice(0,10);
+const VSRC=srcOf(QS0,document.referrer,navigator.userAgent,location.hostname);
+/* 讀完就把 from 從網址列拿掉，訪客複製網址轉傳時才不會被算成同一個來源 */
+try{const u=new URL(location.href);if(u.searchParams.has("from")){u.searchParams.delete("from");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}
 /* 閱覽人數不計算站長：站長登入過的裝置（登出後仍有效）、本機測試、PR 預覽網址（網址含 --） */
 const noCount=()=>{if(/^(localhost|127\.0\.0\.1)$|--/.test(location.hostname))return true;try{return localStorage.getItem("cuicui-owner")=="1"||localStorage.getItem("cuicui-admin")=="1"}catch(e){return false}};
-(()=>{let s=null;try{s=localStorage.getItem(MKEY)}catch(e){}const go=()=>fbLoad().then(()=>{if(noCount())return;try{if(sessionStorage.getItem("cuicui-visit"))return;sessionStorage.setItem("cuicui-visit","1")}catch(e){}FB.visit()}).catch(()=>{});if(s)setTimeout(go,400);else if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();
+(()=>{let s=null;try{s=localStorage.getItem(MKEY)}catch(e){}const go=()=>fbLoad().then(()=>{if(noCount())return;try{if(sessionStorage.getItem("cuicui-visit"))return;sessionStorage.setItem("cuicui-visit","1")}catch(e){}FB.visit();FB.visitSrc(dayTW(),VSRC).catch(()=>{})}).catch(()=>{});if(s)setTimeout(go,400);else if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();
 
 /* ---------- 占星筆記（未登入存在裝置；登入後存在帳號） ---------- */
 const LKN="cuicui-notes-v1",NPRE=["行星","星座","宮位","相位","自我覺察","生活觀察","其他"];

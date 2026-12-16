@@ -52,6 +52,9 @@ window.FB={
   postDel:id=>deleteDoc(doc(db,"posts",id)),
   /* 網站閱覽人數：每個瀏覽器工作階段累加一次 */
   visit:()=>{const r=doc(db,"stats","site");return updateDoc(r,{views:increment(1)}).catch(()=>setDoc(r,{views:1},{merge:true}))},
+  /* 來源統計：stats/src_日期_來源，各存一個次數，不含訪客資料；只有站長可讀 */
+  visitSrc:(day,k)=>{const r=doc(db,"stats",`src_${day}_${k}`);return updateDoc(r,{views:increment(1)}).catch(()=>setDoc(r,{views:1},{merge:true}))},
+  srcList:async(a,b)=>{const s=await getDocs(query(collection(db,"stats"),where("__name__",">=",`src_${a}`),where("__name__","<=",`src_${b}_~`)));return s.docs.map(d=>({id:d.id,views:d.data().views||0}))},
   siteViews:async()=>{const s=await getDoc(doc(db,"stats","site"));return s.exists()?(s.data().views||0):0},
   /* 後台（只讀）：權限由 Firestore 安全規則決定，非管理員會被拒絕 */
   adminLoad:async()=>{
