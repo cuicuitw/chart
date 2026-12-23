@@ -9,7 +9,7 @@ const col=()=>collection(db,"users",auth.currentUser.uid,"charts");
 const ncol=()=>collection(db,"users",auth.currentUser.uid,"notes");
 const scol=()=>collection(db,"users",auth.currentUser.uid,"savedPosts");
 const ccol=id=>collection(db,"posts",String(id),"comments");
-const pickN=n=>({cat:String(n.cat??"").slice(0,30),title:String(n.title??"").slice(0,80),body:String(n.body??"").slice(0,5000)});
+const pickN=n=>({cat:String(n.cat??"").slice(0,30),title:String(n.title??"").slice(0,80),body:String(n.body??"").slice(0,5000),...(n.cid===undefined?{}:{cid:String(n.cid||"").slice(0,40),cn:String(n.cn||"").slice(0,80)})});
 const pickP=p=>({title:String(p.title??"").slice(0,120),slug:String(p.slug??"").slice(0,80),cat:String(p.cat??"").slice(0,30),summary:String(p.summary??"").slice(0,300),body:String(p.body??"").slice(0,20000),seoTitle:String(p.seoTitle??"").slice(0,70),seoDesc:String(p.seoDesc??"").slice(0,180),cover:/^https:\/\/firebasestorage\.googleapis\.com\//.test(p.cover||"")?String(p.cover).slice(0,500):"",sub:String(p.sub??"").slice(0,30),status:p.status==="published"?"published":"draft",publishedAt:typeof p.publishedAt==="number"?p.publishedAt:null});
 const postOut=d=>{const x=d.data(),ts=v=>v&&v.toMillis?v.toMillis():(typeof v==="number"?v:0);return {id:d.id,title:x.title||"",slug:x.slug||"",cat:x.cat||"",sub:x.sub||"",cover:x.cover||"",summary:x.summary||"",body:x.body||"",seoTitle:x.seoTitle||"",seoDesc:x.seoDesc||"",status:x.status||"draft",publishedAt:ts(x.publishedAt),updated:ts(x.updated),created:ts(x.created)}};
 const pick=c=>{const o={};["nm","date","time","place","lat","lon","tz","hs","gen"].forEach(k=>o[k]=String(c[k]??"").slice(0,80));return o};
@@ -42,6 +42,8 @@ window.FB={
   upload:async(file,folder)=>{const name=String(file.name||"img").replace(/[^\w.-]/g,"_").slice(-60)||"img";const r=storageRef(storage,`${folder}/${Date.now()}-${name}`);await uploadBytes(r,file,{contentType:file.type});return getDownloadURL(r)},
   nAdd:async n=>(await addDoc(ncol(),{...pickN(n),created:serverTimestamp(),updated:serverTimestamp()})).id,
   nUpd:(id,n)=>updateDoc(doc(ncol(),id),{...pickN(n),updated:serverTimestamp()}),
+  /* 只更新筆記上的星盤名稱，不動更新時間 */
+  nName:(ids,nm)=>Promise.all(ids.map(id=>updateDoc(doc(ncol(),id),{cn:String(nm).slice(0,80)}))),
   nDel:id=>deleteDoc(doc(ncol(),id)),
   /* 文章（翠誌）：公開讀取已上架文章；寫入與讀取全部文章只限站長 */
   postsPub:async()=>{const s=await getDocs(query(collection(db,"posts"),where("status","==","published")));return s.docs.map(postOut)},
