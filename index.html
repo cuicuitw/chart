@@ -1227,10 +1227,13 @@ body.mem-on .gest{display:none!important}
 .nt-ed{display:grid;gap:10px}
 .nt-ed label{display:grid;gap:4px}
 .nt-ed label>span{font-size:13px;font-weight:900;color:var(--maroon);letter-spacing:.08em}
-.nt-ed input,.nt-ed textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--maroon2);border-radius:10px;background:#fff;padding:8px 12px;font:500 16px/1.7 var(--zh);color:var(--ink)}
-.nt-ed input{height:40px;padding:0 12px}
+.nt-ed input,.nt-ed select,.nt-ed textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--maroon2);border-radius:10px;background:#fff;padding:8px 12px;font:500 16px/1.7 var(--zh);color:var(--ink)}
+.nt-ed input,.nt-ed select{height:40px;padding:0 12px}
+.nt-chh{font-size:12.5px;color:var(--mute)}.nt-chh:empty{display:none}
+.nt-topc{margin-bottom:8px}
+.nt-cn{display:inline-block;max-width:100%;margin-left:8px;font-size:12px;font-weight:700;color:var(--brown);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .nt-ed textarea{min-height:180px;resize:vertical}
-.nt-ed input:focus,.nt-ed textarea:focus{outline:2px solid #f2a6c6;outline-offset:1px}
+.nt-ed input:focus,.nt-ed select:focus,.nt-ed textarea:focus{outline:2px solid #f2a6c6;outline-offset:1px}
 .nt-btns{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .nt-btns span{display:flex;gap:8px}
 .nt-btns .pill{height:34px;padding:0 16px;font-size:14px}
@@ -2137,10 +2140,10 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
 <section id="vPriv" aria-labelledby="pvT" hidden>
 <div class="bk pv">
 <div class="bk-top"><p class="bk-eye"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>會員與資料<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 67" aria-hidden="true"><path d="M50 0C58 31 97 28 100 31.5C97 35 58 32 50 63C42 32 3 35 0 31.5C3 28 42 31 50 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></p><h2 id="pvT">隱私權說明</h2></div>
-<p class="pv-d">最後更新：2026 年 10 月 30 日</p>
+<p class="pv-d">最後更新：2026 年 12 月 23 日</p>
 <p>「翠脆的心」網站由陳○璇經營（以下稱「本站」）。本站重視你的隱私，以下說明本站會收集哪些資料、怎麼使用，以及你可以怎麼管理自己的資料。</p>
 <h3>一、本站收集的資料</h3>
-<ol><li>不登入也能使用星盤查詢與占星卡牌。未登入時，你輸入的出生資料只在你的瀏覽器裡計算，不會傳到本站。</li><li>為了方便下次使用，本站會在你的裝置上記住最後一次的查詢與卡牌排列；未登入時寫的占星筆記也只存在你的裝置。這些資料只存在你的裝置，清除瀏覽器資料就會刪除。</li><li>使用 Google 帳號登入時，本站會取得你的名稱、電子郵件與大頭貼，用來辨識你的會員身分。你的電子郵件與名稱會存放在本站的會員資料中，供站長在會員後台查看（見第三節）。</li><li>登入後，你自行儲存的星盤資料（名稱、出生日期、時間、地點）與占星筆記（分類、標題、內文）會存放在本站的雲端資料庫，讓你在不同裝置都能看到。</li><li>查詢出生地點時，你輸入的地名會送到開放地圖服務（OpenStreetMap）查詢經緯度。</li></ol>
+<ol><li>不登入也能使用星盤查詢與占星卡牌。未登入時，你輸入的出生資料只在你的瀏覽器裡計算，不會傳到本站。</li><li>為了方便下次使用，本站會在你的裝置上記住最後一次的查詢與卡牌排列；未登入時寫的占星筆記也只存在你的裝置。這些資料只存在你的裝置，清除瀏覽器資料就會刪除。</li><li>使用 Google 帳號登入時，本站會取得你的名稱、電子郵件與大頭貼，用來辨識你的會員身分。你的電子郵件與名稱會存放在本站的會員資料中，供站長在會員後台查看（見第三節）。</li><li>登入後，你自行儲存的星盤資料（名稱、出生日期、時間、地點）與占星筆記（分類、標題、內文、所屬星盤）會存放在本站的雲端資料庫，讓你在不同裝置都能看到。</li><li>查詢出生地點時，你輸入的地名會送到開放地圖服務（OpenStreetMap）查詢經緯度。</li></ol>
 <h3>二、資料的使用方式</h3>
 <ol><li>提供星盤查詢、儲存與顯示等會員服務，並用於站長管理會員帳號與處理問題。</li><li>行銷與活動通知：本站可能以你留存的電子郵件，寄送課程、商品、諮詢服務或活動訊息。你可以隨時要求停止接收。</li><li>統計與研究：本站可能將會員資料進行統計分析（例如會員人數、使用情形、星座分布），用於改善網站與內容。對外公開時只會使用統計結果，不會揭露可辨識個人身分的資料。</li><li>合作夥伴：為提供上述行銷、統計或加值服務，本站可能與合作夥伴共同使用會員資料。合作夥伴僅能在上述目的範圍內使用，並須遵守本說明的保密規範。</li><li>本站不會出售或出租你的個人資料。除上述情形，或依法律規定、司法機關或主管機關依法要求外，不會提供給其他第三方。</li></ol>
 <h3>三、資料的保存</h3>
@@ -2369,7 +2372,7 @@ function compute(){
       const x=((pl[a].lon-pl[b].lon+540)%360)-180,s2=Math.abs(x),ds=Math.sign(x)*(pl[a].sp-pl[b].sp);
       ASP.forEach((A,k)=>{const o=s2-A[1];if(Math.abs(o)<=A[2])as.push({a,b,k,o:Math.abs(o),ap:o*ds<0})});
     }
-    ST={pl,cu,as,asc:h.ascmc[0],mc:h.ascmc[1],sel:ST?ST.sel:0,
+    ST={q:snapQ(),pl,cu,as,asc:h.ascmc[0],mc:h.ascmc[1],sel:ST?ST.sel:0,
       info:`${y}/${m}/${d} ${String(hh).padStart(2,"0")}:${String(mi).padStart(2,"0")}・${$("place").value}（世界時 ${u.toISOString().slice(0,16).replace("T"," ")}）`};
     msg(ST.info,1);render();
   }catch(e){msg(typeof e=="string"?e:"計算失敗："+(e.message||e))}
@@ -2604,10 +2607,11 @@ function swInit(root){txOrph(root);root.querySelectorAll(".sw").forEach(w=>{cons
   tr.addEventListener("scroll",()=>{if(tr.clientWidth)set(Math.round(tr.scrollLeft/tr.clientWidth))},{passive:true});
   bs.forEach((b,i)=>b.onclick=()=>tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"}));
   tr.addEventListener("mousedown",e=>{if(getComputedStyle(tr).display!="flex"||e.button)return;SWDRAG={tr,x0:e.clientX,s0:tr.scrollLeft};tr.style.scrollSnapType="none";e.preventDefault()})})}
-/* 觀察自己：每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
+/* 觀察自己：每張星盤的每組「行星＋星座＋宮位」或相位各記一份；存成筆記才會留下來 */
 const MK={};let MKK="";
-function mkBox(key,ph,o){const m=MK[key]||(MK[key]={t:""});m.o=o;
-  return `<div class="mk-w" data-mk="${key}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="回到過去的記憶，寫下你觀察到的狀態…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
+const mkQ=()=>["date","time","lat","lon"].map(k=>ST.q[k]).join("_")+"|";
+function mkBox(key,ph,o){key=mkQ()+key;const m=MK[key]||(MK[key]={t:""});m.o=o;
+  return `<div class="mk-w" data-mk="${escH(key)}"><div class="mk-p">${ph}</div><textarea class="mk-t" rows="2" maxlength="2000" aria-label="寫下你的觀察" placeholder="回到過去的記憶，寫下你觀察到的狀態…"></textarea><div class="mk-a"><button type="button" class="pill mk-s">存成筆記</button><button type="button" class="mk-g">看筆記</button><span class="mk-m" role="status"></span></div></div>`}
 function mkFill(root){root.querySelectorAll(".mk-w").forEach(w=>{const m=MK[w.dataset.mk];w.querySelector(".mk-t").value=m.t;w.querySelector(".mk-m").textContent=m.msg||""})}
 $("txC").addEventListener("input",e=>{const w=e.target.closest(".mk-w");if(!w)return;const m=MK[w.dataset.mk];m.t=e.target.value;m.msg="";w.querySelector(".mk-m").textContent=""});
 $("txC").addEventListener("click",async e=>{
@@ -2617,12 +2621,12 @@ $("txC").addEventListener("click",async e=>{
   const tail=m.o.tail,o={cat:m.o.cat,title:m.o.title,body:t+(tail?"\n\n"+tail:"")};
   b.disabled=true;
   /* 同一組再存一次＝更新原本那則（登入後編號會換，所以也用標題和內文找） */
-  try{const old=NOTES.find(n=>n.id===m.nid)||(m.body&&NOTES.find(n=>n.title===o.title&&n.body===m.body));m.nid=await nPut(old&&old.id,o);m.body=o.body;say("已存成筆記 ✓")}
+  try{const cid=chCur(),old=NOTES.find(n=>n.id===m.nid)||(m.body&&NOTES.find(n=>n.title===o.title&&n.body===m.body&&(!n.cid||n.cid===cid)));if(cid&&!(old&&old.cid)){o.cid=cid;o.cn=chName(cid)}m.nid=await nPut(old&&old.id,o);m.body=o.body;say("已存成筆記 ✓")}
   catch(er){say("儲存失敗，請稍後再試。")}
   b.disabled=false});
 /* 觀察提問可收合，換行星或下次再來都記得 */
 const ASKFK="cuicui-ask-fold";let ASKF=false;try{ASKF=!!localStorage.getItem(ASKFK)}catch(e){}
-function mkDraw(ids){const key=ids.join();if(key===MKK)return;MKK=key;
+function mkDraw(ids){const key=ids.join();if(mkQ()+key===MKK)return;MKK=mkQ()+key;
   const [p,g,h]=ids.map(x=>+x.slice(1)),A=PQ[p];
   $("txHint").innerHTML=mkBox(key,`<details class="mk-f"${ASKF?"":" open"}><summary><h3 class="mk-h">觀察主題：${A.t}</h3>${CHEV}</summary><ol><li><b>先看${P[p][0]}的關鍵字，想想你的人生</b><p>${A.o}</p></li><li><b>再用${S[g][0]}延伸</b><p>這些事，有沒有${S[g][0]}的展現方式？</p></li><li><b>最後用第 ${h+1} 宮延伸</b><p>它們會對應到這個宮位的哪個人或哪件事？</p></li></ol></details>`,{cat:"行星",title:`${P[p][0]}・${S[g][0]}・第 ${h+1} 宮`});
   $("txHint").querySelector(".mk-f").ontoggle=e=>{ASKF=!e.target.open;try{localStorage.setItem(ASKFK,ASKF?"1":"")}catch(e){}};
@@ -2968,7 +2972,7 @@ $("f").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPU
 let LASTQ=null,ME=null,MLIST=[],PEND=false,FBL=null;
 const MKEY="cuicui-signed";
 function fbLoad(){if(FBL)return FBL;if(!window.FB&&location.protocol=="file:")return Promise.reject(new Error("file"));
-  FBL=(window.FB?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="fb.js?v=97c8b4a4";sc.async=true;sc.onload=()=>{window.FB?ok():no(new Error("fb"))};sc.onerror=()=>{FBL=null;no(new Error("net"))};document.head.appendChild(sc)}))
+  FBL=(window.FB?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="fb.js?v=0d73bcc7";sc.async=true;sc.onload=()=>{window.FB?ok():no(new Error("fb"))};sc.onerror=()=>{FBL=null;no(new Error("net"))};document.head.appendChild(sc)}))
     .then(()=>{FB.onUser(u=>{ME=u;try{u?localStorage.setItem(MKEY,"1"):localStorage.removeItem(MKEY)}catch(e){}acctR();admBtnR(u);cmtSync();if(u){memLoad();if(PEND){PEND=false;saveChart()}}else{MLIST=[];memR()}notesOnUser(u)})});
   return FBL}
 const escH=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3504,7 +3508,7 @@ function memR(){$("memOut").hidden=!!ME;$("memIn").hidden=!ME;if(!ME)return;
   $("memAv").src=ME.photoURL||"";$("memAv").hidden=!ME.photoURL;$("memNm").textContent=ME.displayName||"會員";$("memEm").textContent=ME.email||"";
   const L=$("memList");if(!MLIST.length){L.innerHTML=`<li class="mem-empty">還沒有存任何星盤。排好星盤後，按「存星盤」就會出現在這裡。</li>`;return}
   L.innerHTML=MLIST.map((c,i)=>{const [y,m,d]=(c.date||"").split("-");return `<li data-i="${i}"><button type="button" class="mem-open" data-act="open"><b>${escH(c.nm||"未命名星盤")}</b><small>${y?`${+y}/${+m}/${+d}`:""} ${escH(c.time)}｜${escH(c.place)}</small></button><button type="button" class="mem-ic" data-act="ren" aria-label="改名"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button><button type="button" class="mem-ic" data-act="del" aria-label="刪除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button></li>`}).join("")}
-async function memLoad(){if(!ME)return;try{MLIST=await FB.list()}catch(e){mmsg("讀取星盤失敗，請稍後再試。")}memR();savedLoad()}
+async function memLoad(){if(!ME)return;try{MLIST=await FB.list()}catch(e){mmsg("讀取星盤失敗，請稍後再試。")}memR();NRA();chSync();savedLoad()}
 /* 收藏的文章：會員登入後載入；文章頁的書籤按鈕與會員區共用同一份資料 */
 let SAVED=null,SAVEDL=[],CURP=null;
 function savedLoad(){if(!ME){SAVED=null;SAVEDL=[];savedR();pstSaveR();return Promise.resolve()}
@@ -3557,10 +3561,10 @@ $("memList").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)retu
   if(a=="open"){applyQ(c);NOWM=false;memClose();view("chart");compute();if(ST){saveQ();LASTQ=snapQ()}if($("f").classList.contains("folded"))$("fsum").textContent=fsumTxt();if(typeof mbarR=="function")mbarR();return}
   const li=b.closest("li");
   if(a=="ren"){li.innerHTML=`<form class="mem-rn"><input value="${escH(c.nm||"")}" maxlength="40" aria-label="星盤名稱"><button type="submit" class="pill">儲存</button><button type="button" class="pill" data-act="cancel">取消</button></form>`;const ip=li.querySelector("input");ip.focus();ip.select();
-    li.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const v=ip.value.trim()||"未命名星盤";try{await FB.rename(c.id,v);c.nm=v}catch(er){mmsg("改名失敗，請稍後再試。")}memR()};return}
+    li.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const v=ip.value.trim()||"未命名星盤";try{await FB.rename(c.id,v);c.nm=v;NRA();chSync()}catch(er){mmsg("改名失敗，請稍後再試。")}memR()};return}
   if(a=="cancel"){memR();return}
   if(a=="del"){li.innerHTML=`<div class="mem-dq"><span>刪除「${escH(c.nm||"未命名星盤")}」？</span><button type="button" class="pill" data-act="cancel">取消</button><button type="button" class="pill mem-cf-y" data-act="delok">刪除</button></div>`;return}
-  if(a=="delok"){try{await FB.del(c.id);MLIST=MLIST.filter(x=>x!==c)}catch(er){mmsg("刪除失敗，請稍後再試。")}memR()}};
+  if(a=="delok"){try{const nm=c.nm||"未命名星盤",ns=NOTES.filter(n=>n.cid===c.id&&n.cn!==nm);if(ns.length){await FB.nName(ns.map(n=>n.id),nm);ns.forEach(n=>n.cn=nm)}await FB.del(c.id);MLIST=MLIST.filter(x=>x!==c);NRA();chSync()}catch(er){mmsg("刪除失敗，請稍後再試。")}memR()}};
 $("memDelAcc").onclick=()=>{$("memCf").hidden=false};
 $("memCfNo").onclick=()=>{$("memCf").hidden=true};
 $("memCfYes").onclick=async()=>{const b=$("memCfYes");b.disabled=true;try{await FB.deleteAccount();memClose()}catch(e){mmsg("刪除失敗，請重新登入後再試一次。")}b.disabled=false;$("memCf").hidden=true};
@@ -3589,6 +3593,13 @@ const noCount=()=>{if(/^(localhost|127\.0\.0\.1)$|--/.test(location.hostname))re
 const LKN="cuicui-notes-v1",NPRE=["行星","星座","宮位","相位","自我覺察","生活觀察","其他"];
 let NOTES=[],NREADY=false;
 const NST={};
+/* 筆記屬於哪張星盤：cid＝星盤編號，cn＝當時的星盤名稱（星盤刪掉後還看得到）；沒有 cid 就是「未指定星盤」 */
+const CH0="未指定星盤";
+const chCur=()=>{const c=ME&&ST&&MLIST.find(c=>sameQ(c,ST.q));return c?c.id:""};
+const chName=id=>{const c=MLIST.find(c=>c.id===id);if(c)return c.nm||"未命名星盤";const n=NOTES.find(n=>n.cid===id);return n&&n.cn||"未命名星盤"};
+const chOpts=cur=>[["",CH0],...[...new Set([...MLIST.map(c=>c.id),...(cur?[cur]:[])])].map(id=>[id,chName(id)])].map(([v,t])=>`<option value="${escH(v)}"${v===cur?" selected":""}>${escH(t)}</option>`).join("");
+const chHint=()=>MLIST.length?"":ME?"存好星盤後，就能在這裡選。":"登入並存好星盤後，就能在這裡選。";
+function chSync(){document.querySelectorAll(".nt-ed").forEach(f=>{const s=f.querySelector(".nt-ch");s.innerHTML=chOpts(s.value);f.querySelector(".nt-chh").textContent=chHint()})}
 function nLocal(){try{return JSON.parse(localStorage.getItem(LKN)||"[]")}catch(e){return []}}
 function nLocalSave(a){try{localStorage.setItem(LKN,JSON.stringify(a))}catch(e){}}
 function nDate(t){const d=new Date(t||Date.now());return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}
@@ -3604,11 +3615,11 @@ async function nPut(id,o){const now=Date.now();
   NOTES.sort((p,q)=>q.updated-p.updated);[$("notes"),$("notesM")].forEach(r=>{if(r&&r.dataset.eid==id)r.dataset.eid=""});NRA();return id}
 function nMsg(t){document.querySelectorAll(".nt-msg").forEach(m=>{m.textContent=t||""})}
 function NRA(){[$("notes"),$("notesM")].forEach(r=>r&&NR(r));const dl=$("ntCats");if(dl)dl.innerHTML=nCats().map(c=>`<option value="${escH(c)}">`).join("")}
-function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""});
+function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:"",c:"*"});
   if(st.mode=="edit"){const n=st.id?NOTES.find(x=>x.id==st.id):null;if(st.id&&!n){st.mode="list";return NR(root)}
     if(root.querySelector(".nt-ed")&&root.dataset.eid==(st.id||"new"))return;
     root.dataset.eid=st.id||"new";
-    root.innerHTML=`<form class="nt-ed" autocomplete="off"><label><span>分類</span><input class="nt-c" list="ntCats" maxlength="30" placeholder="例如：太陽、自我覺察" value="${escH(n?n.cat:(st.f||""))}"></label>
+    root.innerHTML=`<form class="nt-ed" autocomplete="off"><label><span>星盤</span><select class="nt-ch">${chOpts(n?n.cid||"":st.c==="*"?chCur():st.c)}</select><small class="nt-chh">${chHint()}</small></label><label><span>分類</span><input class="nt-c" list="ntCats" maxlength="30" placeholder="例如：太陽、自我覺察" value="${escH(n?n.cat:(st.f||""))}"></label>
       <label><span>標題</span><input class="nt-t" maxlength="80" placeholder="筆記主標" value="${escH(n?n.title:"")}"></label>
       <label class="nt-bl"><span>內文</span><textarea class="nt-b" maxlength="5000" placeholder="寫下你的練習與聯想…">${escH(n?n.body:"")}</textarea></label>
       <p class="nt-msg" aria-live="polite"></p>
@@ -3616,7 +3627,7 @@ function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""
       <div class="nt-dq" hidden><span>確定刪除這則筆記？</span><button type="button" class="pill nt-dno">取消</button><button type="button" class="pill mem-cf-y nt-dok">刪除</button></div></form>`;
     const f=root.querySelector("form");
     f.querySelector(".nt-back").onclick=()=>{st.mode="list";st.id=null;NR(root)};
-    f.onsubmit=async e=>{e.preventDefault();const o={cat:f.querySelector(".nt-c").value.trim()||"未分類",title:f.querySelector(".nt-t").value.trim()||"未命名筆記",body:f.querySelector(".nt-b").value};
+    f.onsubmit=async e=>{e.preventDefault();const o={cat:f.querySelector(".nt-c").value.trim()||"未分類",title:f.querySelector(".nt-t").value.trim()||"未命名筆記",body:f.querySelector(".nt-b").value},cid=f.querySelector(".nt-ch").value;o.cid=cid;o.cn=cid?chName(cid):"";
       const m=f.querySelector(".nt-msg"),b=f.querySelector(".nt-save");b.disabled=true;m.textContent="";
       try{if(ME){if(st.id){await FB.nUpd(st.id,o);Object.assign(NOTES.find(x=>x.id==st.id),o,{updated:Date.now()})}else{const id=await FB.nAdd(o);NOTES.unshift({id,...o,created:Date.now(),updated:Date.now()});st.id=id}}
         else{const a=nLocal();if(st.id){const x=a.find(x=>x.id==st.id);if(x)Object.assign(x,o,{updated:Date.now()})}else{st.id="l"+Date.now();a.unshift({id:st.id,...o,created:Date.now(),updated:Date.now()})}a.sort((p,q)=>q.updated-p.updated);nLocalSave(a);NOTES=a}
@@ -3629,12 +3640,14 @@ function NR(root){const st=NST[root.id]||(NST[root.id]={mode:"list",id:null,f:""
     f.querySelector(".nt-dok").onclick=async()=>{try{if(ME)await FB.nDel(st.id);else nLocalSave(nLocal().filter(x=>x.id!=st.id));NOTES=NOTES.filter(x=>x.id!=st.id);st.mode="list";st.id=null;NRA()}catch(er){f.querySelector(".nt-msg").textContent="刪除失敗，請稍後再試。"}};
     return}
   root.dataset.eid="";
-  const cats=[...new Set(NOTES.map(n=>n.cat||"未分類"))],L=NOTES.filter(n=>!st.f||(n.cat||"未分類")==st.f);if(st.f&&!cats.includes(st.f))st.f="";
-  root.innerHTML=`<div class="nt-top"><select class="nt-f" aria-label="依分類篩選"><option value="">全部分類（${NOTES.length}）</option>${cats.map(c=>`<option value="${escH(c)}"${c==st.f?" selected":""}>${escH(c)}（${NOTES.filter(n=>(n.cat||"未分類")==c).length}）</option>`).join("")}</select><button type="button" class="pill nt-new">＋ 新增筆記</button></div>
+  const cats=[...new Set(NOTES.map(n=>n.cat||"未分類"))],cids=[...new Set(NOTES.map(n=>n.cid||""))].sort((a,b)=>!a-!b);if(st.f&&!cats.includes(st.f))st.f="";if(st.c!=="*"&&!cids.includes(st.c))st.c="*";
+  const inC=n=>st.c==="*"||(n.cid||"")===st.c,inF=n=>!st.f||(n.cat||"未分類")==st.f,L=NOTES.filter(n=>inC(n)&&inF(n)),hasC=MLIST.length||cids.some(Boolean);
+  root.innerHTML=`${hasC?`<div class="nt-top nt-topc"><select class="nt-f nt-fc" aria-label="依星盤篩選"><option value="*">全部星盤（${NOTES.length}）</option>${cids.map(c=>`<option value="${escH(c)}"${c===st.c?" selected":""}>${escH(c?chName(c):CH0)}（${NOTES.filter(n=>(n.cid||"")===c).length}）</option>`).join("")}</select></div>`:""}<div class="nt-top"><select class="nt-f nt-fk" aria-label="依分類篩選"><option value="">全部分類（${NOTES.filter(inC).length}）</option>${cats.map(c=>`<option value="${escH(c)}"${c==st.f?" selected":""}>${escH(c)}（${NOTES.filter(n=>inC(n)&&(n.cat||"未分類")==c).length}）</option>`).join("")}</select><button type="button" class="pill nt-new">＋ 新增筆記</button></div>
     ${ME?"":`<p class="nt-hint">筆記目前只存在這台裝置。<button type="button" class="nt-login">登入</button>後會存到帳號，換手機或電腦也看得到。</p>`}
     <p class="nt-msg" aria-live="polite"></p>
-    <ul class="nt-list">${L.length?L.map(n=>`<li><button type="button" data-nid="${escH(n.id)}"><span class="nt-cat">${escH(n.cat||"未分類")}</span><b>${escH(n.title||"未命名筆記")}</b><small>${nDate(n.updated)}${n.body?"・"+escH(n.body.replace(/\s+/g," ").slice(0,40)):""}</small></button></li>`).join(""):`<li class="nt-empty">${NREADY||!ME?"還沒有筆記。把想到的句子寫下來吧。":"載入中…"}</li>`}</ul>`;
-  root.querySelector(".nt-f").onchange=e=>{st.f=e.target.value;NR(root)};
+    <ul class="nt-list">${L.length?L.map(n=>`<li><button type="button" data-nid="${escH(n.id)}"><span class="nt-cat">${escH(n.cat||"未分類")}</span>${hasC?`<span class="nt-cn">${escH(n.cid?chName(n.cid):CH0)}</span>`:""}<b>${escH(n.title||"未命名筆記")}</b><small>${nDate(n.updated)}${n.body?"・"+escH(n.body.replace(/\s+/g," ").slice(0,40)):""}</small></button></li>`).join(""):`<li class="nt-empty">${NOTES.length?"這個篩選底下沒有筆記。":NREADY||!ME?"還沒有筆記。把想到的句子寫下來吧。":"載入中…"}</li>`}</ul>`;
+  root.querySelector(".nt-fk").onchange=e=>{st.f=e.target.value;NR(root)};
+  const fc=root.querySelector(".nt-fc");if(fc)fc.onchange=e=>{st.c=e.target.value;NR(root)};
   root.querySelector(".nt-new").onclick=()=>{st.mode="edit";st.id=null;NR(root);const t=root.querySelector(".nt-t");if(t&&!MSQ.matches)t.focus()};
   const lg=root.querySelector(".nt-login");if(lg)lg.onclick=()=>{memOpen("登入後，筆記會存到你的帳號，換手機或電腦也看得到。")};
   root.querySelectorAll("[data-nid]").forEach(b=>b.onclick=()=>{st.mode="edit";st.id=b.dataset.nid;NR(root)})}
