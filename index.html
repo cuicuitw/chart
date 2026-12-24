@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant" class="classic"><head><meta charset="utf-8">
 <script>if(location.protocol!="file:"&&/^\/blog\//.test(location.pathname)){var _b=document.createElement("base");_b.href="/";document.head.insertBefore(_b,document.head.firstChild)}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="翠脆的心">
 <meta name="application-name" content="翠脆的心">
-<meta name="theme-color" content="#75adc1">
-<script>try{if(localStorage.getItem("cuicui-palette")==="classic")document.documentElement.classList.add("classic")}catch(e){}</script>
+<meta name="theme-color" content="#337099">
+<script>try{if(localStorage.getItem("cuicui-palette")==="light")document.documentElement.classList.remove("classic")}catch(e){}</script>
 <link rel="preload" href="font-zh-400.woff2?v=064db8d0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font-zh-700.woff2?v=3ed3ee1d" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="swisseph.data?v=241cc34f" as="fetch" crossorigin>
@@ -40,15 +40,15 @@
   --sym:"AstroSym","Apple Symbols","Segoe UI Symbol","Noto Sans Symbols",sans-serif;
   --topH:89px;
   color-scheme:light;
-  /* 新配色（預設） */
+  /* 淺藍版：按頁首的調色盤切換 */
   --top:#75adc1; --hint:#f6efe2; --ttl:var(--pink); --ttl-dot:var(--pink); --hd:var(--ink); --price:var(--pink); --ptag:var(--pink); --cta:var(--pink); --mk-h:#5f594b;
   --ic-cal:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='3' y='4.5' width='14' height='12.5' rx='2' fill='none' stroke='%23766f5e' stroke-width='1.8'/%3E%3Cpath d='M3 8.5h14M7 2.5v4M13 2.5v4' stroke='%23766f5e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); --ic-clk:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.3' fill='none' stroke='%23766f5e' stroke-width='1.8'/%3E%3Cpath d='M10 5.8V10l2.8 2' fill='none' stroke='%23766f5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); --ic-sel:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23766f5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-/* 原本的配色：按頁首的調色盤切換 */
+/* 深藍版（預設，html 一開始就帶 classic）；2026-12-24 酒紅改成咖啡色 */
 html.classic{
-  --maroon:#7f0f3d; --maroon2:#aa5f7e;
-  --top:var(--blue); --hint:var(--hl); --ttl:var(--maroon); --ttl-dot:var(--pink2); --hd:var(--maroon); --price:var(--maroon); --ptag:var(--maroon2); --cta:#4eabb5; --mk-h:#68082f;
-  --ic-cal:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='3' y='4.5' width='14' height='12.5' rx='2' fill='none' stroke='%237f0f3d' stroke-width='1.8'/%3E%3Cpath d='M3 8.5h14M7 2.5v4M13 2.5v4' stroke='%237f0f3d' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); --ic-clk:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.3' fill='none' stroke='%237f0f3d' stroke-width='1.8'/%3E%3Cpath d='M10 5.8V10l2.8 2' fill='none' stroke='%237f0f3d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); --ic-sel:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%237f0f3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --maroon:#6b4532; --maroon2:#94705d;
+  --top:var(--blue); --hint:var(--hl); --ttl:var(--maroon); --ttl-dot:var(--pink2); --hd:var(--maroon); --price:var(--maroon); --ptag:var(--maroon2); --cta:#4eabb5; --mk-h:#533424;
+  --ic-cal:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='3' y='4.5' width='14' height='12.5' rx='2' fill='none' stroke='%236b4532' stroke-width='1.8'/%3E%3Cpath d='M3 8.5h14M7 2.5v4M13 2.5v4' stroke='%236b4532' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); --ic-clk:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.3' fill='none' stroke='%236b4532' stroke-width='1.8'/%3E%3Cpath d='M10 5.8V10l2.8 2' fill='none' stroke='%236b4532' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); --ic-sel:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%236b4532' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -218,7 +218,7 @@ body[data-par=n] #tabN,body[data-par=c] #tabC{background:var(--brown);color:#fff
 .dig td.pc{font-size:12px;color:var(--mute);white-space:nowrap;text-align:left;padding:6px 6px}
 .dig td:not(.pc){min-width:30px}
 .dig td.pc .sy{font-size:15px;color:var(--ink);margin-right:3px}
-.dig tr td.me{background:#f2a6c6}
+.dig tr.row td.me,.dig tr.row:hover td.me{background:#f2a6c6}
 .dig td:last-child,.dig th:last-child,.bes td:last-child,.bes th:last-child{text-align:center}
 .dig td.na{color:#c9c1b0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:470px;margin:0 auto}
@@ -1988,7 +1988,7 @@ body.cards-wip #vCards{background:#fff url("data:image/svg+xml;utf8,%3Csvg xmlns
         <div id="grid"></div>
       </div>
       <div id="parC" class="par" hidden>
-        <h3 class="st">先天尊貴</h3>
+        <h3 class="st">先天尊貴與無力</h3>
         <div class="tscroll"><table class="tbl dig" id="dig"></table></div>
         <div class="two">
           <div><h3 class="st st-l">互容接納</h3><ul class="rec" id="rec"></ul></div>
@@ -2741,7 +2741,7 @@ $("nav").insertAdjacentHTML("beforeend",`<div class="nav-foot">${document.queryS
 /* 配色：預設新配色，按一下換回原本的，記在這台裝置 */
 function palette(c){document.documentElement.classList.toggle("classic",c);document.querySelector('meta[name="theme-color"]').content=c?"#337099":"#75adc1"}
 palette(document.documentElement.classList.contains("classic"));
-document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>{const c=!document.documentElement.classList.contains("classic");palette(c);try{localStorage.setItem("cuicui-palette",c?"classic":"")}catch(e){}});
+document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>{const c=!document.documentElement.classList.contains("classic");palette(c);try{localStorage.setItem("cuicui-palette",c?"":"light")}catch(e){}});
 function menu(o){$("nav").classList.toggle("open",o);$("menuBtn").setAttribute("aria-expanded",o)}
 $("menuBtn").onclick=e=>{e.stopPropagation();menu(!$("nav").classList.contains("open"))};
 document.addEventListener("click",e=>{if(!e.target.closest(".top"))menu(false)});
