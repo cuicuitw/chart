@@ -2871,7 +2871,8 @@ const LQK="cuicui-last-query",QF=["nm","date","time","place","lat","lon","tz","h
 const snapQ=()=>Object.fromEntries(QF.map(k=>[k,$(k).value]));
 function saveQ(){try{localStorage.setItem(LQK,JSON.stringify(snapQ()))}catch(e){}}
 function loadQ(){try{return JSON.parse(localStorage.getItem(LQK)||"null")}catch(e){return null}}
-function applyQ(q){QF.forEach(k=>{if(q[k]!=null)$(k).value=q[k]});$("hsg").querySelectorAll("button").forEach(x=>{const on=x.dataset.v==$("hs").value;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});advSum()}
+/* 換成另一張星盤：seq++ 讓還在查詢中的地點作廢，才不會蓋掉這張的經緯度；左上角名字一起換 */
+function applyQ(q){seq++;QF.forEach(k=>{if(q[k]!=null)$(k).value=q[k]});$("who").textContent=$("nm").value.trim();$("hsg").querySelectorAll("button").forEach(x=>{const on=x.dataset.v==$("hs").value;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});advSum()}
 ["nm","date","time","place","lat","lon","tz"].forEach(id=>$(id).addEventListener("input",()=>{NOWM=false}));
 /* ---------- 輸入區收合 ---------- */
 const FOLDK="cuicui-form-fold";
@@ -3574,7 +3575,12 @@ $("memSaved").onclick=async e=>{const b=e.target.closest("[data-sid]");if(!b)ret
   if(b.dataset.sact==="unsave"){try{await FB.unsavePost(x.id);await savedLoad()}catch(err){}return}
   memClose();openSaved(x)};
 const sameQ=(a,b)=>["date","time","lat","lon","hs"].every(k=>String(a[k])==String(b[k]));
+/* 存檔缺時區時用經緯度補回；缺日期、時間或經緯度就排不出星盤，回傳 null */
+const tzOK=z=>{try{new Intl.DateTimeFormat("en-US",{timeZone:z});return !!z}catch(e){return false}};
+function fixQ(c){const q={...c};if(!q.date||!q.time||!String(q.lat??"").trim()||!String(q.lon??"").trim())return null;if(!tzOK(q.tz))q.tz=tzOf(q.lat,q.lon);return tzOK(q.tz)?q:null}
 async function saveChart(){const b=$("saveC");if(!LASTQ){return}
+  /* 畫面上的星盤跟填的資料不同＝資料不完整、沒排出來，不能存 */
+  if(!ST||!sameQ(LASTQ,ST.q)||LASTQ.tz!==ST.q.tz){PEND=false;msg("這張星盤的資料還不完整，請填好出生日期、時間與地點再存。");return}
   if(!ME){PEND=true;memOpen("登入後就能把這張星盤存起來。");return}
   const q={...LASTQ};if(!q.nm||!q.nm.trim())q.nm="未命名星盤";
   try{const ex=MLIST.find(c=>sameQ(c,q));if(ex)await FB.update(ex.id,q);else await FB.add(q);await memLoad();
@@ -3591,7 +3597,7 @@ $("memLogin").onclick=async()=>{const b=$("memLogin");if(!window.FB){mmsg("載�
   b.disabled=false};
 $("memOutBtn").onclick=async()=>{try{await FB.logout()}catch(e){}memClose()};
 $("memList").onclick=async e=>{const b=e.target.closest("[data-act]");if(!b)return;const c=MLIST[+b.closest("li").dataset.i];if(!c)return;const a=b.dataset.act;
-  if(a=="open"){applyQ(c);NOWM=false;memClose();view("chart");compute();if(ST){saveQ();LASTQ=snapQ()}if($("f").classList.contains("folded"))$("fsum").textContent=fsumTxt();if(typeof mbarR=="function")mbarR();return}
+  if(a=="open"){const q=fixQ(c);if(!q){mmsg("「"+(c.nm||"未命名星盤")+"」缺少出生日期、時間或地點，沒辦法排盤。請重新輸入後再存一次。");return}applyQ(q);NOWM=false;memClose();view("chart");compute();if(ST){saveQ();LASTQ=snapQ()}if($("f").classList.contains("folded"))$("fsum").textContent=fsumTxt();if(typeof mbarR=="function")mbarR();return}
   const li=b.closest("li");
   if(a=="ren"){li.innerHTML=`<form class="mem-rn"><input value="${escH(c.nm||"")}" maxlength="40" aria-label="星盤名稱"><button type="submit" class="pill">儲存</button><button type="button" class="pill" data-act="cancel">取消</button></form>`;const ip=li.querySelector("input");ip.focus();ip.select();
     li.querySelector("form").onsubmit=async ev=>{ev.preventDefault();const v=ip.value.trim()||"未命名星盤";try{await FB.rename(c.id,v);c.nm=v;NRA();chSync()}catch(er){mmsg("改名失敗，請稍後再試。")}memR()};return}
